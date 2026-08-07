@@ -225,17 +225,6 @@
   top: 0;
   left: 0;
   height: 100%;
-  width: auto;
-  object-fit: contain;
-  opacity: 0.5;
-  z-index: 0;
-  pointer-events: none;
-}
-.contact-section .footer-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
   width:100%;
   object-fit: cover;
   opacity: 0.5;
@@ -281,9 +270,11 @@
   .container { padding: 0 30px; }
   .nav { padding: 24px 30px; }
 }
-  .social-icons {
+.social-icons {
   display: flex;
+  flex-direction: row;
   justify-content: center;
+  align-items: center;
   gap: 16px;
   margin-top: 24px;
 }
