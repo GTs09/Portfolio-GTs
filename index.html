@@ -254,18 +254,25 @@
   footer .container { position: relative; z-index: 2; }
   
 
-  @media (max-width: 768px) {
-    .hero, .about-section { flex-direction: column; text-align: center; min-height: auto; }
-    section { padding: 60px 0; }
-    .hero-wrap { padding: 30px 0 50px; }
-    .about-wrap { padding: 25px 0; }
-    .hero-buttons { justify-content: center; }
-    .big-statement { justify-content: center; text-align: center; }
-    .rotator { justify-items: center; text-align: center; }
-    .nav { flex-direction: column; gap: 16px; }
-    .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .experience-grid { grid-template-columns: 1fr; }
-    .skills-flex { flex-direction: column; }
+@media (max-width: 768px) {
+  .hero, .about-section { flex-direction: column; text-align: center; min-height: auto; }
+  section { padding: 60px 0; }
+  .hero-wrap { padding: 30px 0 50px; }
+  .about-wrap { padding: 25px 0; }
+  .hero-buttons { justify-content: center; }
+  .big-statement { justify-content: center; text-align: center; }
+  .rotator { justify-items: center; text-align: center; }
+  .nav { flex-direction: column; gap: 16px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .experience-grid { grid-template-columns: 1fr; }
+  .skills-flex { flex-direction: column; }
+
+  .skills-content { max-width: 100%; flex: none; }
+  .tag-row { gap: 10px; }
+  .tag { font-size: 13px; padding: 8px 14px 8px 8px; }
+
+  ... (rest of your existing rules like .hero-image, .container, .nav padding, etc. stay below)
+}
 
     /* Mobile order: statement -> hero image -> hero text -> about image -> about text */
    .hero-image { order: -1; }
