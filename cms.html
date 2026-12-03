@@ -3,118 +3,832 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio CMS Manager</title>
+<title>Portfolio CMS — Gari Tsarielashvili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #161616; }
-  label { display: block; font-weight: 600; margin-top: 14px; margin-bottom: 4px; }
-  input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
-  textarea { min-height: 80px; }
-  .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  button { padding: 10px 18px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
-  .primary { background: #C1121F; color: #fff; }
-  .secondary { background: #161616; color: #fff; }
-  .item { border: 1px solid #eee; padding: 12px; border-radius: 6px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  pre { background: #f6f6f6; padding: 14px; border-radius: 6px; overflow: auto; margin-top: 16px; font-size: 12px; }
+  :root {
+    --red: #C1121F;
+    --red-dark: #9c0e19;
+    --white: #FFFFFF;
+    --bg: #f7f7f8;
+    --border: #e5e5e7;
+    --gray: #6e6e73;
+    --dark: #161616;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Rethink Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.5;
+  }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-title { font-size: 18px; font-weight: 800; }
+  .topbar-title span { color: var(--red); }
+  .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .wrap { max-width: 1120px; margin: 28px auto 80px; padding: 0 24px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 22px;
+  }
+  .card h2 { font-size: 20px; margin-bottom: 6px; }
+  .card p.sub { font-size: 14px; color: var(--gray); margin-bottom: 18px; }
+
+  .gh-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  label { display: block; font-size: 13px; font-weight: 700; margin-top: 14px; margin-bottom: 5px; }
+  input[type="text"],
+  input[type="password"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--dark);
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  .check-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .check-row input { width: auto; }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-dark); }
+  .btn-dark { background: var(--dark); color: var(--white); }
+  .btn-dark:hover { opacity: 0.88; }
+  .btn-light { background: #efefef; color: var(--dark); }
+  .btn-light:hover { background: #e2e2e2; }
+  .btn-danger { background: #fee2e2; color: #991b1b; }
+  .btn-danger:hover { background: #fecaca; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+  .list-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fafafa;
+  }
+  .list-item-meta { font-size: 12px; color: var(--gray); margin-top: 3px; }
+  .list-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+  .status-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+  }
+  .status-box.show { display: block; }
+  .status-box.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .status-box.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+  pre {
+    background: #141416;
+    color: #f4f4f5;
+    padding: 16px;
+    border-radius: 8px;
+    overflow: auto;
+    font-size: 12px;
+    max-height: 320px;
+  }
+
+  .upload-note { font-size: 12px; color: var(--gray); margin-top: 5px; }
 </style>
 </head>
 <body>
-  <h1>Portfolio Project Manager</h1>
-  <p>Fill out a project, upload its image into your <code>Pictures/</code> folder in GitHub, then download or copy <code>projects.json</code> and replace <code>projects.json</code> in your repo.</p>
 
-  <form id="projectForm">
-    <label for="title">Project Title</label>
-    <input id="title" required placeholder="e.g. Brand Identity for Studio X">
+<header class="topbar">
+  <div class="topbar-title">GTs <span>Portfolio CMS</span></div>
+  <div class="topbar-actions">
+    <a href="index.html" target="_blank" class="btn btn-light">View Live Site</a>
+    <a href="projects.html" target="_blank" class="btn btn-light">View All Projects</a>
+    <button type="button" id="saveGithubBtn" class="btn btn-red">Save to GitHub</button>
+    <button type="button" id="downloadJsonBtn" class="btn btn-dark">Download JSON</button>
+  </div>
+</header>
 
-    <label for="category">Category</label>
-    <input id="category" required placeholder="e.g. Branding, UI/UX, AI & Motion">
-
-    <label for="image">Image Path in Repo</label>
-    <input id="image" required placeholder="e.g. Pictures/project-1.png">
-
-    <label for="shortDescription">Short Card Description</label>
-    <textarea id="shortDescription" required placeholder="1-2 sentences shown on the card"></textarea>
-
-    <label for="details">Full Pop-up Description</label>
-    <textarea id="details" required placeholder="Detailed overview shown inside the modal pop-up"></textarea>
-
-    <label><input type="checkbox" id="featured" checked style="width:auto; margin-right:8px;"> Show in Selected Work on main page</label>
-
-    <div class="row">
-      <button type="submit" class="primary">Add Project to List</button>
-      <button type="button" id="downloadJsonBtn" class="secondary">Download projects.json</button>
-      <button type="button" id="copyJsonBtn">Copy JSON</button>
+<main class="wrap">
+  <!-- GitHub Connection Card -->
+  <section class="card">
+    <h2>GitHub Direct Save Connection</h2>
+    <p class="sub">Enter your repository info and a GitHub Personal Access Token (with Contents read/write permission on <code>Portfolio-GTs</code>) to publish changes directly to GitHub. Your token stays in memory/session only and is not saved in your site code.</p>
+    <div class="gh-grid">
+      <div>
+        <label for="ghOwner">GitHub Username / Owner</label>
+        <input type="text" id="ghOwner" value="GTs09">
+      </div>
+      <div>
+        <label for="ghRepo">Repository Name</label>
+        <input type="text" id="ghRepo" value="Portfolio-GTs">
+      </div>
+      <div>
+        <label for="ghBranch">Branch</label>
+        <input type="text" id="ghBranch" value="main">
+      </div>
+      <div>
+        <label for="ghToken">GitHub Personal Access Token</label>
+        <input type="password" id="ghToken" placeholder="ghp_... or github_pat_...">
+      </div>
     </div>
-  </form>
+    <div class="btn-row">
+      <button type="button" id="reloadDataBtn" class="btn btn-light">Reload from site-data.json</button>
+      <button type="button" id="copyJsonBtn" class="btn btn-light">Copy JSON</button>
+    </div>
+    <div id="statusBox" class="status-box"></div>
+  </section>
 
-  <h2 style="margin-top:28px;">Current Projects</h2>
-  <div id="list"></div>
+  <!-- Section Tabs -->
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="bio">1. Bio &amp; About</button>
+    <button type="button" class="tab-btn" data-tab="experience">2. Experience</button>
+    <button type="button" class="tab-btn" data-tab="services">3. Services</button>
+    <button type="button" class="tab-btn" data-tab="projects">4. Projects &amp; YouTube</button>
+  </div>
 
-  <h2 style="margin-top:24px;">Generated <code>projects.json</code></h2>
-  <pre id="jsonOutput"></pre>
+  <!-- TAB 1: BIO & ABOUT -->
+  <section id="panel-bio" class="panel active card">
+    <h2>Bio, Statement &amp; About Section</h2>
+    <p class="sub">Edit your big rotating headline, hero introduction, about story, and section images.</p>
 
-  <script>
-    let projects = [];
+    <label for="bioStatementPrefix">Headline Prefix</label>
+    <input type="text" id="bioStatementPrefix">
 
-    fetch('projects.json')
-      .then(r => r.ok ? r.json() : [])
-      .then(data => {
-        if (Array.isArray(data)) {
-          projects = data;
-          render();
-        }
-      })
-      .catch(() => render());
+    <label for="bioRotatingWords">Rotating Words (comma-separated, up to 4)</label>
+    <input type="text" id="bioRotatingWords" placeholder="Brands, Identities, Experiences, Stories">
 
-    function render() {
-      const list = document.getElementById('list');
-      list.innerHTML = projects.map((p, idx) => `
-        <div class="item">
-          <div>
-            <strong>${p.title}</strong> (${p.category}) — <small>${p.image}</small>
-            ${p.featured ? ' · <em>Featured</em>' : ''}
-          </div>
-          <button type="button" onclick="removeProject(${idx})">Delete</button>
+    <label for="bioFirstName">First Name</label>
+    <input type="text" id="bioFirstName">
+
+    <label for="bioLastName">Last Name (shown in red accent)</label>
+    <input type="text" id="bioLastName">
+
+    <label for="bioSubtitle">Subtitle</label>
+    <input type="text" id="bioSubtitle">
+
+    <label for="bioHeroDesc">Hero Description</label>
+    <textarea id="bioHeroDesc"></textarea>
+
+    <label for="bioHeroImage">Hero Image Path</label>
+    <input type="text" id="bioHeroImage">
+    <input type="file" id="bioHeroFile" accept="image/*" style="margin-top:8px;">
+    <p class="upload-note">Choosing a file queues it to upload into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
+
+    <label for="bioAboutEyebrow">About Eyebrow</label>
+    <input type="text" id="bioAboutEyebrow">
+
+    <label for="bioAboutTitle">About Heading</label>
+    <input type="text" id="bioAboutTitle">
+
+    <label for="bioAboutImage">About Image Path</label>
+    <input type="text" id="bioAboutImage">
+    <input type="file" id="bioAboutFile" accept="image/*" style="margin-top:8px;">
+
+    <label for="bioAboutP1">About Paragraph 1</label>
+    <textarea id="bioAboutP1"></textarea>
+
+    <label for="bioAboutP2">About Paragraph 2</label>
+    <textarea id="bioAboutP2"></textarea>
+
+    <div class="btn-row">
+      <button type="button" id="applyBioBtn" class="btn btn-dark">Apply Bio Changes to Data</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: EXPERIENCE -->
+  <section id="panel-experience" class="panel card">
+    <h2>Experience</h2>
+    <p class="sub">Add, edit, reorder, or remove roles in your Where I've Worked section.</p>
+
+    <form id="expForm">
+      <input type="hidden" id="expEditIndex" value="-1">
+
+      <label for="expRole">Role Title</label>
+      <input type="text" id="expRole" required placeholder="e.g. Graphic & UI/UX Designer">
+
+      <label for="expCompany">Company Name</label>
+      <input type="text" id="expCompany" required placeholder="e.g. Alchemy">
+
+      <label for="expPeriod">Period / Years</label>
+      <input type="text" id="expPeriod" placeholder="e.g. 2025–Present">
+
+      <label for="expDesc">Description</label>
+      <textarea id="expDesc" required placeholder="What did you work on?"></textarea>
+
+      <div class="check-row">
+        <input type="checkbox" id="expCurrent">
+        <label for="expCurrent" style="margin:0;">Show "Current" badge</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="expSubmitBtn" class="btn btn-dark">Add Experience</button>
+        <button type="button" id="expCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div id="expList"></div>
+  </section>
+
+  <!-- TAB 3: SERVICES -->
+  <section id="panel-services" class="panel card">
+    <h2>Services</h2>
+    <p class="sub">Add, edit, or remove service cards and their bullet points.</p>
+
+    <form id="serviceForm">
+      <input type="hidden" id="serviceEditIndex" value="-1">
+
+      <label for="serviceTitle">Service Title</label>
+      <input type="text" id="serviceTitle" required placeholder="e.g. AI Content & Video">
+
+      <label for="serviceBullets">Bullet Points (one per line)</label>
+      <textarea id="serviceBullets" required placeholder="Custom AI characters & concepts&#10;AI-assisted video & motion&#10;Campaign visuals & variations"></textarea>
+
+      <div class="btn-row">
+        <button type="submit" id="serviceSubmitBtn" class="btn btn-dark">Add Service</button>
+        <button type="button" id="serviceCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div id="serviceList"></div>
+  </section>
+
+  <!-- TAB 4: PROJECTS & YOUTUBE -->
+  <section id="panel-projects" class="panel card">
+    <h2>Projects, Photos &amp; YouTube Links</h2>
+    <p class="sub">Add or edit portfolio projects, upload images to <code>Pictures/</code>, and attach optional YouTube video links that play inside the project pop-up modal.</p>
+
+    <form id="projectForm">
+      <input type="hidden" id="projectEditIndex" value="-1">
+
+      <label for="projTitle">Project Title</label>
+      <input type="text" id="projTitle" required placeholder="e.g. Brand Identity & Motion Reel">
+
+      <label for="projCategory">Category</label>
+      <input type="text" id="projCategory" required placeholder="e.g. Branding, UI/UX, AI & Motion">
+
+      <label for="projImage">Image Path (e.g. Pictures/my-project.png)</label>
+      <input type="text" id="projImage" required placeholder="Pictures/project-1.png">
+      <input type="file" id="projImageFile" accept="image/*" style="margin-top:8px;">
+      <p class="upload-note">If you pick an image file here, it will be uploaded to <code>Pictures/&lt;filename&gt;</code> when you click <strong>Save to GitHub</strong>.</p>
+
+      <label for="projYoutube">YouTube Link (optional)</label>
+      <input type="url" id="projYoutube" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+
+      <label for="projShort">Short Card Description</label>
+      <textarea id="projShort" required placeholder="Short summary displayed on the portfolio card"></textarea>
+
+      <label for="projDetails">Full Pop-up Details</label>
+      <textarea id="projDetails" required placeholder="Full case study details shown inside the pop-up modal"></textarea>
+
+      <div class="check-row">
+        <input type="checkbox" id="projFeatured" checked>
+        <label for="projFeatured" style="margin:0;">Feature in Selected Work on main page</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="projectSubmitBtn" class="btn btn-dark">Add Project</button>
+        <button type="button" id="projectCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div id="projectList"></div>
+  </section>
+
+  <!-- Live JSON Preview -->
+  <section class="card">
+    <h2>Live <code>site-data.json</code> Preview</h2>
+    <p class="sub">Updates automatically as you edit any section above.</p>
+    <pre id="jsonPreview"></pre>
+  </section>
+</main>
+
+<script>
+  let siteData = {
+    bio: {
+      statementPrefix: 'I Turn Ideas Into',
+      rotatingWords: ['Brands', 'Identities', 'Experiences', 'Stories'],
+      firstName: 'Gari',
+      lastName: 'Tsarielashvili',
+      subtitle: 'Branding · Motion · Social · Web Design',
+      heroDescription: '12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.',
+      heroImage: 'Pictures/GTS.png',
+      aboutEyebrow: 'About Me',
+      aboutTitle: 'Design that tells a story',
+      aboutImage: 'Pictures/Statue%20color.png',
+      aboutParagraph1: '',
+      aboutParagraph2: ''
+    },
+    experience: [],
+    services: [],
+    projects: []
+  };
+
+  // Queued binary file uploads for GitHub: { path, base64 }
+  const pendingUploads = new Map();
+
+  function showStatus(msg, isError = false) {
+    const box = document.getElementById('statusBox');
+    box.textContent = msg;
+    box.className = `status-box show ${isError ? 'err' : 'ok'}`;
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const commaIndex = result.indexOf(',');
+        resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+
+  async function queueFileUpload(fileInput, targetInputId) {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const repoPath = `Pictures/${safeName}`;
+    const base64 = await fileToBase64(file);
+    pendingUploads.set(repoPath, base64);
+    document.getElementById(targetInputId).value = repoPath;
+    showStatus(`Queued ${repoPath} for upload when you click Save to GitHub.`);
+  }
+
+  document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage'));
+  document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage'));
+  document.getElementById('projImageFile').addEventListener('change', (e) => queueFileUpload(e.target, 'projImage'));
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+    });
+  });
+
+  function populateBioForm() {
+    const b = siteData.bio || {};
+    document.getElementById('bioStatementPrefix').value = b.statementPrefix || '';
+    document.getElementById('bioRotatingWords').value = Array.isArray(b.rotatingWords) ? b.rotatingWords.join(', ') : '';
+    document.getElementById('bioFirstName').value = b.firstName || '';
+    document.getElementById('bioLastName').value = b.lastName || '';
+    document.getElementById('bioSubtitle').value = b.subtitle || '';
+    document.getElementById('bioHeroDesc').value = b.heroDescription || '';
+    document.getElementById('bioHeroImage').value = b.heroImage || '';
+    document.getElementById('bioAboutEyebrow').value = b.aboutEyebrow || '';
+    document.getElementById('bioAboutTitle').value = b.aboutTitle || '';
+    document.getElementById('bioAboutImage').value = b.aboutImage || '';
+    document.getElementById('bioAboutP1').value = b.aboutParagraph1 || '';
+    document.getElementById('bioAboutP2').value = b.aboutParagraph2 || '';
+  }
+
+  function collectBioFromForm() {
+    const words = document.getElementById('bioRotatingWords').value
+      .split(',')
+      .map(w => w.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+
+    siteData.bio = {
+      statementPrefix: document.getElementById('bioStatementPrefix').value.trim(),
+      rotatingWords: words.length ? words : ['Brands', 'Identities', 'Experiences', 'Stories'],
+      firstName: document.getElementById('bioFirstName').value.trim(),
+      lastName: document.getElementById('bioLastName').value.trim(),
+      subtitle: document.getElementById('bioSubtitle').value.trim(),
+      heroDescription: document.getElementById('bioHeroDesc').value.trim(),
+      heroImage: document.getElementById('bioHeroImage').value.trim(),
+      aboutEyebrow: document.getElementById('bioAboutEyebrow').value.trim(),
+      aboutTitle: document.getElementById('bioAboutTitle').value.trim(),
+      aboutImage: document.getElementById('bioAboutImage').value.trim(),
+      aboutParagraph1: document.getElementById('bioAboutP1').value.trim(),
+      aboutParagraph2: document.getElementById('bioAboutP2').value.trim()
+    };
+  }
+
+  document.getElementById('applyBioBtn').addEventListener('click', () => {
+    collectBioFromForm();
+    refreshAll();
+    showStatus('Bio & About updated in current editor data.');
+  });
+
+  // Experience CRUD
+  function renderExperienceList() {
+    const el = document.getElementById('expList');
+    const items = siteData.experience || [];
+    el.innerHTML = items.map((item, idx) => `
+      <div class="list-item">
+        <div>
+          <strong>${item.role || ''}</strong> — ${item.company || ''} ${item.current ? '<em>(Current)</em>' : ''}
+          <div class="list-item-meta">${item.period || ''}</div>
+          <div style="font-size:13px; margin-top:4px;">${item.description || ''}</div>
         </div>
-      `).join('') || '<p>No projects loaded yet.</p>';
+        <div class="list-item-actions">
+          <button type="button" class="btn btn-light" onclick="editExp(${idx})">Edit</button>
+          <button type="button" class="btn btn-danger" onclick="deleteExp(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p class="upload-note" style="margin-top:12px;">No experience items yet.</p>';
+  }
 
-      document.getElementById('jsonOutput').textContent = JSON.stringify(projects, null, 2);
+  window.editExp = function(idx) {
+    const item = siteData.experience[idx];
+    if (!item) return;
+    document.getElementById('expEditIndex').value = String(idx);
+    document.getElementById('expRole').value = item.role || '';
+    document.getElementById('expCompany').value = item.company || '';
+    document.getElementById('expPeriod').value = item.period || '';
+    document.getElementById('expDesc').value = item.description || '';
+    document.getElementById('expCurrent').checked = Boolean(item.current);
+    document.getElementById('expSubmitBtn').textContent = 'Save Experience Edit';
+    document.getElementById('expCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.deleteExp = function(idx) {
+    siteData.experience.splice(idx, 1);
+    refreshAll();
+  };
+
+  document.getElementById('expCancelBtn').addEventListener('click', () => {
+    document.getElementById('expForm').reset();
+    document.getElementById('expEditIndex').value = '-1';
+    document.getElementById('expSubmitBtn').textContent = 'Add Experience';
+    document.getElementById('expCancelBtn').style.display = 'none';
+  });
+
+  document.getElementById('expForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editIdx = Number(document.getElementById('expEditIndex').value);
+    const entry = {
+      role: document.getElementById('expRole').value.trim(),
+      company: document.getElementById('expCompany').value.trim(),
+      period: document.getElementById('expPeriod').value.trim(),
+      description: document.getElementById('expDesc').value.trim(),
+      current: document.getElementById('expCurrent').checked
+    };
+    if (editIdx >= 0 && siteData.experience[editIdx]) {
+      siteData.experience[editIdx] = entry;
+    } else {
+      siteData.experience.push(entry);
     }
+    e.target.reset();
+    document.getElementById('expEditIndex').value = '-1';
+    document.getElementById('expSubmitBtn').textContent = 'Add Experience';
+    document.getElementById('expCancelBtn').style.display = 'none';
+    refreshAll();
+  });
 
-    window.removeProject = function(index) {
-      projects.splice(index, 1);
-      render();
+  // Services CRUD
+  function renderServiceList() {
+    const el = document.getElementById('serviceList');
+    const items = siteData.services || [];
+    el.innerHTML = items.map((svc, idx) => `
+      <div class="list-item">
+        <div>
+          <strong>${svc.title || ''}</strong>
+          <div class="list-item-meta">${(svc.bullets || []).join(' · ')}</div>
+        </div>
+        <div class="list-item-actions">
+          <button type="button" class="btn btn-light" onclick="editService(${idx})">Edit</button>
+          <button type="button" class="btn btn-danger" onclick="deleteService(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p class="upload-note" style="margin-top:12px;">No services yet.</p>';
+  }
+
+  window.editService = function(idx) {
+    const svc = siteData.services[idx];
+    if (!svc) return;
+    document.getElementById('serviceEditIndex').value = String(idx);
+    document.getElementById('serviceTitle').value = svc.title || '';
+    document.getElementById('serviceBullets').value = (svc.bullets || []).join('\n');
+    document.getElementById('serviceSubmitBtn').textContent = 'Save Service Edit';
+    document.getElementById('serviceCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.deleteService = function(idx) {
+    siteData.services.splice(idx, 1);
+    refreshAll();
+  };
+
+  document.getElementById('serviceCancelBtn').addEventListener('click', () => {
+    document.getElementById('serviceForm').reset();
+    document.getElementById('serviceEditIndex').value = '-1';
+    document.getElementById('serviceSubmitBtn').textContent = 'Add Service';
+    document.getElementById('serviceCancelBtn').style.display = 'none';
+  });
+
+  document.getElementById('serviceForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editIdx = Number(document.getElementById('serviceEditIndex').value);
+    const bullets = document.getElementById('serviceBullets').value
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean);
+    const entry = {
+      title: document.getElementById('serviceTitle').value.trim(),
+      bullets
+    };
+    if (editIdx >= 0 && siteData.services[editIdx]) {
+      siteData.services[editIdx] = entry;
+    } else {
+      siteData.services.push(entry);
+    }
+    e.target.reset();
+    document.getElementById('serviceEditIndex').value = '-1';
+    document.getElementById('serviceSubmitBtn').textContent = 'Add Service';
+    document.getElementById('serviceCancelBtn').style.display = 'none';
+    refreshAll();
+  });
+
+  // Projects CRUD
+  function renderProjectList() {
+    const el = document.getElementById('projectList');
+    const items = siteData.projects || [];
+    el.innerHTML = items.map((p, idx) => `
+      <div class="list-item">
+        <div>
+          <strong>${p.title || ''}</strong> (${p.category || ''}) ${p.featured ? '· <em>Featured</em>' : ''}
+          <div class="list-item-meta">Image: ${p.image || 'none'}${p.youtubeUrl ? ` · YouTube: ${p.youtubeUrl}` : ''}</div>
+          <div style="font-size:13px; margin-top:4px;">${p.shortDescription || ''}</div>
+        </div>
+        <div class="list-item-actions">
+          <button type="button" class="btn btn-light" onclick="editProject(${idx})">Edit</button>
+          <button type="button" class="btn btn-danger" onclick="deleteProject(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p class="upload-note" style="margin-top:12px;">No projects yet.</p>';
+  }
+
+  window.editProject = function(idx) {
+    const p = siteData.projects[idx];
+    if (!p) return;
+    document.getElementById('projectEditIndex').value = String(idx);
+    document.getElementById('projTitle').value = p.title || '';
+    document.getElementById('projCategory').value = p.category || '';
+    document.getElementById('projImage').value = p.image || '';
+    document.getElementById('projYoutube').value = p.youtubeUrl || '';
+    document.getElementById('projShort').value = p.shortDescription || '';
+    document.getElementById('projDetails').value = p.details || '';
+    document.getElementById('projFeatured').checked = Boolean(p.featured);
+    document.getElementById('projectSubmitBtn').textContent = 'Save Project Edit';
+    document.getElementById('projectCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.deleteProject = function(idx) {
+    siteData.projects.splice(idx, 1);
+    refreshAll();
+  };
+
+  document.getElementById('projectCancelBtn').addEventListener('click', () => {
+    document.getElementById('projectForm').reset();
+    document.getElementById('projectEditIndex').value = '-1';
+    document.getElementById('projFeatured').checked = true;
+    document.getElementById('projectSubmitBtn').textContent = 'Add Project';
+    document.getElementById('projectCancelBtn').style.display = 'none';
+  });
+
+  document.getElementById('projectForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editIdx = Number(document.getElementById('projectEditIndex').value);
+    const title = document.getElementById('projTitle').value.trim();
+    const existingId = (editIdx >= 0 && siteData.projects[editIdx] && siteData.projects[editIdx].id)
+      ? siteData.projects[editIdx].id
+      : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
+
+    const entry = {
+      id: existingId,
+      title,
+      category: document.getElementById('projCategory').value.trim(),
+      image: document.getElementById('projImage').value.trim(),
+      youtubeUrl: document.getElementById('projYoutube').value.trim(),
+      shortDescription: document.getElementById('projShort').value.trim(),
+      details: document.getElementById('projDetails').value.trim(),
+      featured: document.getElementById('projFeatured').checked
     };
 
-    document.getElementById('projectForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('title').value.trim();
-      projects.push({
-        id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now(),
-        title,
-        category: document.getElementById('category').value.trim(),
-        image: document.getElementById('image').value.trim(),
-        shortDescription: document.getElementById('shortDescription').value.trim(),
-        details: document.getElementById('details').value.trim(),
-        featured: document.getElementById('featured').checked
-      });
-      e.target.reset();
-      document.getElementById('featured').checked = true;
-      render();
+    if (editIdx >= 0 && siteData.projects[editIdx]) {
+      siteData.projects[editIdx] = entry;
+    } else {
+      siteData.projects.push(entry);
+    }
+
+    e.target.reset();
+    document.getElementById('projectEditIndex').value = '-1';
+    document.getElementById('projFeatured').checked = true;
+    document.getElementById('projectSubmitBtn').textContent = 'Add Project';
+    document.getElementById('projectCancelBtn').style.display = 'none';
+    refreshAll();
+  });
+
+  function refreshAll() {
+    renderExperienceList();
+    renderServiceList();
+    renderProjectList();
+    document.getElementById('jsonPreview').textContent = JSON.stringify(siteData, null, 2);
+  }
+
+  async function loadSiteData() {
+    if (window.location.protocol === 'file:') {
+      populateBioForm();
+      refreshAll();
+      return;
+    }
+    try {
+      const res = await fetch('site-data.json', { cache: 'no-store' });
+      if (res.ok) {
+        const loaded = await res.json();
+        siteData = {
+          bio: Object.assign({}, siteData.bio, loaded.bio || {}),
+          experience: Array.isArray(loaded.experience) ? loaded.experience : [],
+          services: Array.isArray(loaded.services) ? loaded.services : [],
+          projects: Array.isArray(loaded.projects) ? loaded.projects : []
+        };
+      }
+    } catch (_) {}
+    populateBioForm();
+    refreshAll();
+  }
+
+  document.getElementById('reloadDataBtn').addEventListener('click', loadSiteData);
+
+  document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+    collectBioFromForm();
+    refreshAll();
+    const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'site-data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+    collectBioFromForm();
+    refreshAll();
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(siteData, null, 2));
+      showStatus('Copied site-data.json to clipboard.');
+    } catch (_) {
+      showStatus('Could not copy automatically; copy from the preview box below.', true);
+    }
+  });
+
+  async function upsertGithubFile(owner, repo, branch, token, path, base64Content, message) {
+    const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    let sha;
+    const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+
+    const body = {
+      message,
+      content: base64Content,
+      branch
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiBase, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(body)
     });
 
-    document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'projects.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || `Failed to save ${path} (HTTP ${putRes.status})`);
+    }
+  }
 
-    document.getElementById('copyJsonBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(JSON.stringify(projects, null, 2));
-    });
-  </script>
+  document.getElementById('saveGithubBtn').addEventListener('click', async () => {
+    const owner = document.getElementById('ghOwner').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const branch = document.getElementById('ghBranch').value.trim() || 'main';
+    const token = document.getElementById('ghToken').value.trim();
+
+    if (!owner || !repo || !token) {
+      showStatus('Please enter GitHub Username, Repository Name, and Personal Access Token first.', true);
+      return;
+    }
+
+    collectBioFromForm();
+    refreshAll();
+
+    const saveBtn = document.getElementById('saveGithubBtn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'Saving...';
+
+    try {
+      for (const [filePath, base64] of pendingUploads.entries()) {
+        await upsertGithubFile(owner, repo, branch, token, filePath, base64, `Upload ${filePath} via CMS`);
+      }
+      pendingUploads.clear();
+
+      const jsonBase64 = utf8ToBase64(JSON.stringify(siteData, null, 2));
+      await upsertGithubFile(owner, repo, branch, token, 'site-data.json', jsonBase64, 'Update site-data.json via CMS');
+
+      showStatus('Saved to GitHub! GitHub Pages will update your live site in ~1 minute.');
+    } catch (err) {
+      showStatus(err.message || 'Error saving to GitHub.', true);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save to GitHub';
+    }
+  });
+
+  loadSiteData();
+</script>
+
 </body>
 </html>
