@@ -215,7 +215,7 @@
     <button type="button" class="tab-btn active" data-tab="bio">1. Bio &amp; About</button>
     <button type="button" class="tab-btn" data-tab="experience">2. Experience</button>
     <button type="button" class="tab-btn" data-tab="services">3. Services</button>
-    <button type="button" class="tab-btn" data-tab="projects">4. Projects &amp; YouTube</button>
+    <button type="button" class="tab-btn" data-tab="projects">4. Projects &amp; Media</button>
   </div>
 
   <!-- TAB 1: BIO & ABOUT -->
@@ -324,10 +324,10 @@
     <div id="serviceList"></div>
   </section>
 
-  <!-- TAB 4: PROJECTS & YOUTUBE -->
+  <!-- TAB 4: PROJECTS & MEDIA -->
   <section id="panel-projects" class="panel card">
-    <h2>Projects, Photos &amp; YouTube Links</h2>
-    <p class="sub">Add or edit portfolio projects, upload images to <code>Pictures/</code>, and attach optional YouTube video links that play inside the project pop-up modal.</p>
+    <h2>Projects, Photos &amp; Video Links</h2>
+    <p class="sub">Add or edit portfolio projects, add multiple photos into <code>Pictures/</code>, and attach multiple video links (YouTube, Vimeo, or Wistia) that play inside the project pop-up modal.</p>
 
     <form id="projectForm">
       <input type="hidden" id="projectEditIndex" value="-1">
@@ -338,13 +338,15 @@
       <label for="projCategory">Category</label>
       <input type="text" id="projCategory" required placeholder="e.g. Branding, UI/UX, AI & Motion">
 
-      <label for="projImage">Image Path (e.g. Pictures/my-project.png)</label>
-      <input type="text" id="projImage" required placeholder="Pictures/project-1.png">
-      <input type="file" id="projImageFile" accept="image/*" style="margin-top:8px;">
-      <p class="upload-note">If you pick an image file here, it will be uploaded to <code>Pictures/&lt;filename&gt;</code> when you click <strong>Save to GitHub</strong>.</p>
+      <label>Project Images (first one is also used as card cover; click + to add more)</label>
+      <div id="projImagesContainer" style="display:flex; flex-direction:column; gap:10px; margin-top:6px;"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button type="button" id="addProjImageRowBtn" class="btn btn-light">+ Add Another Photo</button>
+      </div>
+      <p class="upload-note">Choosing a file in any row queues it for upload into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
 
-      <label for="projYoutube">YouTube Link (optional)</label>
-      <input type="url" id="projYoutube" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+      <label for="projVideos">Video Links (optional — one URL per line: YouTube, Vimeo, or Wistia)</label>
+      <textarea id="projVideos" placeholder="https://vimeo.com/123456789&#10;https://www.youtube.com/watch?v=..."></textarea>
 
       <label for="projShort">Short Card Description</label>
       <textarea id="projShort" required placeholder="Short summary displayed on the portfolio card"></textarea>
@@ -395,7 +397,6 @@
     projects: []
   };
 
-  // Queued binary file uploads for GitHub: { path, base64 }
   const pendingUploads = new Map();
 
   function showStatus(msg, isError = false) {
@@ -424,20 +425,82 @@
     return btoa(bin);
   }
 
-  async function queueFileUpload(fileInput, targetInputId) {
+  async function queueFileUpload(fileInput, targetInputOrId) {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
+    const targetInput = typeof targetInputOrId === 'string'
+      ? document.getElementById(targetInputOrId)
+      : targetInputOrId;
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
     const repoPath = `Pictures/${safeName}`;
     const base64 = await fileToBase64(file);
     pendingUploads.set(repoPath, base64);
-    document.getElementById(targetInputId).value = repoPath;
+    if (targetInput) targetInput.value = repoPath;
     showStatus(`Queued ${repoPath} for upload when you click Save to GitHub.`);
   }
 
   document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage'));
   document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage'));
-  document.getElementById('projImageFile').addEventListener('change', (e) => queueFileUpload(e.target, 'projImage'));
+
+  // Dynamic Project Image Rows (starts with 3 rows, + button adds more)
+  const projImagesContainer = document.getElementById('projImagesContainer');
+
+  function addProjectImageRow(initialPath = '') {
+    const row = document.createElement('div');
+    row.className = 'proj-img-row';
+    row.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:#fafafa; padding:10px; border:1px solid var(--border); border-radius:6px;';
+
+    const pathInput = document.createElement('input');
+    pathInput.type = 'text';
+    pathInput.className = 'proj-img-path';
+    pathInput.placeholder = 'Pictures/project-photo.png';
+    pathInput.value = initialPath;
+    pathInput.style.flex = '1 1 240px';
+
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/*';
+    fileInput.style.maxWidth = '220px';
+    fileInput.addEventListener('change', (e) => queueFileUpload(e.target, pathInput));
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'btn btn-danger';
+    removeBtn.textContent = 'Remove';
+    removeBtn.addEventListener('click', () => {
+      row.remove();
+      if (!projImagesContainer.querySelector('.proj-img-row')) {
+        resetProjectImageRows([]);
+      }
+    });
+
+    row.appendChild(pathInput);
+    row.appendChild(fileInput);
+    row.appendChild(removeBtn);
+    projImagesContainer.appendChild(row);
+  }
+
+  function resetProjectImageRows(paths = []) {
+    projImagesContainer.innerHTML = '';
+    const count = Math.max(3, paths.length);
+    for (let i = 0; i < count; i++) {
+      addProjectImageRow(paths[i] || '');
+    }
+  }
+
+  document.getElementById('addProjImageRowBtn').addEventListener('click', () => {
+    addProjectImageRow('');
+  });
+
+  function getProjectImages(p) {
+    if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+    return p.image ? [p.image] : [];
+  }
+
+  function getProjectVideos(p) {
+    if (Array.isArray(p.videoUrls) && p.videoUrls.length) return p.videoUrls.filter(Boolean);
+    return p.youtubeUrl ? [p.youtubeUrl] : [];
+  }
 
   // Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -627,11 +690,14 @@
   function renderProjectList() {
     const el = document.getElementById('projectList');
     const items = siteData.projects || [];
-    el.innerHTML = items.map((p, idx) => `
+    el.innerHTML = items.map((p, idx) => {
+      const imgs = getProjectImages(p);
+      const vids = getProjectVideos(p);
+      return `
       <div class="list-item">
         <div>
           <strong>${p.title || ''}</strong> (${p.category || ''}) ${p.featured ? '· <em>Featured</em>' : ''}
-          <div class="list-item-meta">Image: ${p.image || 'none'}${p.youtubeUrl ? ` · YouTube: ${p.youtubeUrl}` : ''}</div>
+          <div class="list-item-meta">Photos: ${imgs.length}${vids.length ? ` · Videos: ${vids.length}` : ''}</div>
           <div style="font-size:13px; margin-top:4px;">${p.shortDescription || ''}</div>
         </div>
         <div class="list-item-actions">
@@ -639,7 +705,8 @@
           <button type="button" class="btn btn-danger" onclick="deleteProject(${idx})">Delete</button>
         </div>
       </div>
-    `).join('') || '<p class="upload-note" style="margin-top:12px;">No projects yet.</p>';
+    `;
+    }).join('') || '<p class="upload-note" style="margin-top:12px;">No projects yet.</p>';
   }
 
   window.editProject = function(idx) {
@@ -648,8 +715,8 @@
     document.getElementById('projectEditIndex').value = String(idx);
     document.getElementById('projTitle').value = p.title || '';
     document.getElementById('projCategory').value = p.category || '';
-    document.getElementById('projImage').value = p.image || '';
-    document.getElementById('projYoutube').value = p.youtubeUrl || '';
+    resetProjectImageRows(getProjectImages(p));
+    document.getElementById('projVideos').value = getProjectVideos(p).join('\n');
     document.getElementById('projShort').value = p.shortDescription || '';
     document.getElementById('projDetails').value = p.details || '';
     document.getElementById('projFeatured').checked = Boolean(p.featured);
@@ -657,15 +724,11 @@
     document.getElementById('projectCancelBtn').style.display = 'inline-flex';
   };
 
-  window.deleteProject = function(idx) {
-    siteData.projects.splice(idx, 1);
-    refreshAll();
-  };
-
   document.getElementById('projectCancelBtn').addEventListener('click', () => {
     document.getElementById('projectForm').reset();
     document.getElementById('projectEditIndex').value = '-1';
     document.getElementById('projFeatured').checked = true;
+    resetProjectImageRows([]);
     document.getElementById('projectSubmitBtn').textContent = 'Add Project';
     document.getElementById('projectCancelBtn').style.display = 'none';
   });
@@ -678,12 +741,22 @@
       ? siteData.projects[editIdx].id
       : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
 
+    const images = Array.from(projImagesContainer.querySelectorAll('.proj-img-path'))
+      .map(input => input.value.trim())
+      .filter(Boolean);
+
+    const videoUrls = document.getElementById('projVideos').value
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean);
+
     const entry = {
       id: existingId,
       title,
       category: document.getElementById('projCategory').value.trim(),
-      image: document.getElementById('projImage').value.trim(),
-      youtubeUrl: document.getElementById('projYoutube').value.trim(),
+      image: images[0] || '',
+      images,
+      videoUrls,
       shortDescription: document.getElementById('projShort').value.trim(),
       details: document.getElementById('projDetails').value.trim(),
       featured: document.getElementById('projFeatured').checked
@@ -698,6 +771,7 @@
     e.target.reset();
     document.getElementById('projectEditIndex').value = '-1';
     document.getElementById('projFeatured').checked = true;
+    resetProjectImageRows([]);
     document.getElementById('projectSubmitBtn').textContent = 'Add Project';
     document.getElementById('projectCancelBtn').style.display = 'none';
     refreshAll();
@@ -827,6 +901,7 @@
     }
   });
 
+  resetProjectImageRows([]);
   loadSiteData();
 </script>
 
