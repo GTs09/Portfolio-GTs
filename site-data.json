@@ -191,36 +191,6 @@
       "featured": true
     },
     {
-      "id": "project-2",
-      "title": "Project Name 2",
-      "category": "UI/UX",
-      "shortDescription": "Short description of the project.",
-      "details": "Full project overview, deliverables, and results for Project Name 2.",
-      "image": "project2-placeholder.png",
-      "youtubeUrl": "",
-      "featured": true
-    },
-    {
-      "id": "project-3",
-      "title": "Project Name 3",
-      "category": "Social Media",
-      "shortDescription": "Short description of the project.",
-      "details": "Full project overview, deliverables, and results for Project Name 3.",
-      "image": "project3-placeholder.png",
-      "youtubeUrl": "",
-      "featured": true
-    },
-    {
-      "id": "project-4",
-      "title": "Project Name 4",
-      "category": "AI & Motion",
-      "shortDescription": "Short description of the project.",
-      "details": "Full project overview, deliverables, and results for Project Name 4.",
-      "image": "project1-placeholder.png",
-      "youtubeUrl": "",
-      "featured": false
-    },
-    {
       "id": "1-1796303009298",
       "title": "1",
       "category": "2",
