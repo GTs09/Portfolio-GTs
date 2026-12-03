@@ -422,7 +422,7 @@
       <span class="eyebrow">Portfolio</span>
       <h2>Selected Work</h2>
     </div>
-    <div class="work-grid">
+    <div class="work-grid" id="selectedWorkGrid">
       <div class="work-card">
         <div class="thumb"><img src="project1-placeholder.png" alt="Project 1"></div>
         <h3>Project Name 1</h3>
@@ -469,6 +469,12 @@
         >View Project</button>
       </div>
     </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="projects.html" class="btn btn-dark">See All Projects</a>
+    </div>
+  </div>
+</section>
 
     <div style="text-align: center; margin-top: 40px;">
       <a href="projects.html" class="btn btn-dark">See All Projects</a>
@@ -600,33 +606,81 @@
   const projectModal = document.getElementById('projectModal');
   const closeProjectModal = document.getElementById('closeProjectModal');
 
-  function openProjectPopup(btn) {
-    if (!projectModal || !btn) return;
-    document.getElementById('modalTitle').textContent = btn.dataset.title || '';
-    document.getElementById('modalCategory').textContent = btn.dataset.category || '';
-    document.getElementById('modalDetails').textContent = btn.dataset.details || '';
+  function openProjectPopupFromData(data) {
+    if (!projectModal || !data) return;
+    document.getElementById('modalTitle').textContent = data.title || '';
+    document.getElementById('modalCategory').textContent = data.category || '';
+    document.getElementById('modalDetails').textContent = data.details || '';
     const img = document.getElementById('modalImage');
-    img.src = btn.dataset.image || '';
-    img.alt = btn.dataset.title || '';
+    img.src = data.image || '';
+    img.alt = data.title || '';
     projectModal.style.display = 'flex';
   }
 
-  document.querySelectorAll('.open-project-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openProjectPopup(btn);
+  function bindProjectCardEvents() {
+    document.querySelectorAll('.open-project-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProjectPopupFromData({
+          title: btn.dataset.title,
+          category: btn.dataset.category,
+          details: btn.dataset.details,
+          image: btn.dataset.image
+        });
+      });
     });
-  });
 
-  document.querySelectorAll('.work-card').forEach(card => {
-    const btn = card.querySelector('.open-project-btn');
-    if (!btn) return;
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      openProjectPopup(btn);
+    document.querySelectorAll('.work-card').forEach(card => {
+      const btn = card.querySelector('.open-project-btn');
+      if (!btn) return;
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        openProjectPopupFromData({
+          title: btn.dataset.title,
+          category: btn.dataset.category,
+          details: btn.dataset.details,
+          image: btn.dataset.image
+        });
+      });
     });
-  });
+  }
+
+  function renderWorkCards(containerId, items) {
+    const grid = document.getElementById(containerId);
+    if (!grid || !Array.isArray(items) || !items.length) return;
+    grid.innerHTML = items.map(p => `
+      <div class="work-card">
+        <div class="thumb"><img src="${p.image || ''}" alt="${p.title || ''}"></div>
+        <h3>${p.title || ''}</h3>
+        <p class="category">${p.category || ''}</p>
+        <p>${p.shortDescription || ''}</p>
+        <button
+          type="button"
+          class="btn btn-outline open-project-btn"
+          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+          data-title="${(p.title || '').replace(/"/g, '&quot;')}"
+          data-category="${(p.category || '').replace(/"/g, '&quot;')}"
+          data-image="${(p.image || '').replace(/"/g, '&quot;')}"
+          data-details="${(p.details || '').replace(/"/g, '&quot;')}"
+        >View Project</button>
+      </div>
+    `).join('');
+    bindProjectCardEvents();
+  }
+
+  bindProjectCardEvents();
+
+  if (window.location.protocol !== 'file:') {
+    fetch('projects.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!Array.isArray(data) || !data.length) return;
+        const featured = data.filter(item => item.featured);
+        renderWorkCards('selectedWorkGrid', featured.length ? featured.slice(0, 3) : data.slice(0, 3));
+      })
+      .catch(() => {});
+  }
 
   function closeModal() {
     if (projectModal) projectModal.style.display = 'none';
