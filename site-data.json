@@ -1,0 +1,179 @@
+{
+  "bio": {
+    "statementPrefix": "I Turn Ideas Into",
+    "rotatingWords": ["Brands", "Identities", "Experiences", "Stories"],
+    "firstName": "Gari",
+    "lastName": "Tsarielashvili",
+    "subtitle": "Branding · Motion · Social · Web Design",
+    "heroDescription": "12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.",
+    "heroImage": "Pictures/GTS.png",
+    "aboutEyebrow": "About Me",
+    "aboutTitle": "Design that tells a story",
+    "aboutImage": "Pictures/Statue%20color.png",
+    "aboutParagraph1": "With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.",
+    "aboutParagraph2": "My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution."
+  },
+  "experience": [
+    {
+      "role": "Graphic & UI/UX Designer",
+      "company": "Alchemy",
+      "period": "2025–Present",
+      "current": true,
+      "description": "Currently designing brand and digital experiences for a Switzerland-based marketing company, supporting international client campaigns."
+    },
+    {
+      "role": "Graphic & UI/UX Designer",
+      "company": "Nexa Labs",
+      "period": "2021–2025",
+      "current": false,
+      "description": "Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast & Furious 9 team), and LVL Jewelry's e-commerce UI/UX."
+    },
+    {
+      "role": "Graphic & UI/UX Designer",
+      "company": "Strivvy",
+      "period": "2024",
+      "current": false,
+      "description": "Designed branding, logo, and website for a C2C platform connecting gamers and mentors; led marketing that helped secure investment and global expansion."
+    },
+    {
+      "role": "Graphic & UI/UX Designer",
+      "company": "Urjewelry",
+      "period": "2021–2023",
+      "current": false,
+      "description": "Shaped UI/UX and brand visuals for an e-commerce jewelry platform, strengthening its digital presence."
+    },
+    {
+      "role": "Co-Founder / Designer",
+      "company": "Dorani",
+      "period": "2020–2021",
+      "current": false,
+      "description": "Worked with the executive team to define strategic vision and manage design operations from the ground up."
+    },
+    {
+      "role": "Co-Founder / Designer",
+      "company": "Standout",
+      "period": "2018–2020",
+      "current": false,
+      "description": "Built and scaled a digital marketing company delivering design and marketing solutions for clients."
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "Tbilisi Central Hospital",
+      "period": "2019–2021",
+      "current": false,
+      "description": "Produced content for social media and internal communication, strengthening patient engagement."
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "Mogo",
+      "period": "2018–2019",
+      "current": false,
+      "description": "Designed city-wide banners and TV visuals for a major car leasing company, increasing brand visibility."
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "Julius Meinl",
+      "period": "2018",
+      "current": false,
+      "description": "Created promotional materials that boosted brand recognition for one of Georgia's largest coffee companies."
+    },
+    {
+      "role": "Graphic Designer",
+      "company": "Iota Group Design",
+      "period": "2015–2018",
+      "current": false,
+      "description": "Designed branding and marketing materials for a construction and interior design company."
+    },
+    {
+      "role": "Freelance Designer",
+      "company": "Greenline, GPI, Petcard & others",
+      "period": "2017–2020",
+      "current": false,
+      "description": "Delivered branding and marketing design across multiple startups and established companies in parallel."
+    }
+  ],
+  "services": [
+    {
+      "title": "Logo Design",
+      "bullets": ["Redesign & refinement", "Design from scratch", "Multiple concept directions"]
+    },
+    {
+      "title": "Logo Animation",
+      "bullets": ["Basic, standard & advanced motion", "Web, social & video formats", "Logo + animation packages"]
+    },
+    {
+      "title": "Social Media Design",
+      "bullets": ["Static post packages (3 / 6 / 9)", "Consistent visual style", "Platform-ready formats"]
+    },
+    {
+      "title": "Promo Video Editing",
+      "bullets": ["Reels & short-form video", "Text overlays & motion effects", "Branded, polished endings"]
+    },
+    {
+      "title": "Custom Font Design",
+      "bullets": ["From existing vector letters", "Fully custom typeface", "Unique brand identity element"]
+    },
+    {
+      "title": "Website Design (Figma)",
+      "bullets": ["Starter, standard & advanced tiers", "Desktop & mobile versions", "Interactive prototypes"]
+    },
+    {
+      "title": "Existing Figma Improvements",
+      "bullets": ["Visual refinements", "UX improvements", "New sections or pages"]
+    },
+    {
+      "title": "Hourly Collaboration",
+      "bullets": ["Ongoing design support", "Iterations & improvements", "Flexible long-term work"]
+    },
+    {
+      "title": "Branding (Brand Book)",
+      "bullets": ["Full visual identity guidelines", "Logo usage, color & typography rules", "Consistent brand documentation"]
+    },
+    {
+      "title": "AI Content & Video",
+      "bullets": ["Custom AI characters & concepts", "AI-assisted video & motion", "Campaign visuals & variations"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "Project Name 1",
+      "category": "Branding",
+      "shortDescription": "Short description of the project.",
+      "details": "Full project overview, deliverables, and results for Project Name 1.",
+      "image": "project1-placeholder.png",
+      "youtubeUrl": "",
+      "featured": true
+    },
+    {
+      "id": "project-2",
+      "title": "Project Name 2",
+      "category": "UI/UX",
+      "shortDescription": "Short description of the project.",
+      "details": "Full project overview, deliverables, and results for Project Name 2.",
+      "image": "project2-placeholder.png",
+      "youtubeUrl": "",
+      "featured": true
+    },
+    {
+      "id": "project-3",
+      "title": "Project Name 3",
+      "category": "Social Media",
+      "shortDescription": "Short description of the project.",
+      "details": "Full project overview, deliverables, and results for Project Name 3.",
+      "image": "project3-placeholder.png",
+      "youtubeUrl": "",
+      "featured": true
+    },
+    {
+      "id": "project-4",
+      "title": "Project Name 4",
+      "category": "AI & Motion",
+      "shortDescription": "Short description of the project.",
+      "details": "Full project overview, deliverables, and results for Project Name 4.",
+      "image": "project1-placeholder.png",
+      "youtubeUrl": "",
+      "featured": false
+    }
+  ]
+}
