@@ -1,7 +1,12 @@
 {
   "bio": {
     "statementPrefix": "I Turn Ideas Into",
-    "rotatingWords": ["Brands", "Identities", "Experiences", "Stories"],
+    "rotatingWords": [
+      "Brands",
+      "Identities",
+      "Experiences",
+      "Stories"
+    ],
     "firstName": "Gari",
     "lastName": "Tsarielashvili",
     "subtitle": "Branding · Motion · Social · Web Design",
@@ -95,43 +100,83 @@
   "services": [
     {
       "title": "Logo Design",
-      "bullets": ["Redesign & refinement", "Design from scratch", "Multiple concept directions"]
+      "bullets": [
+        "Redesign & refinement",
+        "Design from scratch",
+        "Multiple concept directions"
+      ]
     },
     {
       "title": "Logo Animation",
-      "bullets": ["Basic, standard & advanced motion", "Web, social & video formats", "Logo + animation packages"]
+      "bullets": [
+        "Basic, standard & advanced motion",
+        "Web, social & video formats",
+        "Logo + animation packages"
+      ]
     },
     {
       "title": "Social Media Design",
-      "bullets": ["Static post packages (3 / 6 / 9)", "Consistent visual style", "Platform-ready formats"]
+      "bullets": [
+        "Static post packages (3 / 6 / 9)",
+        "Consistent visual style",
+        "Platform-ready formats"
+      ]
     },
     {
       "title": "Promo Video Editing",
-      "bullets": ["Reels & short-form video", "Text overlays & motion effects", "Branded, polished endings"]
+      "bullets": [
+        "Reels & short-form video",
+        "Text overlays & motion effects",
+        "Branded, polished endings"
+      ]
     },
     {
       "title": "Custom Font Design",
-      "bullets": ["From existing vector letters", "Fully custom typeface", "Unique brand identity element"]
+      "bullets": [
+        "From existing vector letters",
+        "Fully custom typeface",
+        "Unique brand identity element"
+      ]
     },
     {
       "title": "Website Design (Figma)",
-      "bullets": ["Starter, standard & advanced tiers", "Desktop & mobile versions", "Interactive prototypes"]
+      "bullets": [
+        "Starter, standard & advanced tiers",
+        "Desktop & mobile versions",
+        "Interactive prototypes"
+      ]
     },
     {
       "title": "Existing Figma Improvements",
-      "bullets": ["Visual refinements", "UX improvements", "New sections or pages"]
+      "bullets": [
+        "Visual refinements",
+        "UX improvements",
+        "New sections or pages"
+      ]
     },
     {
       "title": "Hourly Collaboration",
-      "bullets": ["Ongoing design support", "Iterations & improvements", "Flexible long-term work"]
+      "bullets": [
+        "Ongoing design support",
+        "Iterations & improvements",
+        "Flexible long-term work"
+      ]
     },
     {
       "title": "Branding (Brand Book)",
-      "bullets": ["Full visual identity guidelines", "Logo usage, color & typography rules", "Consistent brand documentation"]
+      "bullets": [
+        "Full visual identity guidelines",
+        "Logo usage, color & typography rules",
+        "Consistent brand documentation"
+      ]
     },
     {
       "title": "AI Content & Video",
-      "bullets": ["Custom AI characters & concepts", "AI-assisted video & motion", "Campaign visuals & variations"]
+      "bullets": [
+        "Custom AI characters & concepts",
+        "AI-assisted video & motion",
+        "Campaign visuals & variations"
+      ]
     }
   ],
   "projects": [
@@ -174,6 +219,16 @@
       "image": "project1-placeholder.png",
       "youtubeUrl": "",
       "featured": false
+    },
+    {
+      "id": "1-1796303009298",
+      "title": "1",
+      "category": "2",
+      "image": "Pictures/34f1670174618b545cf2f76116e90591.jpg",
+      "youtubeUrl": "",
+      "shortDescription": "1",
+      "details": "3",
+      "featured": true
     }
   ]
 }
