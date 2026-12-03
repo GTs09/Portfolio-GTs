@@ -199,6 +199,24 @@
       "shortDescription": "1",
       "details": "3",
       "featured": true
+    },
+    {
+      "id": "mogo-tv-commercial-city-billboard-campaign-1796318404653",
+      "title": "Mogo — TV Commercial & City Billboard Campaign",
+      "category": "Motion & Print Advertising",
+      "image": "Pictures/______1-01.jpg",
+      "images": [
+        "Pictures/______1-01.jpg",
+        "Pictures/______1-02.jpg",
+        "Pictures/______1-03.jpg"
+      ],
+      "videoUrls": [
+        "https://garisuzuki.wistia.com/s/gdrrxmmlk54duhq",
+        "https://garisuzuki.wistia.com/s/o04gbc4kbems53l"
+      ],
+      "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
+      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
+      "featured": true
     }
   ]
 }
