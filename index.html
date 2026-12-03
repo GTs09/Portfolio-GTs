@@ -269,7 +269,8 @@
 <section class="statement" id="home">
   <div class="container">
     <div class="big-statement">
-      I Turn Ideas Into <span class="rotator"><span>Brands</span><span>Identities</span><span>Experiences</span><span>Stories</span></span>
+      <span id="statementPrefix">I Turn Ideas Into</span>
+      <span class="rotator" id="statementRotator"><span>Brands</span><span>Identities</span><span>Experiences</span><span>Stories</span></span>
     </div>
   </div>
 </section>
@@ -277,16 +278,16 @@
 <section class="hero-wrap">
   <div class="container hero">
     <div class="hero-text">
-      <h1>Gari <span class="accent">Tsarielashvili</span></h1>
-      <p class="subtitle">Branding · Motion · Social · Web Design</p>
-      <p class="hero-desc">12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.</p>
+      <h1 id="heroHeading">Gari <span class="accent">Tsarielashvili</span></h1>
+      <p class="subtitle" id="heroSubtitle">Branding · Motion · Social · Web Design</p>
+      <p class="hero-desc" id="heroDesc">12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.</p>
       <div class="hero-buttons">
         <a href="#work" class="btn btn-dark">View Work</a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
       </div>
     </div>
     <div class="hero-image">
-      <img src="Pictures/GTS.png" alt="Marble bust statue">
+      <img id="heroImage" src="Pictures/GTS.png" alt="Marble bust statue">
     </div>
   </div>
 </section>
@@ -295,13 +296,13 @@
   <div class="bg-shape dark" style="width:400px;height:400px;top:10%;left:-200px;"></div>
   <div class="container about-section reveal">
     <div class="about-image">
-      <img src="Pictures/Statue%20color.png" alt="Holographic statue">
+      <img id="aboutImage" src="Pictures/Statue%20color.png" alt="Holographic statue">
     </div>
     <div class="about-text">
-      <span class="eyebrow">About Me</span>
-      <h2>Design that tells a story</h2>
-      <p>With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.</p>
-      <p>My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution.</p>
+      <span class="eyebrow" id="aboutEyebrow">About Me</span>
+      <h2 id="aboutTitle">Design that tells a story</h2>
+      <p id="aboutP1">With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.</p>
+      <p id="aboutP2">My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution.</p>
     </div>
   </div>
 </section>
@@ -356,7 +357,7 @@
       <p>A path shaped by branding, product design, and building things from the ground up.</p>
     </div>
 
-    <div class="experience-grid">
+    <div class="experience-grid" id="experienceGrid">
       <div class="exp-card current">
         <div class="role">Graphic & UI/UX Designer</div>
         <div class="meta"><span class="company">Alchemy</span> · 2025–Present</div>
@@ -436,6 +437,7 @@
           data-category="Branding"
           data-image="project1-placeholder.png"
           data-details="Full project overview, deliverables, and results for Project Name 1."
+          data-youtube=""
         >View Project</button>
       </div>
       <div class="work-card">
@@ -451,6 +453,7 @@
           data-category="UI/UX"
           data-image="project2-placeholder.png"
           data-details="Full project overview, deliverables, and results for Project Name 2."
+          data-youtube=""
         >View Project</button>
       </div>
       <div class="work-card">
@@ -466,15 +469,10 @@
           data-category="Social Media"
           data-image="project3-placeholder.png"
           data-details="Full project overview, deliverables, and results for Project Name 3."
+          data-youtube=""
         >View Project</button>
       </div>
     </div>
-
-    <div style="text-align: center; margin-top: 40px;">
-      <a href="projects.html" class="btn btn-dark">See All Projects</a>
-    </div>
-  </div>
-</section>
 
     <div style="text-align: center; margin-top: 40px;">
       <a href="projects.html" class="btn btn-dark">See All Projects</a>
@@ -490,7 +488,7 @@
       <h2>What I Offer</h2>
       <p>A range of design services tailored to brands, startups, and businesses — from identity to full digital experiences.</p>
     </div>
-    <div class="services-grid">
+    <div class="services-grid" id="servicesGrid">
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg></div>
         <h3>Logo Design</h3>
@@ -591,6 +589,9 @@
     <p id="modalCategory" style="font-size:13px; color:#939393; margin-bottom:6px;"></p>
     <h3 id="modalTitle" style="font-size:24px; margin-bottom:14px;"></h3>
     <img id="modalImage" src="" alt="" style="width:100%; max-height:340px; object-fit:cover; border-radius:6px; margin-bottom:16px;">
+    <div id="modalVideoWrap" style="display:none; margin-bottom:16px; aspect-ratio:16/9;">
+      <iframe id="modalVideoFrame" src="" title="Project Video" style="width:100%; height:100%; border:0; border-radius:6px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
     <p id="modalDetails" style="font-size:15px; line-height:1.6;"></p>
   </div>
 </div>
@@ -606,14 +607,43 @@
   const projectModal = document.getElementById('projectModal');
   const closeProjectModal = document.getElementById('closeProjectModal');
 
+  function getYouTubeEmbedUrl(url) {
+    if (!url) return '';
+    const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+  }
+
+  function escapeAttr(val) {
+    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+
   function openProjectPopupFromData(data) {
     if (!projectModal || !data) return;
     document.getElementById('modalTitle').textContent = data.title || '';
     document.getElementById('modalCategory').textContent = data.category || '';
     document.getElementById('modalDetails').textContent = data.details || '';
+
     const img = document.getElementById('modalImage');
-    img.src = data.image || '';
-    img.alt = data.title || '';
+    if (data.image) {
+      img.src = data.image;
+      img.alt = data.title || '';
+      img.style.display = 'block';
+    } else {
+      img.src = '';
+      img.style.display = 'none';
+    }
+
+    const videoWrap = document.getElementById('modalVideoWrap');
+    const videoFrame = document.getElementById('modalVideoFrame');
+    const embedUrl = getYouTubeEmbedUrl(data.youtube || '');
+    if (embedUrl) {
+      videoFrame.src = embedUrl;
+      videoWrap.style.display = 'block';
+    } else {
+      videoFrame.src = '';
+      videoWrap.style.display = 'none';
+    }
+
     projectModal.style.display = 'flex';
   }
 
@@ -625,7 +655,8 @@
           title: btn.dataset.title,
           category: btn.dataset.category,
           details: btn.dataset.details,
-          image: btn.dataset.image
+          image: btn.dataset.image,
+          youtube: btn.dataset.youtube
         });
       });
     });
@@ -640,7 +671,8 @@
           title: btn.dataset.title,
           category: btn.dataset.category,
           details: btn.dataset.details,
-          image: btn.dataset.image
+          image: btn.dataset.image,
+          youtube: btn.dataset.youtube
         });
       });
     });
@@ -651,7 +683,7 @@
     if (!grid || !Array.isArray(items) || !items.length) return;
     grid.innerHTML = items.map(p => `
       <div class="work-card">
-        <div class="thumb"><img src="${p.image || ''}" alt="${p.title || ''}"></div>
+        <div class="thumb"><img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.title)}"></div>
         <h3>${p.title || ''}</h3>
         <p class="category">${p.category || ''}</p>
         <p>${p.shortDescription || ''}</p>
@@ -659,31 +691,85 @@
           type="button"
           class="btn btn-outline open-project-btn"
           style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="${(p.title || '').replace(/"/g, '&quot;')}"
-          data-category="${(p.category || '').replace(/"/g, '&quot;')}"
-          data-image="${(p.image || '').replace(/"/g, '&quot;')}"
-          data-details="${(p.details || '').replace(/"/g, '&quot;')}"
+          data-title="${escapeAttr(p.title)}"
+          data-category="${escapeAttr(p.category)}"
+          data-image="${escapeAttr(p.image)}"
+          data-details="${escapeAttr(p.details)}"
+          data-youtube="${escapeAttr(p.youtubeUrl)}"
         >View Project</button>
       </div>
     `).join('');
     bindProjectCardEvents();
   }
 
+  function applyBioData(bio) {
+    if (!bio) return;
+    if (bio.statementPrefix) document.getElementById('statementPrefix').textContent = bio.statementPrefix;
+    if (Array.isArray(bio.rotatingWords) && bio.rotatingWords.length) {
+      const words = bio.rotatingWords.slice(0, 4);
+      document.getElementById('statementRotator').innerHTML = words.map(w => `<span>${w}</span>`).join('');
+    }
+    if (bio.firstName || bio.lastName) {
+      document.getElementById('heroHeading').innerHTML = `${bio.firstName || ''} <span class="accent">${bio.lastName || ''}</span>`;
+    }
+    if (bio.subtitle) document.getElementById('heroSubtitle').textContent = bio.subtitle;
+    if (bio.heroDescription) document.getElementById('heroDesc').textContent = bio.heroDescription;
+    if (bio.heroImage) document.getElementById('heroImage').src = bio.heroImage;
+    if (bio.aboutEyebrow) document.getElementById('aboutEyebrow').textContent = bio.aboutEyebrow;
+    if (bio.aboutTitle) document.getElementById('aboutTitle').textContent = bio.aboutTitle;
+    if (bio.aboutImage) document.getElementById('aboutImage').src = bio.aboutImage;
+    if (bio.aboutParagraph1) document.getElementById('aboutP1').textContent = bio.aboutParagraph1;
+    if (bio.aboutParagraph2) document.getElementById('aboutP2').textContent = bio.aboutParagraph2;
+  }
+
+  function applyExperienceData(expList) {
+    const grid = document.getElementById('experienceGrid');
+    if (!grid || !Array.isArray(expList) || !expList.length) return;
+    grid.innerHTML = expList.map(item => `
+      <div class="exp-card${item.current ? ' current' : ''}">
+        <div class="role">${item.role || ''}</div>
+        <div class="meta"><span class="company">${item.company || ''}</span>${item.period ? ` · ${item.period}` : ''}</div>
+        <p class="desc">${item.description || ''}</p>
+      </div>
+    `).join('');
+  }
+
+  function applyServicesData(serviceList) {
+    const grid = document.getElementById('servicesGrid');
+    if (!grid || !Array.isArray(serviceList) || !serviceList.length) return;
+    grid.innerHTML = serviceList.map(svc => `
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg></div>
+        <h3>${svc.title || ''}</h3>
+        <ul>${(Array.isArray(svc.bullets) ? svc.bullets : []).map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+  }
+
   bindProjectCardEvents();
 
   if (window.location.protocol !== 'file:') {
-    fetch('projects.json')
+    fetch('site-data.json')
       .then(res => res.ok ? res.json() : null)
       .then(data => {
-        if (!Array.isArray(data) || !data.length) return;
-        const featured = data.filter(item => item.featured);
-        renderWorkCards('selectedWorkGrid', featured.length ? featured.slice(0, 3) : data.slice(0, 3));
+        if (!data) return;
+        applyBioData(data.bio);
+        applyExperienceData(data.experience);
+        applyServicesData(data.services);
+        if (Array.isArray(data.projects) && data.projects.length) {
+          const featured = data.projects.filter(item => item.featured);
+          renderWorkCards('selectedWorkGrid', featured.length ? featured.slice(0, 3) : data.projects.slice(0, 3));
+        }
       })
       .catch(() => {});
   }
 
   function closeModal() {
-    if (projectModal) projectModal.style.display = 'none';
+    if (projectModal) {
+      const videoFrame = document.getElementById('modalVideoFrame');
+      if (videoFrame) videoFrame.src = '';
+      projectModal.style.display = 'none';
+    }
   }
 
   if (closeProjectModal) closeProjectModal.addEventListener('click', closeModal);
