@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gari Tsarielashvili — Design Portfolio</title>
-<meta property="og:title" content="Gari Tsarielashvili — Design Portfolio">
-<meta property="og:description" content="12+ years in graphic design, 6 years in UI/UX. Branding, Motion, Social & Web Design.">
-<meta property="og:image" content="Pictures/GTS.png">
-<meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23C1121F%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2768%27%20font-size%3D%2760%27%20font-family%3D%27Arial%2C%20sans-serif%27%20font-weight%3D%27800%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,7 +253,7 @@
 
 <div class="nav-outer">
   <div class="nav">
-    <a href="#home" class="logo" id="navLogo">Gari Tsarielashvili</a>
+    <a href="#home" class="logo">Gari Tsarielashvili</a>
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -273,7 +269,8 @@
 <section class="statement" id="home">
   <div class="container">
     <div class="big-statement">
-      I Turn Ideas Into <span class="rotator"><span>Brands</span><span>Identities</span><span>Experiences</span><span>Stories</span></span>
+      <span id="statementPrefix">I Turn Ideas Into</span>
+      <span class="rotator" id="statementRotator"><span>Brands</span><span>Identities</span><span>Experiences</span><span>Stories</span></span>
     </div>
   </div>
 </section>
@@ -281,16 +278,16 @@
 <section class="hero-wrap">
   <div class="container hero">
     <div class="hero-text">
-      <h1>Gari <span class="accent">Tsarielashvili</span></h1>
-      <p class="subtitle">Branding · Motion · Social · Web Design</p>
-      <p class="hero-desc">12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.</p>
+      <h1 id="heroHeading">Gari <span class="accent">Tsarielashvili</span></h1>
+      <p class="subtitle" id="heroSubtitle">Branding · Motion · Social · Web Design</p>
+      <p class="hero-desc" id="heroDesc">12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.</p>
       <div class="hero-buttons">
         <a href="#work" class="btn btn-dark">View Work</a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
       </div>
     </div>
     <div class="hero-image">
-      <img src="Pictures/GTS.png" alt="Marble bust statue">
+      <img id="heroImage" src="Pictures/GTS.png" alt="Marble bust statue">
     </div>
   </div>
 </section>
@@ -299,13 +296,13 @@
   <div class="bg-shape dark" style="width:400px;height:400px;top:10%;left:-200px;"></div>
   <div class="container about-section reveal">
     <div class="about-image">
-      <img src="Pictures/Statue%20color.png" alt="Holographic statue" loading="lazy">
+      <img id="aboutImage" src="Pictures/Statue%20color.png" alt="Holographic statue">
     </div>
     <div class="about-text">
-      <span class="eyebrow">About Me</span>
-      <h2>Design that tells a story</h2>
-      <p>With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.</p>
-      <p>My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution.</p>
+      <span class="eyebrow" id="aboutEyebrow">About Me</span>
+      <h2 id="aboutTitle">Design that tells a story</h2>
+      <p id="aboutP1">With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.</p>
+      <p id="aboutP2">My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution.</p>
     </div>
   </div>
 </section>
@@ -315,7 +312,7 @@
     <div class="skills-content">
       <div class="section-head">
         <span class="eyebrow">Skills</span>
-        <h2>Tools &amp; Expertise</h2>
+        <h2>Tools & Expertise</h2>
         <p>Software and disciplines I use daily to bring ideas from concept to finished product.</p>
       </div>
 
@@ -340,14 +337,14 @@
           <span class="tag">UI/UX Design</span>
           <span class="tag">Motion Design</span>
           <span class="tag">Video Editing</span>
-          <span class="tag">Digital &amp; Print Marketing</span>
+          <span class="tag">Digital & Print Marketing</span>
           <span class="tag">Campaign Development</span>
           <span class="tag">Project Management</span>
         </div>
       </div>
     </div>
     <div class="skills-image">
-      <img src="Pictures/AS%201.png" alt="Marble drapery texture" loading="lazy">
+      <img src="Pictures/AS%201.png" alt="Marble drapery texture">
     </div>
   </div>
 </section>
@@ -362,22 +359,22 @@
 
     <div class="experience-grid" id="experienceGrid">
       <div class="exp-card current">
-        <div class="role">Graphic &amp; UI/UX Designer</div>
+        <div class="role">Graphic & UI/UX Designer</div>
         <div class="meta"><span class="company">Alchemy</span> · 2025–Present</div>
         <p class="desc">Currently designing brand and digital experiences for a Switzerland-based marketing company, supporting international client campaigns.</p>
       </div>
       <div class="exp-card">
-        <div class="role">Graphic &amp; UI/UX Designer</div>
+        <div class="role">Graphic & UI/UX Designer</div>
         <div class="meta"><span class="company">Nexa Labs</span> · 2021–2025</div>
-        <p class="desc">Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast &amp; Furious 9 team), and LVL Jewelry's e-commerce UI/UX.</p>
+        <p class="desc">Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast & Furious 9 team), and LVL Jewelry's e-commerce UI/UX.</p>
       </div>
       <div class="exp-card">
-        <div class="role">Graphic &amp; UI/UX Designer</div>
+        <div class="role">Graphic & UI/UX Designer</div>
         <div class="meta"><span class="company">Strivvy</span> · 2024</div>
         <p class="desc">Designed branding, logo, and website for a C2C platform connecting gamers and mentors; led marketing that helped secure investment and global expansion.</p>
       </div>
       <div class="exp-card">
-        <div class="role">Graphic &amp; UI/UX Designer</div>
+        <div class="role">Graphic & UI/UX Designer</div>
         <div class="meta"><span class="company">Urjewelry</span> · 2021–2023</div>
         <p class="desc">Shaped UI/UX and brand visuals for an e-commerce jewelry platform, strengthening its digital presence.</p>
       </div>
@@ -413,7 +410,7 @@
       </div>
       <div class="exp-card">
         <div class="role">Freelance Designer</div>
-        <div class="meta"><span class="company">Greenline, GPI, Petcard &amp; others</span> · 2017–2020</div>
+        <div class="meta"><span class="company">Greenline, GPI, Petcard & others</span> · 2017–2020</div>
         <p class="desc">Delivered branding and marketing design across multiple startups and established companies in parallel.</p>
       </div>
     </div>
@@ -428,25 +425,55 @@
     </div>
     <div class="work-grid" id="selectedWorkGrid">
       <div class="work-card">
-        <div class="thumb"><img src="project1-placeholder.png" alt="Project 1" loading="lazy"></div>
+        <div class="thumb"><img src="project1-placeholder.png" alt="Project 1"></div>
         <h3>Project Name 1</h3>
         <p class="category">Branding</p>
         <p>Short description of the project.</p>
-        <button type="button" class="btn btn-outline open-project-btn" style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;" data-title="Project Name 1" data-category="Branding" data-image="project1-placeholder.png" data-details="Full project overview, deliverables, and results for Project Name 1.">View Project</button>
+        <button
+          type="button"
+          class="btn btn-outline open-project-btn"
+          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+          data-title="Project Name 1"
+          data-category="Branding"
+          data-image="project1-placeholder.png"
+          data-images='["project1-placeholder.png"]'
+          data-details="Full project overview, deliverables, and results for Project Name 1."
+          data-videos="[]"
+        >View Project</button>
       </div>
       <div class="work-card">
-        <div class="thumb"><img src="project2-placeholder.png" alt="Project 2" loading="lazy"></div>
+        <div class="thumb"><img src="project2-placeholder.png" alt="Project 2"></div>
         <h3>Project Name 2</h3>
         <p class="category">UI/UX</p>
         <p>Short description of the project.</p>
-        <button type="button" class="btn btn-outline open-project-btn" style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;" data-title="Project Name 2" data-category="UI/UX" data-image="project2-placeholder.png" data-details="Full project overview, deliverables, and results for Project Name 2.">View Project</button>
+        <button
+          type="button"
+          class="btn btn-outline open-project-btn"
+          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+          data-title="Project Name 2"
+          data-category="UI/UX"
+          data-image="project2-placeholder.png"
+          data-images='["project2-placeholder.png"]'
+          data-details="Full project overview, deliverables, and results for Project Name 2."
+          data-videos="[]"
+        >View Project</button>
       </div>
       <div class="work-card">
-        <div class="thumb"><img src="project3-placeholder.png" alt="Project 3" loading="lazy"></div>
+        <div class="thumb"><img src="project3-placeholder.png" alt="Project 3"></div>
         <h3>Project Name 3</h3>
         <p class="category">Social Media</p>
         <p>Short description of the project.</p>
-        <button type="button" class="btn btn-outline open-project-btn" style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;" data-title="Project Name 3" data-category="Social Media" data-image="project3-placeholder.png" data-details="Full project overview, deliverables, and results for Project Name 3.">View Project</button>
+        <button
+          type="button"
+          class="btn btn-outline open-project-btn"
+          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+          data-title="Project Name 3"
+          data-category="Social Media"
+          data-image="project3-placeholder.png"
+          data-images='["project3-placeholder.png"]'
+          data-details="Full project overview, deliverables, and results for Project Name 3."
+          data-videos="[]"
+        >View Project</button>
       </div>
     </div>
 
@@ -468,12 +495,12 @@
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg></div>
         <h3>Logo Design</h3>
-        <ul><li>Redesign &amp; refinement</li><li>Design from scratch</li><li>Multiple concept directions</li></ul>
+        <ul><li>Redesign & refinement</li><li>Design from scratch</li><li>Multiple concept directions</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg></div>
         <h3>Logo Animation</h3>
-        <ul><li>Basic, standard &amp; advanced motion</li><li>Web, social &amp; video formats</li><li>Logo + animation packages</li></ul>
+        <ul><li>Basic, standard & advanced motion</li><li>Web, social & video formats</li><li>Logo + animation packages</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
@@ -483,7 +510,7 @@
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3M4 6h9v12H4z"/></svg></div>
         <h3>Promo Video Editing</h3>
-        <ul><li>Reels &amp; short-form video</li><li>Text overlays &amp; motion effects</li><li>Branded, polished endings</li></ul>
+        <ul><li>Reels & short-form video</li><li>Text overlays & motion effects</li><li>Branded, polished endings</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 6a2 2 0 00-4-4L4 16v4z"/></svg></div>
@@ -493,7 +520,7 @@
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
         <h3>Website Design (Figma)</h3>
-        <ul><li>Starter, standard &amp; advanced tiers</li><li>Desktop &amp; mobile versions</li><li>Interactive prototypes</li></ul>
+        <ul><li>Starter, standard & advanced tiers</li><li>Desktop & mobile versions</li><li>Interactive prototypes</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
@@ -503,12 +530,12 @@
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <h3>Hourly Collaboration</h3>
-        <ul><li>Ongoing design support</li><li>Iterations &amp; improvements</li><li>Flexible long-term work</li></ul>
+        <ul><li>Ongoing design support</li><li>Iterations & improvements</li><li>Flexible long-term work</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
         <h3>Branding (Brand Book)</h3>
-        <ul><li>Full visual identity guidelines</li><li>Logo usage, color &amp; typography rules</li><li>Consistent brand documentation</li></ul>
+        <ul><li>Full visual identity guidelines</li><li>Logo usage, color & typography rules</li><li>Consistent brand documentation</li></ul>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3L11 6.5 14.5 8 11 9.5 9.5 13 8 9.5 4.5 8 8 6.5 9.5 3zM18 13l1 2.5L21.5 16.5 19 17.5 18 20l-1-2.5-2.5-1 2.5-1L18 13z"/></svg></div>
@@ -524,7 +551,7 @@
 </section>
 
 <section class="contact-section" id="contact">
-  <img class="footer-bg" src="Pictures/AS%20.png" alt="" loading="lazy">
+  <img class="footer-bg" src="Pictures/AS%20.png" alt="">
   <div class="container reveal">
     <span class="eyebrow">Contact</span>
     <h2>Get in Touch</h2>
@@ -564,7 +591,8 @@
     <button type="button" id="closeProjectModal" aria-label="Close modal" style="position:absolute; top:14px; right:18px; background:none; border:none; font-size:30px; line-height:1; cursor:pointer; color:#161616;">&times;</button>
     <p id="modalCategory" style="font-size:13px; color:#939393; margin-bottom:6px;"></p>
     <h3 id="modalTitle" style="font-size:26px; margin-bottom:18px;"></h3>
-    <img id="modalImage" src="" alt="" style="width:100%; height:auto; max-height:none; object-fit:contain; border-radius:6px; margin-bottom:20px; display:block;">
+    <div id="modalImagesWrap" style="display:none; flex-direction:column; gap:16px; margin-bottom:20px;"></div>
+    <div id="modalVideosWrap" style="display:none; flex-direction:column; gap:16px; margin-bottom:20px;"></div>
     <p id="modalDetails" style="font-size:15px; line-height:1.65;"></p>
   </div>
 </div>
@@ -580,34 +608,212 @@
   const projectModal = document.getElementById('projectModal');
   const closeProjectModal = document.getElementById('closeProjectModal');
 
-  function openModalData(data) {
+  function toVideoEmbedUrl(url) {
+    if (!url) return '';
+    const clean = url.trim();
+    const yt = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+
+    const vimeo = clean.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
+
+    if (/fast\.wistia\.net\/embed\/iframe\/|wistia\.com\/medias\//.test(clean)) {
+      const wId = clean.split('/').pop().split('?')[0];
+      return `https://fast.wistia.net/embed/iframe/${wId}`;
+    }
+    return '';
+  }
+
+  function escapeAttr(val) {
+    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+
+  function openProjectPopupFromData(data) {
     if (!projectModal || !data) return;
     document.getElementById('modalTitle').textContent = data.title || '';
     document.getElementById('modalCategory').textContent = data.category || '';
     document.getElementById('modalDetails').textContent = data.details || '';
-    const img = document.getElementById('modalImage');
-    img.src = data.image || '';
-    img.alt = data.title || '';
+
+    const imagesWrap = document.getElementById('modalImagesWrap');
+    const rawImages = Array.isArray(data.images) && data.images.length
+      ? data.images
+      : (data.image ? [data.image] : []);
+
+    if (rawImages.length) {
+      imagesWrap.innerHTML = rawImages.map((src, i) => `
+        <img src="${escapeAttr(src)}" alt="${escapeAttr(data.title || 'Project')} image ${i + 1}" style="width:100%; height:auto; max-height:none; object-fit:contain; border-radius:6px; display:block;">
+      `).join('');
+      imagesWrap.style.display = 'flex';
+    } else {
+      imagesWrap.innerHTML = '';
+      imagesWrap.style.display = 'none';
+    }
+
+    const videosWrap = document.getElementById('modalVideosWrap');
+    const rawVideos = Array.isArray(data.videos) ? data.videos : [];
+    const embedUrls = rawVideos.map(toVideoEmbedUrl).filter(Boolean);
+
+    if (embedUrls.length) {
+      videosWrap.innerHTML = embedUrls.map((src, i) => `
+        <div style="aspect-ratio:16/9; width:100%;">
+          <iframe src="${escapeAttr(src)}" title="Project Video ${i + 1}" style="width:100%; height:100%; border:0; border-radius:6px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `).join('');
+      videosWrap.style.display = 'flex';
+    } else {
+      videosWrap.innerHTML = '';
+      videosWrap.style.display = 'none';
+    }
+
     projectModal.style.display = 'flex';
   }
 
-  document.querySelectorAll('.open-project-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      openModalData({
-        title: btn.dataset.title,
-        category: btn.dataset.category,
-        details: btn.dataset.details,
-        image: btn.dataset.image
+  function bindProjectCardEvents() {
+    document.querySelectorAll('.open-project-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let images = [];
+        try { images = JSON.parse(btn.dataset.images || '[]'); } catch (_) {}
+        if (!images.length && btn.dataset.image) images = [btn.dataset.image];
+
+        let videos = [];
+        try { videos = JSON.parse(btn.dataset.videos || '[]'); } catch (_) {}
+        if (!videos.length && btn.dataset.youtube) videos = [btn.dataset.youtube];
+
+        openProjectPopupFromData({
+          title: btn.dataset.title,
+          category: btn.dataset.category,
+          details: btn.dataset.details,
+          image: btn.dataset.image,
+          images,
+          videos
+        });
       });
     });
-  });
+
+    document.querySelectorAll('.work-card').forEach(card => {
+      const btn = card.querySelector('.open-project-btn');
+      if (!btn) return;
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        btn.click();
+      });
+    });
+  }
+
+  function renderWorkCards(containerId, items) {
+    const grid = document.getElementById(containerId);
+    if (!grid || !Array.isArray(items) || !items.length) return;
+    grid.innerHTML = items.map(p => {
+      const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+      const vids = Array.isArray(p.videoUrls) ? p.videoUrls : (p.youtubeUrl ? [p.youtubeUrl] : []);
+      return `
+      <div class="work-card">
+        <div class="thumb"><img src="${escapeAttr(imgs[0] || p.image || '')}" alt="${escapeAttr(p.title)}"></div>
+        <h3>${p.title || ''}</h3>
+        <p class="category">${p.category || ''}</p>
+        <p>${p.shortDescription || ''}</p>
+        <button
+          type="button"
+          class="btn btn-outline open-project-btn"
+          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+          data-title="${escapeAttr(p.title)}"
+          data-category="${escapeAttr(p.category)}"
+          data-image="${escapeAttr(imgs[0] || p.image || '')}"
+          data-images="${escapeAttr(JSON.stringify(imgs))}"
+          data-details="${escapeAttr(p.details)}"
+          data-videos="${escapeAttr(JSON.stringify(vids))}"
+        >View Project</button>
+      </div>
+    `;
+    }).join('');
+    bindProjectCardEvents();
+  }
+
+  function applyBioData(bio) {
+    if (!bio) return;
+    if (bio.statementPrefix) document.getElementById('statementPrefix').textContent = bio.statementPrefix;
+    if (Array.isArray(bio.rotatingWords) && bio.rotatingWords.length) {
+      const words = bio.rotatingWords.slice(0, 4);
+      document.getElementById('statementRotator').innerHTML = words.map(w => `<span>${w}</span>`).join('');
+    }
+    if (bio.firstName || bio.lastName) {
+      document.getElementById('heroHeading').innerHTML = `${bio.firstName || ''} <span class="accent">${bio.lastName || ''}</span>`;
+    }
+    if (bio.subtitle) document.getElementById('heroSubtitle').textContent = bio.subtitle;
+    if (bio.heroDescription) document.getElementById('heroDesc').textContent = bio.heroDescription;
+    if (bio.heroImage) document.getElementById('heroImage').src = bio.heroImage;
+    if (bio.aboutEyebrow) document.getElementById('aboutEyebrow').textContent = bio.aboutEyebrow;
+    if (bio.aboutTitle) document.getElementById('aboutTitle').textContent = bio.aboutTitle;
+    if (bio.aboutImage) document.getElementById('aboutImage').src = bio.aboutImage;
+    if (bio.aboutParagraph1) document.getElementById('aboutP1').textContent = bio.aboutParagraph1;
+    if (bio.aboutParagraph2) document.getElementById('aboutP2').textContent = bio.aboutParagraph2;
+  }
+
+  function applyExperienceData(expList) {
+    const grid = document.getElementById('experienceGrid');
+    if (!grid || !Array.isArray(expList) || !expList.length) return;
+    grid.innerHTML = expList.map(item => `
+      <div class="exp-card${item.current ? ' current' : ''}">
+        <div class="role">${item.role || ''}</div>
+        <div class="meta"><span class="company">${item.company || ''}</span>${item.period ? ` · ${item.period}` : ''}</div>
+        <p class="desc">${item.description || ''}</p>
+      </div>
+    `).join('');
+  }
+
+  function applyServicesData(serviceList) {
+    const grid = document.getElementById('servicesGrid');
+    if (!grid || !Array.isArray(serviceList) || !serviceList.length) return;
+    grid.innerHTML = serviceList.map(svc => `
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg></div>
+        <h3>${svc.title || ''}</h3>
+        <ul>${(Array.isArray(svc.bullets) ? svc.bullets : []).map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+  }
+
+  bindProjectCardEvents();
+
+  if (window.location.protocol !== 'file:') {
+    fetch('site-data.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data) return;
+        applyBioData(data.bio);
+        applyExperienceData(data.experience);
+        applyServicesData(data.services);
+        if (Array.isArray(data.projects) && data.projects.length) {
+          const featured = data.projects.filter(item => item.featured);
+          renderWorkCards('selectedWorkGrid', featured.length ? featured.slice(0, 3) : data.projects.slice(0, 3));
+        }
+      })
+      .catch(() => {});
+  }
 
   function closeModal() {
-    if (projectModal) projectModal.style.display = 'none';
+    if (projectModal) {
+      const videosWrap = document.getElementById('modalVideosWrap');
+      if (videosWrap) {
+        videosWrap.innerHTML = '';
+        videosWrap.style.display = 'none';
+      }
+      projectModal.style.display = 'none';
+    }
   }
-  closeProjectModal.addEventListener('click', closeModal);
-  projectModal.addEventListener('click', (e) => { if (e.target === projectModal) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  if (closeProjectModal) closeProjectModal.addEventListener('click', closeModal);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
 </script>
+
 </body>
 </html>
