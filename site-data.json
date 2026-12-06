@@ -32,66 +32,122 @@
     {
       "icon": "logo-design",
       "title": "Logo Design",
-      "items": ["Redesign & refinement", "Design from scratch", "Multiple concept directions"]
+      "items": [
+        "Redesign & refinement",
+        "Design from scratch",
+        "Multiple concept directions"
+      ]
     },
     {
       "icon": "logo-animation",
       "title": "Logo Animation",
-      "items": ["Basic, standard & advanced motion", "Web, social & video formats", "Logo + animation packages"]
+      "items": [
+        "Basic, standard & advanced motion",
+        "Web, social & video formats",
+        "Logo + animation packages"
+      ]
     },
     {
       "icon": "social-media",
       "title": "Social Media Design",
-      "items": ["Static post packages (3 / 6 / 9)", "Consistent visual style", "Platform-ready formats"]
+      "items": [
+        "Static post packages (3 / 6 / 9)",
+        "Consistent visual style",
+        "Platform-ready formats"
+      ]
     },
     {
       "icon": "promo-video",
       "title": "Promo Video Editing",
-      "items": ["Reels & short-form video", "Text overlays & motion effects", "Branded, polished endings"]
+      "items": [
+        "Reels & short-form video",
+        "Text overlays & motion effects",
+        "Branded, polished endings"
+      ]
     },
     {
       "icon": "custom-font",
       "title": "Custom Font Design",
-      "items": ["From existing vector letters", "Fully custom typeface", "Unique brand identity element"]
+      "items": [
+        "From existing vector letters",
+        "Fully custom typeface",
+        "Unique brand identity element"
+      ]
     },
     {
       "icon": "website-design",
       "title": "Website Design (Figma)",
-      "items": ["Starter, standard & advanced tiers", "Desktop & mobile versions", "Interactive prototypes"]
+      "items": [
+        "Starter, standard & advanced tiers",
+        "Desktop & mobile versions",
+        "Interactive prototypes"
+      ]
     },
     {
       "icon": "figma-improvements",
       "title": "Existing Figma Improvements",
-      "items": ["Visual refinements", "UX improvements", "New sections or pages"]
+      "items": [
+        "Visual refinements",
+        "UX improvements",
+        "New sections or pages"
+      ]
     },
     {
       "icon": "hourly-collaboration",
       "title": "Hourly Collaboration",
-      "items": ["Ongoing design support", "Iterations & improvements", "Flexible long-term work"]
+      "items": [
+        "Ongoing design support",
+        "Iterations & improvements",
+        "Flexible long-term work"
+      ]
     },
     {
       "icon": "branding",
       "title": "Branding (Brand Book)",
-      "items": ["Full visual identity guidelines", "Logo usage, color & typography rules", "Consistent brand documentation"]
+      "items": [
+        "Full visual identity guidelines",
+        "Logo usage, color & typography rules",
+        "Consistent brand documentation"
+      ]
     },
     {
       "icon": "ai-content",
       "title": "AI Content & Video",
-      "items": ["Custom AI characters & concepts", "AI-assisted video & motion", "Campaign visuals & variations"]
+      "items": [
+        "Custom AI characters & concepts",
+        "AI-assisted video & motion",
+        "Campaign visuals & variations"
+      ]
     }
   ],
   "projects": [
     {
-      "id": "mogo-campaign",
-      "title": "Mogo — TV Commercial & City Billboard Campaign",
-      "category": "Motion & Print Advertising",
-      "shortDescription": "TV commercial, city billboards, and promotional banners for Mogo.",
-      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners.",
+      "id": "mogo-1796552214586",
+      "title": "Mogo",
+      "category": "TV",
+      "shortDescription": "mogo he",
+      "details": "dsfs",
       "featured": true,
       "media": [
-        { "type": "image", "src": "Pictures/mogo-1.jpg", "layout": "full" },
-        { "type": "image", "src": "Pictures/mogo-2.jpg", "layout": "auto" },
-        { "type": "image", "src": "Pictures/mogo-3.jpg", "layout": "auto" }
+        {
+          "type": "image",
+          "src": "Pictures/Frame_1.png",
+          "layout": "auto"
+        },
+        {
+          "type": "image",
+          "src": "Pictures/______1-01.jpg",
+          "layout": "auto"
+        },
+        {
+          "type": "image",
+          "src": "Pictures/______1-02.jpg",
+          "layout": "auto"
+        },
+        {
+          "type": "video",
+          "url": "https://garisuzuki.wistia.com/s/o04gbc4kbems53l"
+        }
       ]
     }
   ]
