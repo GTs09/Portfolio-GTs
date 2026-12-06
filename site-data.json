@@ -334,5 +334,17 @@
       "details": "A curated selection of motion design and video editing work produced for various brands, startups, and campaigns. Combining logo animations, kinetic typography, promotional reels, and broadcast/social motion graphics built in After Effects and Premiere Pro to bring brand stories and product messages to life.",
       "featured": true
     }
+],
+  "presentations": [
+    {
+      "id": "sample-presentation",
+      "title": "Brand & Campaign Presentation",
+      "category": "Brand Deck",
+      "coverImage": "Pictures/GTS.png",
+      "description": "Multi-page presentation deck overview.",
+      "pdfUrl": "",
+      "slides": []
+    }
   ]
+}
 }
