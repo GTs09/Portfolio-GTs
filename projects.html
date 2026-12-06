@@ -35,7 +35,7 @@
 
   .archive-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
   .archive-tab {
-    padding: 10px 20px;
+    padding: 10px 22px;
     border-radius: 999px;
     border: 1px solid #ddd;
     background: #fff;
@@ -230,12 +230,11 @@
 
 <main class="container">
   <span class="eyebrow">Archive</span>
-  <h1>All Projects &amp; Presentations</h1>
-  <p class="sub">Switch tabs to browse Graphics, Videos, or Presentations. Click any item to open it.</p>
+  <h1>All Projects</h1>
+  <p class="sub">Switch between Design, Videos, and Presentations. Click any item to open it.</p>
 
-  <div class="archive-tabs" role="tablist" aria-label="Archive Categories">
-    <button type="button" class="archive-tab active" data-tab="all">All</button>
-    <button type="button" class="archive-tab" data-tab="graphics">Graphics</button>
+  <div class="archive-tabs" role="tablist" aria-label="Project Categories">
+    <button type="button" class="archive-tab active" data-tab="design">Design</button>
     <button type="button" class="archive-tab" data-tab="videos">Videos</button>
     <button type="button" class="archive-tab" data-tab="presentations">Presentations</button>
   </div>
@@ -279,7 +278,7 @@
     </div>
 
     <div class="pres-controls-footer">
-      <span id="presCounter" class="pres-counter">Slide 1 / 1</span>
+      <span id="presCounter" class="pres-counter">Page 1</span>
       <div style="display:flex; gap:10px;">
         <button type="button" id="presPrevFootBtn" class="btn btn-outline" style="padding:8px 16px;">Previous</button>
         <button type="button" id="presNextFootBtn" class="btn btn-dark" style="padding:8px 16px;">Next</button>
@@ -296,7 +295,7 @@
 <script>
   let allProjects = [];
   let allPresentations = [];
-  let activeTab = 'all';
+  let activeTab = 'design';
 
   let currentPresentation = null;
   let currentSlideIndex = 0;
@@ -432,28 +431,31 @@
 
   function renderCurrentSlide() {
     const pages = getDeckPages(currentPresentation);
-    const total = Math.max(1, pages.length);
+    const isPdfOnly = pages.length === 1 && pages[0].kind === 'pdf';
     if (currentSlideIndex < 0) currentSlideIndex = 0;
-    if (currentSlideIndex >= total) currentSlideIndex = total - 1;
+    if (!isPdfOnly && currentSlideIndex >= pages.length) {
+      currentSlideIndex = Math.max(0, pages.length - 1);
+    }
 
-    const page = pages[currentSlideIndex];
+    const page = isPdfOnly ? pages[0] : pages[currentSlideIndex];
     const stage = document.getElementById('presSlideContent');
     const counter = document.getElementById('presCounter');
 
     if (!page) {
-      stage.innerHTML = '<p style="color:#fff;">No slides or PDF attached to this presentation yet.</p>';
-      counter.textContent = 'Page 0 / 0';
+      stage.innerHTML = '<p style="color:#fff;">No PDF or slides attached to this presentation yet.</p>';
+      counter.textContent = 'Page 0';
     } else if (page.kind === 'pdf') {
-      const viewerUrl = `${page.src}#page=${currentSlideIndex + 1}&view=FitH`;
+      const pageNum = currentSlideIndex + 1;
+      const viewerUrl = `${page.src}#page=${pageNum}&view=FitH`;
       stage.innerHTML = `<iframe src="${escapeAttr(viewerUrl)}" title="${escapeAttr(currentPresentation.title)} PDF"></iframe>`;
-      counter.textContent = `PDF Deck · Page ${currentSlideIndex + 1}`;
+      counter.textContent = `Page ${pageNum}`;
     } else {
       stage.innerHTML = `<img src="${escapeAttr(page.src)}" alt="${escapeAttr(currentPresentation.title)} — Slide ${currentSlideIndex + 1}">`;
-      counter.textContent = `Slide ${currentSlideIndex + 1} / ${total}`;
+      counter.textContent = `Slide ${currentSlideIndex + 1} / ${pages.length}`;
     }
 
     const canPrev = currentSlideIndex > 0;
-    const canNext = currentSlideIndex < pages.length - 1;
+    const canNext = isPdfOnly ? true : currentSlideIndex < pages.length - 1;
     presPrevBtn.disabled = !canPrev;
     presPrevFootBtn.disabled = !canPrev;
     presNextBtn.disabled = !canNext;
@@ -535,21 +537,44 @@
     if (e.key === 'Escape') closeProjectPopup();
   });
 
-  /* Archive Grid & Tabs */
+  /* 3 Tabs: Design, Videos, Presentations */
   function renderArchive() {
     const grid = document.getElementById('archiveGrid');
+
+    if (activeTab === 'presentations') {
+      grid.innerHTML = allPresentations.map((deck, idx) => {
+        const thumb = deck.coverImage || (Array.isArray(deck.slides) && deck.slides[0]) || 'Pictures/GTS.png';
+        return `
+          <div class="work-card" data-kind="presentation" data-pres-index="${idx}">
+            <div class="thumb"><img src="${escapeAttr(thumb)}" alt="${escapeAttr(deck.title)}"></div>
+            <h2>${escapeAttr(deck.title || '')}</h2>
+            <p class="category">${escapeAttr(deck.category || 'Presentation')}</p>
+            <p>${escapeAttr(deck.description || '')}</p>
+            <button
+              type="button"
+              class="btn btn-dark open-pres-btn"
+              style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+            >Open Presentation</button>
+          </div>
+        `;
+      }).join('') || '<p style="color:var(--gray);">No presentations yet.</p>';
+
+      grid.querySelectorAll('.work-card[data-kind="presentation"]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const idx = Number(card.dataset.presIndex);
+          if (allPresentations[idx]) openPresentationPlayer(allPresentations[idx]);
+        });
+      });
+      return;
+    }
+
     const filteredProjects = allProjects.filter(p => {
-      if (activeTab === 'all') return true;
       if (activeTab === 'videos') return isVideoProject(p);
-      if (activeTab === 'graphics') return !isVideoProject(p);
-      return false;
+      return !isVideoProject(p);
     });
 
-    const filteredPresentations = (activeTab === 'all' || activeTab === 'presentations')
-      ? allPresentations
-      : [];
-
-    const projectCardsHtml = filteredProjects.map((p, i) => {
+    grid.innerHTML = filteredProjects.map((p, i) => {
       const thumb = p.coverImage || getProjectImages(p)[0] || '';
       const imgs = getProjectImages(p);
       const vids = getProjectVideos(p);
@@ -572,26 +597,7 @@
           >View Project</button>
         </div>
       `;
-    }).join('');
-
-    const presCardsHtml = filteredPresentations.map((deck, idx) => {
-      const thumb = deck.coverImage || (Array.isArray(deck.slides) && deck.slides[0]) || 'Pictures/GTS.png';
-      return `
-        <div class="work-card" data-kind="presentation" data-pres-index="${idx}">
-          <div class="thumb"><img src="${escapeAttr(thumb)}" alt="${escapeAttr(deck.title)}"></div>
-          <h2>${escapeAttr(deck.title || '')}</h2>
-          <p class="category">${escapeAttr(deck.category || 'Presentation')}</p>
-          <p>${escapeAttr(deck.description || '')}</p>
-          <button
-            type="button"
-            class="btn btn-dark open-pres-btn"
-            style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          >Open Presentation</button>
-        </div>
-      `;
-    }).join('');
-
-    grid.innerHTML = (projectCardsHtml + presCardsHtml) || '<p style="color:var(--gray);">Nothing in this tab yet.</p>';
+    }).join('') || '<p style="color:var(--gray);">Nothing in this tab yet.</p>';
 
     grid.querySelectorAll('.work-card[data-kind="project"]').forEach(card => {
       const btn = card.querySelector('.open-project-btn');
@@ -611,14 +617,6 @@
         });
       });
     });
-
-    grid.querySelectorAll('.work-card[data-kind="presentation"]').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        const idx = Number(card.dataset.presIndex);
-        if (allPresentations[idx]) openPresentationPlayer(allPresentations[idx]);
-      });
-    });
   }
 
   function setActiveTab(tabName) {
@@ -636,9 +634,9 @@
   const urlParams = new URLSearchParams(window.location.search);
   const initialParamTab = (urlParams.get('tab') || '').toLowerCase();
   const initialHashTab = window.location.hash.replace('#', '').toLowerCase();
-  const startingTab = ['all', 'graphics', 'videos', 'presentations'].includes(initialParamTab)
+  const startingTab = ['design', 'videos', 'presentations'].includes(initialParamTab)
     ? initialParamTab
-    : (['all', 'graphics', 'videos', 'presentations'].includes(initialHashTab) ? initialHashTab : 'all');
+    : (['design', 'videos', 'presentations'].includes(initialHashTab) ? initialHashTab : 'design');
 
   if (window.location.protocol !== 'file:') {
     fetch('site-data.json', { cache: 'no-store' })
