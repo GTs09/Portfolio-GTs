@@ -202,11 +202,11 @@
       "coverImage": "Pictures/LVL1.jpg",
       "image": "Pictures/LVL1.jpg",
       "images": [
-        "Pictures/2.jpg",
-        "Pictures/3.jpg",
-        "Pictures/4.jpg",
-        "Pictures/5.jpg",
-        "Pictures/screencapture-lvljewelry-2023-03-20-19_45_26.png"
+        "Pictures/LVL2.jpg",
+        "Pictures/LVL3.jpg",
+        "Pictures/LVL4.jpg",
+        "Pictures/LVL5.jpg",
+        "Pictures/LVL6.png"
       ],
       "videoUrls": [
         "https://garisuzuki.wistia.com/medias/crrow6fwqz?embedType=web_component&seo=false&videoWidth=720"
@@ -239,13 +239,14 @@
       "id": "vai-visualai-ai-image-generation-print-ordering-platform-1796560401671",
       "title": "VAI (VisualAI) — AI Image Generation & Print Ordering Platform",
       "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/2.jpg",
-      "image": "Pictures/2.jpg",
+      "coverImage": "Pictures/VAI_cover.jpg",
+      "image": "Pictures/VAI_cover.jpg",
       "images": [
-        "Pictures/3.jpg",
-        "Pictures/4.jpg",
-        "Pictures/172_copy.jpg",
-        "Pictures/screencapture-visualai-art-2023-03-20-19_34_03.png"
+        "Pictures/VAI1.jpg",
+        "Pictures/VAI2.jpg",
+        "Pictures/VAI3.jpg",
+        "Pictures/VAI4.png",
+        "Pictures/VAI5.png"
       ],
       "videoUrls": [],
       "shortDescription": "Responsive web platform design for VAI (VisualAI), allowing users to generate custom AI artwork and order their creations directly.",
@@ -259,16 +260,15 @@
       "coverImage": "Pictures/cover.jpg",
       "image": "Pictures/cover.jpg",
       "images": [
-        "Pictures/1.jpg",
-        "Pictures/2-01.jpg",
-        "Pictures/2.jpg",
-        "Pictures/3.jpg",
-        "Pictures/4.jpg",
-        "Pictures/5.jpg",
-        "Pictures/1-04-02.jpg",
-        "Pictures/PR-01.jpg",
-        "Pictures/PR-03.jpg",
-        "Pictures/1-04-03.jpg"
+        "Pictures/CSH_1.jpg",
+        "Pictures/CSH2.jpg",
+        "Pictures/CSH3.jpg",
+        "Pictures/CSH4.jpg",
+        "Pictures/CSH5.jpg",
+        "Pictures/CSH6.jpg",
+        "Pictures/CSH7.jpg",
+        "Pictures/CSH8.jpg",
+        "Pictures/CSH9.jpg"
       ],
       "videoUrls": [],
       "shortDescription": "Platform and digital experience for Crypto Sharks, an online crypto show analog where founders and crypto project owners worldwide pitch for investment.",
@@ -282,9 +282,11 @@
       "coverImage": "Pictures/WJ1.jpg",
       "image": "Pictures/WJ1.jpg",
       "images": [
-        "Pictures/2.jpg",
-        "Pictures/3.jpg",
-        "Pictures/5.jpg"
+        "Pictures/WJ2.jpg",
+        "Pictures/WJ2.jpg",
+        "Pictures/WJ3.jpg",
+        "Pictures/WJ4.png",
+        "Pictures/WJ5.jpg"
       ],
       "videoUrls": [],
       "shortDescription": "Web platform design for Warp Jump, a Decentralized Autonomous Organization (DAO) empowering communities to govern and execute projects via blockchain technology.",
@@ -295,13 +297,13 @@
       "id": "sherry-georgian-whiskey-brand-identity-packaging-1796561040811",
       "title": "Sherry — Georgian Whiskey Brand Identity & Packaging",
       "category": "Branding & Packaging Design",
-      "coverImage": "Pictures/231_copy.jpg",
-      "image": "Pictures/231_copy.jpg",
+      "coverImage": "Pictures/Sherry1.jpg",
+      "image": "Pictures/Sherry1.jpg",
       "images": [
-        "Pictures/1.jpg",
-        "Pictures/2.jpg",
-        "Pictures/23-03.jpg",
-        "Pictures/603_copy.jpg"
+        "Pictures/Sherry2.jpg",
+        "Pictures/Sherry3.jpg",
+        "Pictures/Sherry4.jpg",
+        "Pictures/Sherry5.jpg"
       ],
       "videoUrls": [],
       "shortDescription": "Brand identity and packaging design for Sherry, a Georgian whiskey crafted from wheat spirit aged three years in oak barrels.",
