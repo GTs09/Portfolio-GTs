@@ -1,16 +1,22 @@
 {
   "bio": {
-    "name": "Gari Tsarielashvili",
-    "eyebrow": "Visual & Product Designer",
-    "headline": "Design that speaks before a word is read.",
-    "subheadline": "12+ years in graphic design, 6 years in UI/UX. Crafting brand identities, motion, social campaigns, and digital experiences.",
-    "heroImage": "Pictures/GTS.png",
-    "aboutTitle": "About Me",
-    "aboutParagraphs": [
-      "I am a multidisciplinary designer with over 12 years of experience in graphic design and 6 years in UI/UX design.",
-      "From brand books and custom typography to motion graphics, promo edits, and Figma interfaces, I help brands stand out with clarity and consistency."
+    "statementPrefix": "I Turn Ideas Into",
+    "rotatingWords": [
+      "Brands",
+      "Identities",
+      "Experiences",
+      "Stories"
     ],
-    "aboutImage": "Pictures/Statue%20color.png"
+    "firstName": "Gari",
+    "lastName": "Tsarielashvili",
+    "subtitle": "Branding · Motion · Social · Web Design",
+    "heroDescription": "12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.",
+    "heroImage": "Pictures/GTS.png",
+    "aboutEyebrow": "About Me",
+    "aboutTitle": "About Me",
+    "aboutImage": "Pictures/Statue%20color.png",
+    "aboutParagraph1": "",
+    "aboutParagraph2": ""
   },
   "experience": [
     {
@@ -125,30 +131,18 @@
       "id": "mogo-1796552214586",
       "title": "Mogo",
       "category": "TV",
+      "coverImage": "Pictures/Frame_1.png",
+      "image": "Pictures/Frame_1.png",
+      "images": [
+        "Pictures/______1-01.jpg",
+        "Pictures/______1-03.jpg"
+      ],
+      "videoUrls": [
+        "https://garisuzuki.wistia.com/medias/r2oj7ti6g6?embedType=web_component&seo=false&videoWidth=960"
+      ],
       "shortDescription": "mogo he",
       "details": "dsfs",
-      "featured": true,
-      "media": [
-        {
-          "type": "image",
-          "src": "Pictures/Frame_1.png",
-          "layout": "auto"
-        },
-        {
-          "type": "image",
-          "src": "Pictures/______1-01.jpg",
-          "layout": "auto"
-        },
-        {
-          "type": "image",
-          "src": "Pictures/______1-02.jpg",
-          "layout": "auto"
-        },
-        {
-          "type": "video",
-          "url": "https://garisuzuki.wistia.com/s/o04gbc4kbems53l"
-        }
-      ]
+      "featured": true
     }
   ]
 }
