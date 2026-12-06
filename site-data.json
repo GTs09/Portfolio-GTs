@@ -129,8 +129,8 @@
   "projects": [
     {
       "id": "mogo-1796552214586",
-      "title": "Mogo",
-      "category": "TV",
+      "title": "Mogo — TV Commercial & City Billboard Campaign",
+      "category": "Motion & Print Advertising",
       "coverImage": "Pictures/Frame_1.png",
       "image": "Pictures/Frame_1.png",
       "images": [
@@ -143,8 +143,169 @@
         "https://garisuzuki.wistia.com/medias/r2oj7ti6g6?embedType=web_component&seo=false&videoWidth=960",
         "https://garisuzuki.wistia.com/medias/luldpsgtkz?embedType=web_component&seo=false&videoWidth=960"
       ],
-      "shortDescription": "mogo he",
-      "details": "dsfs",
+      "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
+      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
+      "featured": true
+    },
+    {
+      "id": "iota-group-residential-complex-brochure-sales-magazine-1796558809785",
+      "title": "Iota Group — Residential Complex Brochure & Sales Magazine",
+      "category": "Editorial & Print Design",
+      "coverImage": "Pictures/667.jpg",
+      "image": "Pictures/667.jpg",
+      "images": [
+        "Pictures/111.jpg",
+        "Pictures/222.jpg",
+        "Pictures/333.jpg",
+        "Pictures/444.jpg",
+        "Pictures/555.jpg",
+        "Pictures/667.jpg",
+        "Pictures/777.jpg"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Print brochure and sales magazine designed for real estate developer Iota Group, presenting a new residential complex, its key amenities, architectural renders, and apartment floor plans.",
+      "details": "Designed a multi-page print brochure and sales presentation magazine for real estate developer Iota Group to showcase a new residential building development. Structured to guide prospective buyers smoothly through the complex's core offerings—combining exterior architectural visualizations, neighborhood and green-space highlights, key lifestyle amenities, and clear technical floor-plan layouts in a clean editorial grid.",
+      "featured": true
+    },
+    {
+      "id": "selected-logo-designs-brand-identity-marks-1796559629689",
+      "title": "Selected Logo Designs — Brand Identity & Marks",
+      "category": "Brand Identity & Logo Design",
+      "coverImage": "Pictures/Logo_cover.png",
+      "image": "Pictures/Logo_cover.png",
+      "images": [
+        "Pictures/270fc098027345.5ed2d486ba49b.png",
+        "Pictures/82983103_2980676712159355_7937075597090488320_n.jpg",
+        "Pictures/e3992198027345.5ed2d486bc07b.jpg",
+        "Pictures/logo-03.jpg",
+        "Pictures/Dorani.jpg",
+        "Pictures/4941912_copy.jpg",
+        "Pictures/logo-02.jpg",
+        "Pictures/Diamond_Heart_Box_Mockup_2_copy.jpg",
+        "Pictures/Round_Sign_Reflective_Mockup_copy.jpg",
+        "Pictures/O6AA9F1.jpg",
+        "Pictures/21022459.jpg",
+        "Pictures/2339823.jpg",
+        "Pictures/logo-01.jpg",
+        "Pictures/11761.jpg",
+        "Pictures/149.jpg"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Curated collection of custom logo marks and identity concepts across multiple industries",
+      "details": "A curated selection of logo designs created for diverse brands and initiatives—spanning clean geometric emblems, playful pet/lifestyle marks, Georgian typography, and tactile visual concepts. Each mark focuses on strong silhouette recognition, balanced proportions, and scalability across digital and print touchpoints.",
+      "featured": true
+    },
+    {
+      "id": "lvl-modern-jewelry-e-commerce-website-1796559878720",
+      "title": "LVL — Modern Jewelry E-Commerce Website",
+      "category": "UI/UX & Web Design",
+      "coverImage": "Pictures/1.jpg",
+      "image": "Pictures/1.jpg",
+      "images": [
+        "Pictures/2.jpg",
+        "Pictures/3.jpg",
+        "Pictures/4.jpg",
+        "Pictures/5.jpg",
+        "Pictures/screencapture-lvljewelry-2023-03-20-19_45_26.png"
+      ],
+      "videoUrls": [
+        "https://garisuzuki.wistia.com/medias/crrow6fwqz?embedType=web_component&seo=false&videoWidth=720"
+      ],
+      "shortDescription": "esponsive website design for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across desktop and mobile experiences.",
+      "details": "Designed a responsive web experience for modern jewelry brand LVL, highlighting contemporary rings and statement pieces across desktop, laptop, and mobile screens. The layout pairs editorial product photography and collection highlights with structured browsing grids and clear navigation so shoppers can explore rings and jewelry offerings effortlessly across devices.",
+      "featured": true
+    },
+    {
+      "id": "strive-gamer-matchmaking-mentorship-platform-1796560310904",
+      "title": "Strive — Gamer Matchmaking & Mentorship Platform",
+      "category": "UI/UX & Web Design",
+      "coverImage": "Pictures/3.png",
+      "image": "Pictures/3.png",
+      "images": [
+        "Pictures/2.png",
+        "Pictures/1.jpg",
+        "Pictures/4.png",
+        "Pictures/5.png",
+        "Pictures/6.png",
+        "Pictures/7.png",
+        "Pictures/8.png"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Web platform design for Strive, a space where gamers can find each other to team up, connect, and play together.",
+      "details": "Designed the website and user experience for Strive, a gaming platform built to help players find teammates, connect with other gamers, and discover mentors or community matches. Focused on intuitive discovery flows, clear player/community touchpoints, and a modern gaming-ready visual identity that supported product presentation and growth.",
+      "featured": true
+    },
+    {
+      "id": "vai-visualai-ai-image-generation-print-ordering-platform-1796560401671",
+      "title": "VAI (VisualAI) — AI Image Generation & Print Ordering Platform",
+      "category": "UI/UX & Web Design",
+      "coverImage": "Pictures/2.jpg",
+      "image": "Pictures/2.jpg",
+      "images": [
+        "Pictures/3.jpg",
+        "Pictures/4.jpg",
+        "Pictures/172_copy.jpg",
+        "Pictures/screencapture-visualai-art-2023-03-20-19_34_03.png"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Responsive web platform design for VAI (VisualAI), allowing users to generate custom AI artwork and order their creations directly.",
+      "details": "Designed the end-to-end web and mobile interface for VAI (VisualAI), an AI-powered creative platform where users can generate custom images on demand, browse curated visual galleries, and seamlessly order prints or custom products from their generated artwork. Structured around an intuitive prompt-to-order flow with clean gallery browsing and responsive layouts across desktop and mobile devices.",
+      "featured": false
+    },
+    {
+      "id": "crypto-sharks-first-online-crypto-pitch-show-1796560642017",
+      "title": "Crypto Sharks — First Online Crypto Pitch Show",
+      "category": "UI/UX, Web & Media Platform",
+      "coverImage": "Pictures/cover.jpg",
+      "image": "Pictures/cover.jpg",
+      "images": [
+        "Pictures/1.jpg",
+        "Pictures/2-01.jpg",
+        "Pictures/2.jpg",
+        "Pictures/3.jpg",
+        "Pictures/4.jpg",
+        "Pictures/5.jpg",
+        "Pictures/1-04-02.jpg",
+        "Pictures/PR-01.jpg",
+        "Pictures/PR-03.jpg",
+        "Pictures/1-04-03.jpg"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Platform and digital experience for Crypto Sharks, an online crypto show analog where founders and crypto project owners worldwide pitch for investment.",
+      "details": "Designed the digital experience and visual presentation for Crypto Sharks—an online pitch show format inspired by investor shows where crypto project owners and founders from around the world present ideas and seek investment. Built across dark red-and-black visual screens and responsive desktop/mobile views to showcase show episodes, pitches, and platform navigation clearly.",
+      "featured": true
+    },
+    {
+      "id": "warp-jump-decentralized-autonomous-organization-dao-web-platform-1796560942264",
+      "title": "Warp Jump — Decentralized Autonomous Organization (DAO) Web Platform",
+      "category": "Web3 & UI/UX Design",
+      "coverImage": "Pictures/1.jpg",
+      "image": "Pictures/1.jpg",
+      "images": [
+        "Pictures/2.jpg",
+        "Pictures/3.jpg",
+        "Pictures/5.jpg"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Web platform design for Warp Jump, a Decentralized Autonomous Organization (DAO) empowering communities to govern and execute projects via blockchain technology.",
+      "details": "Designed the web platform and user experience for Warp Jump, a Decentralized Autonomous Organization (DAO) built to empower community-led governance and collaborative project execution on the blockchain. Structured to clearly communicate decentralized decision-making workflows, community participation, and ecosystem updates through a modern Web3 interface.",
+      "featured": true
+    },
+    {
+      "id": "sherry-georgian-whiskey-brand-identity-packaging-1796561040811",
+      "title": "Sherry — Georgian Whiskey Brand Identity & Packaging",
+      "category": "Branding & Packaging Design",
+      "coverImage": "Pictures/231_copy.jpg",
+      "image": "Pictures/231_copy.jpg",
+      "images": [
+        "Pictures/1.jpg",
+        "Pictures/2.jpg",
+        "Pictures/23-03.jpg",
+        "Pictures/603_copy.jpg"
+      ],
+      "videoUrls": [],
+      "shortDescription": "Brand identity and packaging design for Sherry, a Georgian whiskey crafted from wheat spirit aged three years in oak barrels.",
+      "details": "Designed the brand identity, emblem, and bottle/packaging presentation for Sherry, a whiskey produced in Georgia made from wheat spirit aged for three years in oak barrels. The visual system blends a classic heritage character emblem and refined typography with foil-stamped dark packaging, textured label details, and moody bottle/glass mockups to give the spirit a distinct, premium shelf presence.",
       "featured": true
     }
   ]
