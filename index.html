@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gari Tsarielashvili — Design Portfolio</title>
+<title>Projects &amp; Presentations — Gari Tsarielashvili</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20fill%3D%27%23C1121F%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2768%27%20font-size%3D%2760%27%20font-family%3D%27Arial%2C%20sans-serif%27%20font-weight%3D%27800%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,238 +16,206 @@
     --dark: #161616;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { max-width: 1920px; margin: 0 auto; }
   body {
     font-family: 'Rethink Sans', -apple-system, sans-serif;
     background: var(--white);
     color: var(--dark);
     line-height: 1.6;
-    scroll-behavior: smooth;
-    overflow-x: hidden;
   }
-  h1, h2, h3 { font-family: 'Rethink Sans', sans-serif; font-weight: 600; }
   a { text-decoration: none; color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 
-  .container { max-width: 1600px; margin: 0 auto; padding: 0 60px; position: relative; z-index: 2; }
-  section { padding: 100px 0; position: relative; overflow: hidden; }
-
-  .bg-shape { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.18; z-index: 1; pointer-events: none; }
-  .bg-shape.red { background: var(--red); }
-  .bg-shape.dark { background: var(--dark); opacity: 0.06; }
-
-  /* NAV */
-  .nav-outer { border-bottom: 1px solid #eee; position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); z-index: 100; }
+  .nav-outer { border-bottom: 1px solid #eee; position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); z-index: 100; }
   .nav { max-width: 1600px; margin: 0 auto; padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; }
   .logo { font-size: 18px; font-weight: 700; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { font-size: 14px; opacity: 0.7; position: relative; padding-bottom: 4px; }
-  .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--red); transition: width 0.3s; }
-  .nav-links a:hover { opacity: 1; }
-  .nav-links a:hover::after { width: 100%; }
 
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* STATEMENT */
-  .statement { background: var(--white); color: var(--dark); padding: 50px 0 34px; }
-  .big-statement {
-    font-size: clamp(28px, 5vw, 60px);
-    font-weight: 800;
-    line-height: 1.15;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    text-align: left;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 0 16px;
-  }
-  .rotator { display: inline-grid; justify-items: start; text-align: left; color: var(--red); }
-  .rotator span {
-    grid-row: 1; grid-column: 1;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(20px);
-    text-decoration: underline;
-    text-decoration-color: var(--red);
-    animation: rotateWords 8s infinite;
-  }
-  .rotator span:nth-child(1) { animation-delay: 0s; }
-  .rotator span:nth-child(2) { animation-delay: 2s; }
-  .rotator span:nth-child(3) { animation-delay: 4s; }
-  .rotator span:nth-child(4) { animation-delay: 6s; }
-  @keyframes rotateWords {
-    0% { opacity: 0; transform: translateY(20px); }
-    5% { opacity: 1; transform: translateY(0); }
-    22% { opacity: 1; transform: translateY(0); }
-    27% { opacity: 0; transform: translateY(-20px); }
-    100% { opacity: 0; }
-  }
-
-  /* HERO */
-  .hero-wrap { padding: 40px 0 70px; overflow: visible; }
-  .hero { display: flex; align-items: center; justify-content: space-between; gap: clamp(40px, 8vw, 420px); overflow: visible; flex-wrap: wrap; }
-  .hero-text { max-width: 500px; flex: 1 1 400px; }
-  .hero-text .accent { color: var(--red); }
-  .hero-text h1 { font-size: 44px; margin-bottom: 12px; line-height: 1.15; }
-  .subtitle { font-size: 16px; opacity: 0.6; margin-bottom: 20px; }
-  .hero-desc { margin-bottom: 32px; opacity: 0.8; }
-  .hero-image { flex: 1 1 300px; text-align: center; overflow: visible; }
-  .hero-image img { max-width: 100%; width: 450px; height: auto; }
-  .hero-buttons { display: flex; gap: 16px; }
-  .btn { display: inline-block; padding: 14px 28px; font-size: 14px; font-weight: 600; border-radius: 4px; transition: 0.25s; cursor: pointer; border: none; }
-  .btn-dark { background: var(--red); color: var(--white); }
-  .btn-dark:hover { background: #9c0e19; transform: translateY(-2px); }
-  .btn-outline { border: 1px solid var(--dark); background: none; }
-  .btn-outline:hover { background: var(--dark); color: var(--white); transform: translateY(-2px); }
-
-  .section-head { margin-bottom: 48px; }
-  .section-head h2 { font-size: 36px; margin-bottom: 8px; }
-  .section-head p { color: var(--gray); max-width: 560px; }
+  .container { max-width: 1600px; margin: 0 auto; padding: 60px; }
   .eyebrow { color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+  h1 { font-size: 38px; margin-bottom: 10px; }
+  .sub { color: var(--gray); margin-bottom: 24px; max-width: 680px; }
 
-  /* ABOUT */
-  .about-wrap { padding: 35px 0; }
-  .about-section { display: flex; align-items: center; gap: clamp(40px, 8vw, 400px); flex-wrap: wrap; }
-  .about-image { flex: 1 1 250px; text-align: center; margin-right: 40px; }
-  .about-image img { max-width: 100%; width: 420px; height: auto; }
-  .about-text { max-width: 520px; flex: 1 1 400px; }
-  .about-text h2 { font-size: 36px; margin-bottom: 24px; }
-  .about-text p { margin-bottom: 20px; opacity: 0.85; }
-
-  /* SKILLS */
-  .skills-section { background: var(--red); color: var(--white); position: relative; overflow: hidden; }
-  .skills-section .eyebrow { color: #ffd8db; }
-  .skills-section .section-head p { color: rgba(255,255,255,0.8); }
-  .skills-flex { display: flex; align-items: center; gap: 50px; }
-  .skills-content { flex: 1; max-width: 55%; position: relative; z-index: 2; }
-  .skills-image { position: absolute; top: 0; right: 0; width: 50%; z-index: 1; }
-  .skills-image img { width: 150%; height: auto; display: block; }
-  .skills-group { margin-bottom: 40px; }
-  .skills-group h3 { font-size: 16px; margin-bottom: 18px; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-  .tag-row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .tag {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 18px 8px 8px;
-    border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 30px;
+  .archive-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+  .archive-tab {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: var(--dark);
     font-size: 14px;
-    color: var(--white);
-    background: rgba(255,255,255,0.06);
-    transition: 0.25s;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
   }
-  .tool-icon {
-    width: 26px; height: 26px; border-radius: 7px;
-    background: var(--white); color: var(--red);
-    font-size: 10px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .tag:hover { background: var(--white); color: var(--red); border-color: var(--white); transform: translateY(-3px); }
+  .archive-tab:hover { border-color: var(--dark); }
+  .archive-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
 
-  /* EXPERIENCE */
-  .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
-  .exp-card { border-left: 3px solid var(--red); padding-left: 18px; }
-  .exp-card .role { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
-  .exp-card .meta { font-size: 13px; color: var(--gray); margin-bottom: 8px; }
-  .exp-card .meta .company { color: var(--red); font-weight: 600; }
-  .exp-card p.desc { opacity: 0.85; font-size: 14px; }
-  .exp-card.current .role::after {
-    content: "Current"; font-size: 10px; font-weight: 700; color: var(--red);
-    border: 1px solid var(--red); border-radius: 20px; padding: 2px 8px; margin-left: 8px; vertical-align: middle;
-  }
+  .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  @media (max-width: 1200px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; } }
 
-  /* WORK — 4 per row */
-  .work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-  .work-card { background: var(--white); border: 1px solid #eee; padding: 20px; transition: 0.3s; display: flex; flex-direction: column; }
+  .work-card { background: var(--white); border: 1px solid #eee; padding: 20px; transition: 0.3s; display: flex; flex-direction: column; cursor: pointer; }
   .work-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
-  .work-card .thumb { height: 220px; background: #f5f5f5; margin-bottom: 16px; overflow: hidden; }
-  .work-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .work-card h3 { font-size: 18px; margin-bottom: 4px; }
+  .work-card .thumb { aspect-ratio: 9 / 16; max-height: 300px; width: 100%; background: #f5f5f5; margin-bottom: 16px; overflow: hidden; border-radius: 4px; }
+  .work-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .work-card h2 { font-size: 18px; margin-bottom: 4px; }
   .work-card .category { font-size: 13px; color: var(--gray); margin-bottom: 10px; }
 
-  /* SERVICES */
-  .services-section { background: #fafafa; }
-  .services-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-  .service-card { flex: 1 1 300px; max-width: 320px; border: 1px solid #eee; border-radius: 8px; padding: 32px; background: var(--white); transition: 0.25s; }
-  .service-card:hover { border-color: var(--red); box-shadow: 0 8px 24px rgba(0,0,0,0.06); transform: translateY(-4px); }
-  .service-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #fdeceb; border-radius: 10px; margin-bottom: 20px; }
-  .service-icon svg { width: 24px; height: 24px; stroke: var(--red); fill: none; }
-  .service-card h3 { font-size: 19px; margin-bottom: 10px; }
-  .service-card ul { list-style: none; }
-  .service-card li { font-size: 14px; color: var(--gray); padding: 4px 0 4px 18px; position: relative; }
-  .service-card li::before { content: ""; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
-  .services-cta { text-align: center; margin-top: 56px; }
-  .services-cta p { color: var(--gray); margin-bottom: 16px; }
+  .btn { display: inline-block; padding: 12px 22px; font-size: 14px; font-weight: 600; border-radius: 4px; transition: 0.25s; cursor: pointer; border: none; }
+  .btn-dark { background: var(--red); color: var(--white); }
+  .btn-dark:hover { background: #9c0e19; }
+  .btn-outline { border: 1px solid var(--dark); background: none; color: var(--dark); }
+  .btn-outline:hover { background: var(--dark); color: var(--white); }
 
-  /* CONTACT */
-  .contact-section { text-align: center; position: relative; overflow: hidden; padding: 100px 0; }
-  .contact-section .footer-bg {
-    position: absolute; top: 0; left: 0;
-    height: 100%; width: 100%;
-    object-fit: cover;
-    opacity: 0.5;
-    z-index: 0;
-    pointer-events: none;
-    transform: scaleX(-1);
+  /* Presentation Player Overlay */
+  #presentationPlayerModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 14, 14, 0.86);
+    z-index: 1100;
+    overflow-y: auto;
+    padding: 32px 20px 60px;
   }
-  .contact-section .container { position: relative; z-index: 2; }
-  .contact-section h2 { font-size: 36px; margin-bottom: 16px; }
-  .contact-details { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; }
-  .contact-details a:hover { color: var(--red); }
-
-  .social-icons {
+  .pres-player-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: #fff;
+    color: var(--dark);
+    border-radius: 10px;
+    padding: 28px 32px 36px;
+    position: relative;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+  }
+  .pres-top-bar {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-between;
+    align-items: flex-start;
     gap: 16px;
-    margin-top: 24px;
+    margin-bottom: 20px;
+    padding-right: 44px;
   }
-  .icon-btn {
-    width: 44px; height: 44px;
+  .pres-close-btn {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: 1px solid var(--red);
-    display: flex; align-items: center; justify-content: center;
-    transition: 0.25s;
+    border: 1px solid #e2e2e2;
+    background: #fff;
+    color: var(--dark);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .icon-btn svg { width: 20px; height: 20px; fill: var(--red); stroke: var(--red); stroke-width: 0; }
-  .icon-btn:hover { background: var(--red); }
-  .icon-btn:hover svg { fill: var(--white); stroke: var(--white); }
+  .pres-close-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
 
-  /* FOOTER */
-  footer { text-align: center; padding: 40px 0; font-size: 13px; color: var(--gray); border-top: 1px solid #eee; position: relative; overflow: hidden; }
-  footer .container { position: relative; z-index: 2; }
-
-  @media (max-width: 1300px) {
-    .hero, .about-section { gap: 60px; }
-    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pres-stage-wrap {
+    position: relative;
+    background: #141414;
+    border-radius: 8px;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 64px;
   }
+  .pres-slide-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+  }
+  .pres-slide-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .pres-slide-content iframe {
+    width: 100%;
+    height: 70vh;
+    min-height: 460px;
+    border: 0;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .pres-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    color: var(--dark);
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .pres-arrow:hover:not(:disabled) { background: var(--red); color: #fff; }
+  .pres-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pres-arrow.prev { left: 14px; }
+  .pres-arrow.next { right: 14px; }
+
+  .pres-controls-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .pres-counter { font-size: 14px; font-weight: 700; color: var(--dark); }
+
+  .other-pres-section {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid #ececec;
+  }
+  .other-pres-section h4 { font-size: 18px; margin-bottom: 16px; }
+  .other-pres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+  }
+  .other-pres-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.2s;
+  }
+  .other-pres-card:hover { transform: translateY(-3px); border-color: #ccc; }
+  .other-pres-card.active-deck { border-color: var(--red); background: #fff6f7; }
+  .other-pres-card .mini-thumb {
+    aspect-ratio: 16 / 10;
+    background: #eaeaea;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .other-pres-card .mini-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .other-pres-card strong { display: block; font-size: 14px; line-height: 1.35; }
+  .other-pres-card small { color: var(--gray); font-size: 12px; }
+
+  footer { text-align: center; padding: 40px 0; font-size: 13px; color: var(--gray); border-top: 1px solid #eee; margin-top: 60px; }
 
   @media (max-width: 768px) {
-    .hero, .about-section { flex-direction: column; text-align: center; min-height: auto; }
-    section { padding: 60px 0; }
-    .hero-wrap { padding: 30px 0 50px; }
-    .about-wrap { padding: 25px 0; }
-    .hero-buttons { justify-content: center; }
-    .big-statement { justify-content: center; text-align: center; }
-    .rotator { justify-items: center; text-align: center; }
-    .nav { flex-direction: column; gap: 16px; }
-    .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .experience-grid { grid-template-columns: 1fr; }
-    .work-grid { grid-template-columns: 1fr; }
-    .skills-flex { flex-direction: column; }
-    .skills-content { max-width: 100%; flex: none; }
-    .tag-row { gap: 10px; }
-    .tag { font-size: 13px; padding: 8px 14px 8px 8px; }
-    .hero-image { order: -1; }
-    .hero-text { order: 1; }
-    .container { padding: 0 30px; }
-    .nav { padding: 24px 30px; }
-    .social-icons { flex-wrap: wrap; gap: 12px; }
-    .icon-btn { width: 40px; height: 40px; }
-    .icon-btn svg { width: 18px; height: 18px; }
+    .nav, .container { padding: 24px 20px; }
+    .pres-player-shell { padding: 20px 16px 28px; }
+    .pres-stage-wrap { padding: 16px 48px; min-height: 300px; }
   }
 </style>
 </head>
@@ -255,356 +223,30 @@
 
 <div class="nav-outer">
   <div class="nav">
-    <a href="#home" class="logo">Gari Tsarielashvili</a>
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </div>
+    <a href="index.html" class="logo">Gari Tsarielashvili</a>
+    <a href="index.html#work" class="btn btn-outline">Back to Home</a>
   </div>
 </div>
 
-<section class="statement" id="home">
-  <div class="container">
-    <div class="big-statement">
-      <span id="statementPrefix">I Turn Ideas Into</span>
-      <span class="rotator" id="statementRotator"><span>Brands</span><span>Identities</span><span>Experiences</span><span>Stories</span></span>
-    </div>
+<main class="container">
+  <span class="eyebrow">Archive</span>
+  <h1>All Projects</h1>
+  <p class="sub">Switch between Design, Videos, and Presentations. Click any item to open it.</p>
+
+  <div class="archive-tabs" role="tablist" aria-label="Project Categories">
+    <button type="button" class="archive-tab active" data-tab="design">Design</button>
+    <button type="button" class="archive-tab" data-tab="videos">Videos</button>
+    <button type="button" class="archive-tab" data-tab="presentations">Presentations</button>
   </div>
-</section>
 
-<section class="hero-wrap">
-  <div class="container hero">
-    <div class="hero-text">
-      <h1 id="heroHeading">Gari <span class="accent">Tsarielashvili</span></h1>
-      <p class="subtitle" id="heroSubtitle">Branding · Motion · Social · Web Design</p>
-      <p class="hero-desc" id="heroDesc">12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.</p>
-      <div class="hero-buttons">
-        <a href="#work" class="btn btn-dark">View Work</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
-      </div>
-    </div>
-    <div class="hero-image">
-      <img id="heroImage" src="Pictures/GTS.png" alt="Marble bust statue">
-    </div>
-  </div>
-</section>
-
-<section class="about-wrap" id="about">
-  <div class="bg-shape dark" style="width:400px;height:400px;top:10%;left:-200px;"></div>
-  <div class="container about-section reveal">
-    <div class="about-image">
-      <img id="aboutImage" src="Pictures/Statue%20color.png" alt="Holographic statue">
-    </div>
-    <div class="about-text">
-      <span class="eyebrow" id="aboutEyebrow">About Me</span>
-      <h2 id="aboutTitle">Design that tells a story</h2>
-      <p id="aboutP1">With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.</p>
-      <p id="aboutP2">My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution.</p>
-    </div>
-  </div>
-</section>
-
-<section class="skills-section" id="skills">
-  <div class="container reveal skills-flex">
-    <div class="skills-content">
-      <div class="section-head">
-        <span class="eyebrow">Skills</span>
-        <h2>Tools & Expertise</h2>
-        <p>Software and disciplines I use daily to bring ideas from concept to finished product.</p>
-      </div>
-
-      <div class="skills-group">
-        <h3>Software</h3>
-        <div class="tag-row">
-          <span class="tag"><span class="tool-icon">Ps</span>Photoshop</span>
-          <span class="tag"><span class="tool-icon">Ai</span>Illustrator</span>
-          <span class="tag"><span class="tool-icon">Id</span>InDesign</span>
-          <span class="tag"><span class="tool-icon">Pr</span>Premiere Pro</span>
-          <span class="tag"><span class="tool-icon">Ae</span>After Effects</span>
-          <span class="tag"><span class="tool-icon">Lr</span>Lightroom</span>
-          <span class="tag"><span class="tool-icon">Ac</span>Acrobat / Dimension</span>
-          <span class="tag"><span class="tool-icon">Fg</span>Figma</span>
-        </div>
-      </div>
-
-      <div class="skills-group">
-        <h3>Core Expertise</h3>
-        <div class="tag-row">
-          <span class="tag">Branding</span>
-          <span class="tag">UI/UX Design</span>
-          <span class="tag">Motion Design</span>
-          <span class="tag">Video Editing</span>
-          <span class="tag">Digital & Print Marketing</span>
-          <span class="tag">Campaign Development</span>
-          <span class="tag">Project Management</span>
-        </div>
-      </div>
-    </div>
-    <div class="skills-image">
-      <img src="Pictures/AS%201.png" alt="Marble drapery texture">
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="eyebrow">Experience</span>
-      <h2>Where I've Worked</h2>
-      <p>A path shaped by branding, product design, and building things from the ground up.</p>
-    </div>
-
-    <div class="experience-grid" id="experienceGrid">
-      <div class="exp-card current">
-        <div class="role">Graphic & UI/UX Designer</div>
-        <div class="meta"><span class="company">Alchemy</span> · 2025–Present</div>
-        <p class="desc">Currently designing brand and digital experiences for a Switzerland-based marketing company, supporting international client campaigns.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic & UI/UX Designer</div>
-        <div class="meta"><span class="company">Nexa Labs</span> · 2021–2025</div>
-        <p class="desc">Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast & Furious 9 team), and LVL Jewelry's e-commerce UI/UX.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic & UI/UX Designer</div>
-        <div class="meta"><span class="company">Strivvy</span> · 2024</div>
-        <p class="desc">Designed branding, logo, and website for a C2C platform connecting gamers and mentors; led marketing that helped secure investment and global expansion.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic & UI/UX Designer</div>
-        <div class="meta"><span class="company">Urjewelry</span> · 2021–2023</div>
-        <p class="desc">Shaped UI/UX and brand visuals for an e-commerce jewelry platform, strengthening its digital presence.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Co-Founder / Designer</div>
-        <div class="meta"><span class="company">Dorani</span> · 2020–2021</div>
-        <p class="desc">Worked with the executive team to define strategic vision and manage design operations from the ground up.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Co-Founder / Designer</div>
-        <div class="meta"><span class="company">Standout</span> · 2018–2020</div>
-        <p class="desc">Built and scaled a digital marketing company delivering design and marketing solutions for clients.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic Designer</div>
-        <div class="meta"><span class="company">Tbilisi Central Hospital</span> · 2019–2021</div>
-        <p class="desc">Produced content for social media and internal communication, strengthening patient engagement.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic Designer</div>
-        <div class="meta"><span class="company">Mogo</span> · 2018–2019</div>
-        <p class="desc">Designed city-wide banners and TV visuals for a major car leasing company, increasing brand visibility.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic Designer</div>
-        <div class="meta"><span class="company">Julius Meinl</span> · 2018</div>
-        <p class="desc">Created promotional materials that boosted brand recognition for one of Georgia's largest coffee companies.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Graphic Designer</div>
-        <div class="meta"><span class="company">Iota Group Design</span> · 2015–2018</div>
-        <p class="desc">Designed branding and marketing materials for a construction and interior design company.</p>
-      </div>
-      <div class="exp-card">
-        <div class="role">Freelance Designer</div>
-        <div class="meta"><span class="company">Greenline, GPI, Petcard & others</span> · 2017–2020</div>
-        <p class="desc">Delivered branding and marketing design across multiple startups and established companies in parallel.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="work-section" id="work">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="eyebrow">Portfolio</span>
-      <h2>Selected Work</h2>
-    </div>
-    <div class="work-grid" id="selectedWorkGrid">
-      <div class="work-card">
-        <div class="thumb"><img src="project1-placeholder.png" alt="Project 1"></div>
-        <h3>Project Name 1</h3>
-        <p class="category">Branding</p>
-        <p>Short description of the project.</p>
-        <button
-          type="button"
-          class="btn btn-outline open-project-btn"
-          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="Project Name 1"
-          data-category="Branding"
-          data-image="project1-placeholder.png"
-          data-images='["project1-placeholder.png"]'
-          data-details="Full project overview, deliverables, and results for Project Name 1."
-          data-videos="[]"
-        >View Project</button>
-      </div>
-      <div class="work-card">
-        <div class="thumb"><img src="project2-placeholder.png" alt="Project 2"></div>
-        <h3>Project Name 2</h3>
-        <p class="category">UI/UX</p>
-        <p>Short description of the project.</p>
-        <button
-          type="button"
-          class="btn btn-outline open-project-btn"
-          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="Project Name 2"
-          data-category="UI/UX"
-          data-image="project2-placeholder.png"
-          data-images='["project2-placeholder.png"]'
-          data-details="Full project overview, deliverables, and results for Project Name 2."
-          data-videos="[]"
-        >View Project</button>
-      </div>
-      <div class="work-card">
-        <div class="thumb"><img src="project3-placeholder.png" alt="Project 3"></div>
-        <h3>Project Name 3</h3>
-        <p class="category">Social Media</p>
-        <p>Short description of the project.</p>
-        <button
-          type="button"
-          class="btn btn-outline open-project-btn"
-          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="Project Name 3"
-          data-category="Social Media"
-          data-image="project3-placeholder.png"
-          data-images='["project3-placeholder.png"]'
-          data-details="Full project overview, deliverables, and results for Project Name 3."
-          data-videos="[]"
-        >View Project</button>
-      </div>
-      <div class="work-card">
-        <div class="thumb"><img src="project1-placeholder.png" alt="Project 4"></div>
-        <h3>Project Name 4</h3>
-        <p class="category">AI &amp; Motion</p>
-        <p>Short description of the project.</p>
-        <button
-          type="button"
-          class="btn btn-outline open-project-btn"
-          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="Project Name 4"
-          data-category="AI & Motion"
-          data-image="project1-placeholder.png"
-          data-images='["project1-placeholder.png"]'
-          data-details="Full project overview, deliverables, and results for Project Name 4."
-          data-videos="[]"
-        >View Project</button>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 40px;">
-      <a href="projects.html" class="btn btn-dark">See All Projects</a>
-    </div>
-  </div>
-</section>
-
-<section class="services-section" id="services">
-  <div class="bg-shape red" style="width:400px;height:400px;top:10%;left:-150px;"></div>
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="eyebrow">Services</span>
-      <h2>What I Offer</h2>
-      <p>A range of design services tailored to brands, startups, and businesses — from identity to full digital experiences.</p>
-    </div>
-    <div class="services-grid" id="servicesGrid">
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg></div>
-        <h3>Logo Design</h3>
-        <ul><li>Redesign & refinement</li><li>Design from scratch</li><li>Multiple concept directions</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg></div>
-        <h3>Logo Animation</h3>
-        <ul><li>Basic, standard & advanced motion</li><li>Web, social & video formats</li><li>Logo + animation packages</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
-        <h3>Social Media Design</h3>
-        <ul><li>Static post packages (3 / 6 / 9)</li><li>Consistent visual style</li><li>Platform-ready formats</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3M4 6h9v12H4z"/></svg></div>
-        <h3>Promo Video Editing</h3>
-        <ul><li>Reels & short-form video</li><li>Text overlays & motion effects</li><li>Branded, polished endings</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18 6a2 2 0 00-4-4L4 16v4z"/></svg></div>
-        <h3>Custom Font Design</h3>
-        <ul><li>From existing vector letters</li><li>Fully custom typeface</li><li>Unique brand identity element</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
-        <h3>Website Design (Figma)</h3>
-        <ul><li>Starter, standard & advanced tiers</li><li>Desktop & mobile versions</li><li>Interactive prototypes</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
-        <h3>Existing Figma Improvements</h3>
-        <ul><li>Visual refinements</li><li>UX improvements</li><li>New sections or pages</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-        <h3>Hourly Collaboration</h3>
-        <ul><li>Ongoing design support</li><li>Iterations & improvements</li><li>Flexible long-term work</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
-        <h3>Branding (Brand Book)</h3>
-        <ul><li>Full visual identity guidelines</li><li>Logo usage, color & typography rules</li><li>Consistent brand documentation</li></ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3L11 6.5 14.5 8 11 9.5 9.5 13 8 9.5 4.5 8 8 6.5 9.5 3zM18 13l1 2.5L21.5 16.5 19 17.5 18 20l-1-2.5-2.5-1 2.5-1L18 13z"/></svg></div>
-        <h3>AI Content &amp; Video</h3>
-        <ul><li>Custom AI characters &amp; concepts</li><li>AI-assisted video &amp; motion</li><li>Campaign visuals &amp; variations</li></ul>
-      </div>
-    </div>
-    <div class="services-cta">
-      <p>Every project is scoped individually — reach out for a tailored quote.</p>
-      <a href="#contact" class="btn btn-dark">Request a Quote</a>
-    </div>
-  </div>
-</section>
-
-<section class="contact-section" id="contact">
-  <img class="footer-bg" src="Pictures/AS%20.png" alt="">
-  <div class="container reveal">
-    <span class="eyebrow">Contact</span>
-    <h2>Get in Touch</h2>
-    <p style="color:var(--gray);">Currently taking on select freelance projects.</p>
-    <div class="contact-details">
-      <a href="mailto:tsarielashviligari@gmail.com">tsarielashviligari@gmail.com</a>
-      <a href="tel:+995574707607">+995 574 707 607</a>
-    </div>
-    <div class="social-icons">
-      <a href="https://wa.me/995574707607" target="_blank" class="icon-btn" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 004.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.7-.17 1.38z"/></svg>
-      </a>
-      <a href="viber://chat?number=%2B995574707607" class="icon-btn" aria-label="Viber">
-        <svg viewBox="0 0 24 24"><path d="M12.03 2c-3.5.01-8.9 1.13-8.94 7.93 0 3.98 1.7 6.4 4.7 7.7l-.4 2.9c-.05.4.35.7.7.5l3.2-1.9c.25.02.5.03.74.03 8.66 0 8.7-6.13 8.7-9.22C20.73 4.15 16.13 2 12.03 2zm5.35 12.55c-.2.5-1.05 1-1.62 1.1-.42.08-.95.14-3.03-.65-2.55-1-4.2-3.6-4.33-3.77-.13-.17-1.04-1.38-1.04-2.63s.65-1.86.9-2.12c.24-.25.53-.31.7-.31.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.82.82 1.95.07.13.11.28.02.45-.09.17-.14.28-.27.43-.13.15-.28.34-.4.46-.13.13-.27.28-.12.55.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.59-.07.16-.18.68-.78.86-1.05.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.88.27.13.45.2.51.31.07.12.07.65-.13 1.13zM12.05 3.4c3.7-.01 7.42 1.75 7.42 6.35 0 2.4-.02 6.98-4.5 7.66l-.03-.62s3.75-.5 3.75-7.04c0-4-3.1-5.4-6.63-5.4l-.01-.95z"/></svg>
-      </a>
-      <a href="https://t.me/995574707607" target="_blank" class="icon-btn" aria-label="Telegram">
-        <svg viewBox="0 0 24 24"><path d="M21.9 4.3c.3-1.1-.4-1.6-1.2-1.3L2.6 10.3c-1.1.4-1.1 1 -.2 1.3l4.6 1.4 1.8 5.5c.2.6.4.9.9.9.4 0 .6-.2.9-.5l2.1-2 4.3 3.2c.8.5 1.4.2 1.6-.7l3.3-15.1zM8.6 13l9-5.6c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1-1.9-4.3z"/></svg>
-      </a>
-      <a href="mailto:tsarielashviligari@gmail.com" class="icon-btn" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm2 0l8 6 8-6"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/in/gari-tsarielashvili-graphic-designer/" target="_blank" class="icon-btn" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.48 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
+  <div class="work-grid" id="archiveGrid"></div>
+</main>
 
 <footer>
-  <div class="container">
-    <p>&copy; 2026 Gari Tsarielashvili. All rights reserved.</p>
-  </div>
+  <p>&copy; 2026 Gari Tsarielashvili. All rights reserved.</p>
 </footer>
 
+<!-- Project Pop-up Modal -->
 <div id="projectModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:999; align-items:center; justify-content:center; padding:32px;">
   <div style="background:#fff; color:#161616; max-width:1500px; width:100%; border-radius:10px; padding:36px; position:relative; max-height:90vh; overflow-y:auto; box-shadow:0 24px 60px rgba(0,0,0,0.35);">
     <button type="button" id="closeProjectModal" aria-label="Close modal" style="position:absolute; top:16px; right:22px; background:none; border:none; font-size:32px; line-height:1; cursor:pointer; color:#161616;">&times;</button>
@@ -616,42 +258,71 @@
   </div>
 </div>
 
+<!-- Presentation Player Modal -->
+<div id="presentationPlayerModal" aria-hidden="true">
+  <div class="pres-player-shell">
+    <button type="button" id="closePresPlayerBtn" class="pres-close-btn" aria-label="Close presentation player">&times;</button>
+    <div class="pres-top-bar">
+      <div>
+        <p id="presCategory" style="font-size:13px; color:var(--gray); margin-bottom:4px;"></p>
+        <h3 id="presTitle" style="font-size:26px; margin-bottom:6px;"></h3>
+        <p id="presDescription" style="font-size:14px; color:#555;"></p>
+      </div>
+      <a id="presOpenPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:none; white-space:nowrap;">Open PDF in New Tab</a>
+    </div>
+
+    <div class="pres-stage-wrap">
+      <button type="button" id="presPrevBtn" class="pres-arrow prev" aria-label="Previous slide">&#8592;</button>
+      <div id="presSlideContent" class="pres-slide-content"></div>
+      <button type="button" id="presNextBtn" class="pres-arrow next" aria-label="Next slide">&#8594;</button>
+    </div>
+
+    <div class="pres-controls-footer">
+      <span id="presCounter" class="pres-counter">Page 1</span>
+      <div style="display:flex; gap:10px;">
+        <button type="button" id="presPrevFootBtn" class="btn btn-outline" style="padding:8px 16px;">Previous</button>
+        <button type="button" id="presNextFootBtn" class="btn btn-dark" style="padding:8px 16px;">Next</button>
+      </div>
+    </div>
+
+    <div class="other-pres-section">
+      <h4>Other Presentations</h4>
+      <div id="otherPresentationsGrid" class="other-pres-grid"></div>
+    </div>
+  </div>
+</div>
+
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  let allProjects = [];
+  let allPresentations = [];
+  let activeTab = 'design';
 
-  const projectModal = document.getElementById('projectModal');
-  const closeProjectModal = document.getElementById('closeProjectModal');
+  let currentPresentation = null;
+  let currentSlideIndex = 0;
 
-  const SERVICE_ICONS = {
-    logo: '<path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/>',
-    animation: '<path d="M5 3l14 9-14 9V3z"/>',
-    social: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
-    video: '<path d="M15 10l5-3v10l-5-3M4 6h9v12H4z"/>',
-    font: '<path d="M4 20h4L18 6a2 2 0 00-4-4L4 16v4z"/>',
-    web: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
-    figma: '<path d="M12 20V10M18 20V4M6 20v-6"/>',
-    hourly: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
-    brandbook: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',
-    ai: '<path d="M9.5 3L11 6.5 14.5 8 11 9.5 9.5 13 8 9.5 4.5 8 8 6.5 9.5 3zM18 13l1 2.5L21.5 16.5 19 17.5 18 20l-1-2.5-2.5-1 2.5-1L18 13z"/>'
-  };
+  function escapeAttr(val) {
+    return String(val || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
-  function getServiceIconPath(title = '') {
-    const t = title.toLowerCase();
-    if (t.includes('ai')) return SERVICE_ICONS.ai;
-    if (t.includes('animation')) return SERVICE_ICONS.animation;
-    if (t.includes('social')) return SERVICE_ICONS.social;
-    if (t.includes('video')) return SERVICE_ICONS.video;
-    if (t.includes('font')) return SERVICE_ICONS.font;
-    if (t.includes('improvement') || t.includes('figma')) return SERVICE_ICONS.figma;
-    if (t.includes('website') || t.includes('web')) return SERVICE_ICONS.web;
-    if (t.includes('hourly')) return SERVICE_ICONS.hourly;
-    if (t.includes('brand book') || t.includes('branding')) return SERVICE_ICONS.brandbook;
-    return SERVICE_ICONS.logo;
+  function getProjectVideos(p) {
+    if (Array.isArray(p.videoUrls) && p.videoUrls.length) return p.videoUrls.filter(Boolean);
+    return p.youtubeUrl ? [p.youtubeUrl] : [];
+  }
+
+  function getProjectImages(p) {
+    if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+    return p.image ? [p.image] : [];
+  }
+
+  function isVideoProject(p) {
+    const vids = getProjectVideos(p);
+    const cat = String(p.category || '').toLowerCase();
+    return vids.length > 0 || cat.includes('video') || cat.includes('motion');
   }
 
   function toVideoEmbedUrl(url) {
@@ -670,9 +341,9 @@
     return '';
   }
 
-  function escapeAttr(val) {
-    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  }
+  /* Project Modal */
+  const projectModal = document.getElementById('projectModal');
+  const closeProjectModal = document.getElementById('closeProjectModal');
 
   function openProjectPopupFromData(data) {
     if (!projectModal || !data) return;
@@ -680,12 +351,12 @@
     document.getElementById('modalCategory').textContent = data.category || '';
     document.getElementById('modalDetails').textContent = data.details || '';
 
-   const imagesWrap = document.getElementById('modalImagesWrap');
+    const imagesWrap = document.getElementById('modalImagesWrap');
     const rawImages = Array.isArray(data.images) && data.images.length
       ? data.images
       : (data.image ? [data.image] : []);
 
-if (rawImages.length) {
+    if (rawImages.length) {
       imagesWrap.innerHTML = rawImages.map((src, i) => `
         <div class="modal-img-item" style="flex:1 1 420px; max-width:100%; display:flex; justify-content:center; background:#fafafa; border-radius:8px; padding:8px;">
           <img
@@ -701,6 +372,7 @@ if (rawImages.length) {
       imagesWrap.innerHTML = '';
       imagesWrap.style.display = 'none';
     }
+
     const videosWrap = document.getElementById('modalVideosWrap');
     const rawVideos = Array.isArray(data.videos) ? data.videos : [];
     const embedUrls = rawVideos.map(toVideoEmbedUrl).filter(Boolean);
@@ -720,133 +392,7 @@ if (rawImages.length) {
     projectModal.style.display = 'flex';
   }
 
-  function bindProjectCardEvents() {
-    document.querySelectorAll('.open-project-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        let images = [];
-        try { images = JSON.parse(btn.dataset.images || '[]'); } catch (_) {}
-        if (!images.length && btn.dataset.image) images = [btn.dataset.image];
-
-        let videos = [];
-        try { videos = JSON.parse(btn.dataset.videos || '[]'); } catch (_) {}
-        if (!videos.length && btn.dataset.youtube) videos = [btn.dataset.youtube];
-
-        openProjectPopupFromData({
-          title: btn.dataset.title,
-          category: btn.dataset.category,
-          details: btn.dataset.details,
-          image: btn.dataset.image,
-          images,
-          videos
-        });
-      });
-    });
-
-    document.querySelectorAll('.work-card').forEach(card => {
-      const btn = card.querySelector('.open-project-btn');
-      if (!btn) return;
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        btn.click();
-      });
-    });
-  }
-
-  function renderWorkCards(containerId, items) {
-    const grid = document.getElementById(containerId);
-    if (!grid || !Array.isArray(items) || !items.length) return;
-    grid.innerHTML = items.map(p => {
-      const cover = p.coverImage || p.image || (Array.isArray(p.images) && p.images[0]) || '';
-      const imgs = Array.isArray(p.images) && p.images.length ? p.images : (cover ? [cover] : []);
-      const vids = Array.isArray(p.videoUrls) ? p.videoUrls : (p.youtubeUrl ? [p.youtubeUrl] : []);
-      return `
-      <div class="work-card">
-        <div class="thumb"><img src="${escapeAttr(cover)}" alt="${escapeAttr(p.title)}"></div>
-        <h3>${p.title || ''}</h3>
-        <p class="category">${p.category || ''}</p>
-        <p>${p.shortDescription || ''}</p>
-        <button
-          type="button"
-          class="btn btn-outline open-project-btn"
-          style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
-          data-title="${escapeAttr(p.title)}"
-          data-category="${escapeAttr(p.category)}"
-          data-image="${escapeAttr(cover)}"
-          data-images="${escapeAttr(JSON.stringify(imgs))}"
-          data-details="${escapeAttr(p.details)}"
-          data-videos="${escapeAttr(JSON.stringify(vids))}"
-        >View Project</button>
-      </div>
-    `;
-    }).join('');
-    bindProjectCardEvents();
-  }
-
-  function applyBioData(bio) {
-    if (!bio) return;
-    if (bio.statementPrefix) document.getElementById('statementPrefix').textContent = bio.statementPrefix;
-    if (Array.isArray(bio.rotatingWords) && bio.rotatingWords.length) {
-      const words = bio.rotatingWords.slice(0, 4);
-      document.getElementById('statementRotator').innerHTML = words.map(w => `<span>${w}</span>`).join('');
-    }
-    if (bio.firstName || bio.lastName) {
-      document.getElementById('heroHeading').innerHTML = `${bio.firstName || ''} <span class="accent">${bio.lastName || ''}</span>`;
-    }
-    if (bio.subtitle) document.getElementById('heroSubtitle').textContent = bio.subtitle;
-    if (bio.heroDescription) document.getElementById('heroDesc').textContent = bio.heroDescription;
-    if (bio.heroImage) document.getElementById('heroImage').src = bio.heroImage;
-    if (bio.aboutEyebrow) document.getElementById('aboutEyebrow').textContent = bio.aboutEyebrow;
-    if (bio.aboutTitle) document.getElementById('aboutTitle').textContent = bio.aboutTitle;
-    if (bio.aboutImage) document.getElementById('aboutImage').src = bio.aboutImage;
-    if (bio.aboutParagraph1) document.getElementById('aboutP1').textContent = bio.aboutParagraph1;
-    if (bio.aboutParagraph2) document.getElementById('aboutP2').textContent = bio.aboutParagraph2;
-  }
-
-  function applyExperienceData(expList) {
-    const grid = document.getElementById('experienceGrid');
-    if (!grid || !Array.isArray(expList) || expList.length < 11) return;
-    grid.innerHTML = expList.map(item => `
-      <div class="exp-card${item.current ? ' current' : ''}">
-        <div class="role">${item.role || ''}</div>
-        <div class="meta"><span class="company">${item.company || ''}</span>${item.period ? ` · ${item.period}` : ''}</div>
-        <p class="desc">${item.description || ''}</p>
-      </div>
-    `).join('');
-  }
-
-  function applyServicesData(serviceList) {
-    const grid = document.getElementById('servicesGrid');
-    if (!grid || !Array.isArray(serviceList) || !serviceList.length) return;
-    grid.innerHTML = serviceList.map(svc => `
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${getServiceIconPath(svc.title || '')}</svg></div>
-        <h3>${svc.title || ''}</h3>
-        <ul>${(Array.isArray(svc.bullets) ? svc.bullets : []).map(b => `<li>${b}</li>`).join('')}</ul>
-      </div>
-    `).join('');
-  }
-
-  bindProjectCardEvents();
-
-  if (window.location.protocol !== 'file:') {
-    fetch('site-data.json')
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        if (!data) return;
-        applyBioData(data.bio);
-        applyExperienceData(data.experience);
-        applyServicesData(data.services);
-        if (Array.isArray(data.projects) && data.projects.length) {
-          const featured = data.projects.filter(item => item.featured);
-          renderWorkCards('selectedWorkGrid', featured.length ? featured.slice(0, 4) : data.projects.slice(0, 4));
-        }
-      })
-      .catch(() => {});
-  }
-
-  function closeModal() {
+  function closeProjectPopup() {
     if (projectModal) {
       const videosWrap = document.getElementById('modalVideosWrap');
       if (videosWrap) {
@@ -857,16 +403,253 @@ if (rawImages.length) {
     }
   }
 
-  if (closeProjectModal) closeProjectModal.addEventListener('click', closeModal);
+  if (closeProjectModal) closeProjectModal.addEventListener('click', closeProjectPopup);
   if (projectModal) {
     projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeModal();
+      if (e.target === projectModal) closeProjectPopup();
     });
   }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
-</script>
 
+  /* Presentation Player */
+  const presModal = document.getElementById('presentationPlayerModal');
+  const closePresBtn = document.getElementById('closePresPlayerBtn');
+  const presPrevBtn = document.getElementById('presPrevBtn');
+  const presNextBtn = document.getElementById('presNextBtn');
+  const presPrevFootBtn = document.getElementById('presPrevFootBtn');
+  const presNextFootBtn = document.getElementById('presNextFootBtn');
+
+  function getDeckPages(deck) {
+    if (!deck) return [];
+    if (Array.isArray(deck.slides) && deck.slides.length) {
+      return deck.slides.filter(Boolean).map(src => ({ kind: 'image', src }));
+    }
+    if (deck.pdfUrl) {
+      return [{ kind: 'pdf', src: deck.pdfUrl }];
+    }
+    return deck.coverImage ? [{ kind: 'image', src: deck.coverImage }] : [];
+  }
+
+  function renderCurrentSlide() {
+    const pages = getDeckPages(currentPresentation);
+    const isPdfOnly = pages.length === 1 && pages[0].kind === 'pdf';
+    if (currentSlideIndex < 0) currentSlideIndex = 0;
+    if (!isPdfOnly && currentSlideIndex >= pages.length) {
+      currentSlideIndex = Math.max(0, pages.length - 1);
+    }
+
+    const page = isPdfOnly ? pages[0] : pages[currentSlideIndex];
+    const stage = document.getElementById('presSlideContent');
+    const counter = document.getElementById('presCounter');
+
+    if (!page) {
+      stage.innerHTML = '<p style="color:#fff;">No PDF or slides attached to this presentation yet.</p>';
+      counter.textContent = 'Page 0';
+    } else if (page.kind === 'pdf') {
+      const pageNum = currentSlideIndex + 1;
+      const viewerUrl = `${page.src}#page=${pageNum}&view=FitH`;
+      stage.innerHTML = `<iframe src="${escapeAttr(viewerUrl)}" title="${escapeAttr(currentPresentation.title)} PDF"></iframe>`;
+      counter.textContent = `Page ${pageNum}`;
+    } else {
+      stage.innerHTML = `<img src="${escapeAttr(page.src)}" alt="${escapeAttr(currentPresentation.title)} — Slide ${currentSlideIndex + 1}">`;
+      counter.textContent = `Slide ${currentSlideIndex + 1} / ${pages.length}`;
+    }
+
+    const canPrev = currentSlideIndex > 0;
+    const canNext = isPdfOnly ? true : currentSlideIndex < pages.length - 1;
+    presPrevBtn.disabled = !canPrev;
+    presPrevFootBtn.disabled = !canPrev;
+    presNextBtn.disabled = !canNext;
+    presNextFootBtn.disabled = !canNext;
+  }
+
+  function renderOtherPresentations() {
+    const grid = document.getElementById('otherPresentationsGrid');
+    if (!allPresentations.length) {
+      grid.innerHTML = '<p style="color:var(--gray);">No presentations available.</p>';
+      return;
+    }
+    grid.innerHTML = allPresentations.map((deck, idx) => {
+      const isCurrent = currentPresentation && (deck.id === currentPresentation.id || deck.title === currentPresentation.title);
+      const thumb = deck.coverImage || (Array.isArray(deck.slides) && deck.slides[0]) || 'Pictures/GTS.png';
+      return `
+        <div class="other-pres-card ${isCurrent ? 'active-deck' : ''}" data-pres-index="${idx}">
+          <div class="mini-thumb"><img src="${escapeAttr(thumb)}" alt="${escapeAttr(deck.title)}"></div>
+          <strong>${escapeAttr(deck.title)}</strong>
+          <small>${escapeAttr(deck.category || 'Presentation')}</small>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.other-pres-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.presIndex);
+        if (allPresentations[idx]) openPresentationPlayer(allPresentations[idx]);
+      });
+    });
+  }
+
+  function openPresentationPlayer(deck) {
+    currentPresentation = deck;
+    currentSlideIndex = 0;
+
+    document.getElementById('presTitle').textContent = deck.title || 'Presentation';
+    document.getElementById('presCategory').textContent = deck.category || 'Presentation';
+    document.getElementById('presDescription').textContent = deck.description || '';
+
+    const pdfLink = document.getElementById('presOpenPdfLink');
+    if (deck.pdfUrl) {
+      pdfLink.href = deck.pdfUrl;
+      pdfLink.style.display = 'inline-block';
+    } else {
+      pdfLink.style.display = 'none';
+    }
+
+    renderCurrentSlide();
+    renderOtherPresentations();
+    presModal.style.display = 'block';
+    presModal.setAttribute('aria-hidden', 'false');
+    presModal.scrollTop = 0;
+  }
+
+  function closePresentationPlayer() {
+    presModal.style.display = 'none';
+    presModal.setAttribute('aria-hidden', 'true');
+    document.getElementById('presSlideContent').innerHTML = '';
+    currentPresentation = null;
+  }
+
+  presPrevBtn.addEventListener('click', () => { currentSlideIndex -= 1; renderCurrentSlide(); });
+  presPrevFootBtn.addEventListener('click', () => { currentSlideIndex -= 1; renderCurrentSlide(); });
+  presNextBtn.addEventListener('click', () => { currentSlideIndex += 1; renderCurrentSlide(); });
+  presNextFootBtn.addEventListener('click', () => { currentSlideIndex += 1; renderCurrentSlide(); });
+  closePresBtn.addEventListener('click', closePresentationPlayer);
+  presModal.addEventListener('click', (e) => {
+    if (e.target === presModal) closePresentationPlayer();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (presModal.style.display === 'block') {
+      if (e.key === 'Escape') closePresentationPlayer();
+      if (e.key === 'ArrowLeft') { currentSlideIndex -= 1; renderCurrentSlide(); }
+      if (e.key === 'ArrowRight') { currentSlideIndex += 1; renderCurrentSlide(); }
+      return;
+    }
+    if (e.key === 'Escape') closeProjectPopup();
+  });
+
+  /* 3 Tabs: Design, Videos, Presentations */
+  function renderArchive() {
+    const grid = document.getElementById('archiveGrid');
+
+    if (activeTab === 'presentations') {
+      grid.innerHTML = allPresentations.map((deck, idx) => {
+        const thumb = deck.coverImage || (Array.isArray(deck.slides) && deck.slides[0]) || 'Pictures/GTS.png';
+        return `
+          <div class="work-card" data-kind="presentation" data-pres-index="${idx}">
+            <div class="thumb"><img src="${escapeAttr(thumb)}" alt="${escapeAttr(deck.title)}"></div>
+            <h2>${escapeAttr(deck.title || '')}</h2>
+            <p class="category">${escapeAttr(deck.category || 'Presentation')}</p>
+            <p>${escapeAttr(deck.description || '')}</p>
+            <button
+              type="button"
+              class="btn btn-dark open-pres-btn"
+              style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+            >Open Presentation</button>
+          </div>
+        `;
+      }).join('') || '<p style="color:var(--gray);">No presentations yet.</p>';
+
+      grid.querySelectorAll('.work-card[data-kind="presentation"]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const idx = Number(card.dataset.presIndex);
+          if (allPresentations[idx]) openPresentationPlayer(allPresentations[idx]);
+        });
+      });
+      return;
+    }
+
+    const filteredProjects = allProjects.filter(p => {
+      if (activeTab === 'videos') return isVideoProject(p);
+      return !isVideoProject(p);
+    });
+
+    grid.innerHTML = filteredProjects.map((p, i) => {
+      const thumb = p.coverImage || getProjectImages(p)[0] || '';
+      const imgs = getProjectImages(p);
+      const vids = getProjectVideos(p);
+      return `
+        <div class="work-card" data-kind="project" data-proj-index="${i}">
+          <div class="thumb">${thumb ? `<img src="${escapeAttr(thumb)}" alt="${escapeAttr(p.title)}">` : ''}</div>
+          <h2>${escapeAttr(p.title || '')}</h2>
+          <p class="category">${escapeAttr(p.category || '')}</p>
+          <p>${escapeAttr(p.shortDescription || '')}</p>
+          <button
+            type="button"
+            class="btn btn-outline open-project-btn"
+            style="margin-top: 16px; padding: 10px 18px; align-self: flex-start;"
+            data-title="${escapeAttr(p.title)}"
+            data-category="${escapeAttr(p.category)}"
+            data-image="${escapeAttr(p.image)}"
+            data-images="${escapeAttr(JSON.stringify(imgs))}"
+            data-details="${escapeAttr(p.details)}"
+            data-videos="${escapeAttr(JSON.stringify(vids))}"
+          >View Project</button>
+        </div>
+      `;
+    }).join('') || '<p style="color:var(--gray);">Nothing in this tab yet.</p>';
+
+    grid.querySelectorAll('.work-card[data-kind="project"]').forEach(card => {
+      const btn = card.querySelector('.open-project-btn');
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        let videos = [];
+        let images = [];
+        try { videos = JSON.parse(btn.dataset.videos || '[]'); } catch (_) {}
+        try { images = JSON.parse(btn.dataset.images || '[]'); } catch (_) {}
+        openProjectPopupFromData({
+          title: btn.dataset.title,
+          category: btn.dataset.category,
+          details: btn.dataset.details,
+          image: btn.dataset.image,
+          images,
+          videos
+        });
+      });
+    });
+  }
+
+  function setActiveTab(tabName) {
+    activeTab = tabName;
+    document.querySelectorAll('.archive-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    renderArchive();
+  }
+
+  document.querySelectorAll('.archive-tab').forEach(btn => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+  });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialParamTab = (urlParams.get('tab') || '').toLowerCase();
+  const initialHashTab = window.location.hash.replace('#', '').toLowerCase();
+  const startingTab = ['design', 'videos', 'presentations'].includes(initialParamTab)
+    ? initialParamTab
+    : (['design', 'videos', 'presentations'].includes(initialHashTab) ? initialHashTab : 'design');
+
+  if (window.location.protocol !== 'file:') {
+    fetch('site-data.json', { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.projects)) allProjects = data.projects;
+        if (data && Array.isArray(data.presentations)) allPresentations = data.presentations;
+        setActiveTab(startingTab);
+      })
+      .catch(() => setActiveTab(startingTab));
+  } else {
+    setActiveTab(startingTab);
+  }
+</script>
 </body>
 </html>
