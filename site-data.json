@@ -134,11 +134,14 @@
       "coverImage": "Pictures/Frame_1.png",
       "image": "Pictures/Frame_1.png",
       "images": [
-        "Pictures/______1-01.jpg",
-        "Pictures/______1-03.jpg"
+        "Pictures/Mogo1.jpg",
+        "Pictures/Mogo2.jpg",
+        "Pictures/Mogo3.jpg",
+        "Pictures/Mogo4.jpg"
       ],
       "videoUrls": [
-        "https://garisuzuki.wistia.com/medias/r2oj7ti6g6?embedType=web_component&seo=false&videoWidth=960"
+        "https://garisuzuki.wistia.com/medias/r2oj7ti6g6?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/luldpsgtkz?embedType=web_component&seo=false&videoWidth=960"
       ],
       "shortDescription": "mogo he",
       "details": "dsfs",
