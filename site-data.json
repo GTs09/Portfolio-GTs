@@ -145,7 +145,7 @@
       ],
       "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
       "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
-      "featured": true
+      "featured": false
     },
     {
       "id": "iota-group-residential-complex-brochure-sales-magazine-1796558809785",
@@ -193,7 +193,7 @@
       "videoUrls": [],
       "shortDescription": "Curated collection of custom logo marks and identity concepts across multiple industries",
       "details": "A curated selection of logo designs created for diverse brands and initiatives—spanning clean geometric emblems, playful pet/lifestyle marks, Georgian typography, and tactile visual concepts. Each mark focuses on strong silhouette recognition, balanced proportions, and scalability across digital and print touchpoints.",
-      "featured": true
+      "featured": false
     },
     {
       "id": "lvl-modern-jewelry-e-commerce-website-1796559878720",
@@ -213,7 +213,7 @@
       ],
       "shortDescription": "esponsive website design for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across desktop and mobile experiences.",
       "details": "Designed a responsive web experience for modern jewelry brand LVL, highlighting contemporary rings and statement pieces across desktop, laptop, and mobile screens. The layout pairs editorial product photography and collection highlights with structured browsing grids and clear navigation so shoppers can explore rings and jewelry offerings effortlessly across devices.",
-      "featured": true
+      "featured": false
     },
     {
       "id": "strive-gamer-matchmaking-mentorship-platform-1796560310904",
@@ -289,7 +289,7 @@
       "videoUrls": [],
       "shortDescription": "Web platform design for Warp Jump, a Decentralized Autonomous Organization (DAO) empowering communities to govern and execute projects via blockchain technology.",
       "details": "Designed the web platform and user experience for Warp Jump, a Decentralized Autonomous Organization (DAO) built to empower community-led governance and collaborative project execution on the blockchain. Structured to clearly communicate decentralized decision-making workflows, community participation, and ecosystem updates through a modern Web3 interface.",
-      "featured": true
+      "featured": false
     },
     {
       "id": "sherry-georgian-whiskey-brand-identity-packaging-1796561040811",
@@ -306,7 +306,7 @@
       "videoUrls": [],
       "shortDescription": "Brand identity and packaging design for Sherry, a Georgian whiskey crafted from wheat spirit aged three years in oak barrels.",
       "details": "Designed the brand identity, emblem, and bottle/packaging presentation for Sherry, a whiskey produced in Georgia made from wheat spirit aged for three years in oak barrels. The visual system blends a classic heritage character emblem and refined typography with foil-stamped dark packaging, textured label details, and moody bottle/glass mockups to give the spirit a distinct, premium shelf presence.",
-      "featured": true
+      "featured": false
     },
     {
       "id": "motion-design-animation-promo-video-reel-1796576492384",
@@ -314,7 +314,9 @@
       "category": "Motion Design & Video Editing",
       "coverImage": "Pictures/video-editing-process-closeup-vie.jpg",
       "image": "Pictures/video-editing-process-closeup-vie.jpg",
-      "images": [],
+      "images": [
+        "Pictures/video-editing-process-closeup-vie.jpg"
+      ],
       "videoUrls": [
         "https://garisuzuki.wistia.com/medias/ve7bfvjum0?embedType=web_component&seo=false&videoWidth=960",
         "https://garisuzuki.wistia.com/medias/5edkz7ulx1?embedType=web_component&seo=false&videoWidth=960",
