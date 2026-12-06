@@ -334,7 +334,7 @@
   <!-- TAB 4: PROJECTS & MEDIA -->
   <section id="panel-projects" class="panel card">
     <h2>Projects, Cover Image, Photos &amp; Videos</h2>
-    <p class="sub">Set a dedicated 9:16 cover image for the card thumbnail, add one or more full-size gallery photos for the modal, and paste video links (YouTube, Vimeo, or Wistia — one per line).</p>
+    <p class="sub">Set a dedicated 9:16 cover image for the card thumbnail, add one or more gallery photos for the modal, and paste video links (YouTube, Vimeo, or Wistia <code>/medias/...</code> or <code>/embed/iframe/...</code> — one per line).</p>
 
     <form id="projectForm">
       <input type="hidden" id="projectEditIndex" value="-1">
@@ -366,7 +366,7 @@
       <p class="upload-note">Choosing a file in any row queues it for upload into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
 
       <label for="projVideos">Video Links (optional — one URL per line: YouTube, Vimeo, or Wistia)</label>
-      <textarea id="projVideos" placeholder="https://www.youtube.com/watch?v=...&#10;https://vimeo.com/123456789"></textarea>
+      <textarea id="projVideos" placeholder="https://www.youtube.com/watch?v=...&#10;https://vimeo.com/123456789&#10;https://fast.wistia.net/embed/iframe/..."></textarea>
 
       <label for="projShort">Short Card Description</label>
       <textarea id="projShort" required placeholder="Short summary displayed on the portfolio card"></textarea>
@@ -459,7 +459,6 @@
   document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage'));
   document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage'));
 
-  // Cover Image (9:16)
   const projCoverInput = document.getElementById('projCoverImage');
   const projCoverFile = document.getElementById('projCoverImageFile');
   const projCoverPreview = document.getElementById('projCoverPreview');
@@ -484,7 +483,6 @@
     updateCoverPreview(projCoverInput.value);
   });
 
-  // Dynamic Project Gallery Image Rows
   const projImagesContainer = document.getElementById('projImagesContainer');
   const addProjImageRowBtn = document.getElementById('addProjImageRowBtn');
 
@@ -537,7 +535,6 @@
 
   addProjImageRowBtn.addEventListener('click', () => createProjectImageRow(''));
 
-  // Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -592,7 +589,6 @@
     showStatus('Bio & About updated in current editor data.');
   });
 
-  // Experience CRUD
   function renderExperienceList() {
     const el = document.getElementById('expList');
     const items = siteData.experience || [];
@@ -658,7 +654,6 @@
     refreshAll();
   });
 
-  // Services CRUD
   function renderServiceList() {
     const el = document.getElementById('serviceList');
     const items = siteData.services || [];
@@ -721,7 +716,6 @@
     refreshAll();
   });
 
-  // Projects CRUD
   function getProjectVideos(p) {
     if (Array.isArray(p.videoUrls) && p.videoUrls.length) return p.videoUrls;
     return p.youtubeUrl ? [p.youtubeUrl] : [];
