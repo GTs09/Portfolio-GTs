@@ -145,7 +145,7 @@
       ],
       "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
       "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
-      "featured": false
+      "featured": true
     },
     {
       "id": "iota-group-residential-complex-brochure-sales-magazine-1796558809785",
@@ -193,14 +193,14 @@
       "videoUrls": [],
       "shortDescription": "Curated collection of custom logo marks and identity concepts across multiple industries",
       "details": "A curated selection of logo designs created for diverse brands and initiatives—spanning clean geometric emblems, playful pet/lifestyle marks, Georgian typography, and tactile visual concepts. Each mark focuses on strong silhouette recognition, balanced proportions, and scalability across digital and print touchpoints.",
-      "featured": false
+      "featured": true
     },
     {
       "id": "lvl-modern-jewelry-e-commerce-website-1796559878720",
       "title": "LVL — Modern Jewelry E-Commerce Website",
       "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/LVL1.jpg",
-      "image": "Pictures/LVL1.jpg",
+      "coverImage": "Pictures/1.jpg",
+      "image": "Pictures/1.jpg",
       "images": [
         "Pictures/2.jpg",
         "Pictures/3.jpg",
@@ -213,7 +213,7 @@
       ],
       "shortDescription": "esponsive website design for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across desktop and mobile experiences.",
       "details": "Designed a responsive web experience for modern jewelry brand LVL, highlighting contemporary rings and statement pieces across desktop, laptop, and mobile screens. The layout pairs editorial product photography and collection highlights with structured browsing grids and clear navigation so shoppers can explore rings and jewelry offerings effortlessly across devices.",
-      "featured": false
+      "featured": true
     },
     {
       "id": "strive-gamer-matchmaking-mentorship-platform-1796560310904",
@@ -239,8 +239,8 @@
       "id": "vai-visualai-ai-image-generation-print-ordering-platform-1796560401671",
       "title": "VAI (VisualAI) — AI Image Generation & Print Ordering Platform",
       "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/VAI_cover.jpg",
-      "image": "Pictures/VAI_cover.jpg",
+      "coverImage": "Pictures/2.jpg",
+      "image": "Pictures/2.jpg",
       "images": [
         "Pictures/3.jpg",
         "Pictures/4.jpg",
@@ -279,8 +279,8 @@
       "id": "warp-jump-decentralized-autonomous-organization-dao-web-platform-1796560942264",
       "title": "Warp Jump — Decentralized Autonomous Organization (DAO) Web Platform",
       "category": "Web3 & UI/UX Design",
-      "coverImage": "Pictures/WJ1.jpg",
-      "image": "Pictures/WJ1.jpg",
+      "coverImage": "Pictures/1.jpg",
+      "image": "Pictures/1.jpg",
       "images": [
         "Pictures/2.jpg",
         "Pictures/3.jpg",
@@ -289,7 +289,7 @@
       "videoUrls": [],
       "shortDescription": "Web platform design for Warp Jump, a Decentralized Autonomous Organization (DAO) empowering communities to govern and execute projects via blockchain technology.",
       "details": "Designed the web platform and user experience for Warp Jump, a Decentralized Autonomous Organization (DAO) built to empower community-led governance and collaborative project execution on the blockchain. Structured to clearly communicate decentralized decision-making workflows, community participation, and ecosystem updates through a modern Web3 interface.",
-      "featured": false
+      "featured": true
     },
     {
       "id": "sherry-georgian-whiskey-brand-identity-packaging-1796561040811",
@@ -306,7 +306,29 @@
       "videoUrls": [],
       "shortDescription": "Brand identity and packaging design for Sherry, a Georgian whiskey crafted from wheat spirit aged three years in oak barrels.",
       "details": "Designed the brand identity, emblem, and bottle/packaging presentation for Sherry, a whiskey produced in Georgia made from wheat spirit aged for three years in oak barrels. The visual system blends a classic heritage character emblem and refined typography with foil-stamped dark packaging, textured label details, and moody bottle/glass mockups to give the spirit a distinct, premium shelf presence.",
-      "featured": false
+      "featured": true
+    },
+    {
+      "id": "motion-design-animation-promo-video-reel-1796576492384",
+      "title": "Motion Design — Animation & Promo Video Reel",
+      "category": "Motion Design & Video Editing",
+      "coverImage": "Pictures/video-editing-process-closeup-vie.jpg",
+      "image": "Pictures/video-editing-process-closeup-vie.jpg",
+      "images": [],
+      "videoUrls": [
+        "https://garisuzuki.wistia.com/medias/ve7bfvjum0?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/5edkz7ulx1?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/cx20aeal8a?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/7gw9j25g8o?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/b8nrdc3axu?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/ju2wfs1nau?embedType=web_component&seo=false&videoWidth=720",
+        "https://garisuzuki.wistia.com/medias/23gm1zsg6c?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/9voj2xurrz?embedType=web_component&seo=false&videoWidth=960",
+        "https://garisuzuki.wistia.com/medias/fzkupdae5x?embedType=web_component&seo=false&videoWidth=960"
+      ],
+      "shortDescription": "Curated collection of motion design pieces, logo animations, and promotional video edits created across multiple brand and campaign projects.",
+      "details": "A curated selection of motion design and video editing work produced for various brands, startups, and campaigns. Combining logo animations, kinetic typography, promotional reels, and broadcast/social motion graphics built in After Effects and Premiere Pro to bring brand stories and product messages to life.",
+      "featured": true
     }
   ]
 }
