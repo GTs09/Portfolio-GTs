@@ -223,6 +223,7 @@
     <button type="button" class="tab-btn" data-tab="experience">2. Experience</button>
     <button type="button" class="tab-btn" data-tab="services">3. Services</button>
     <button type="button" class="tab-btn" data-tab="projects">4. Projects &amp; Media</button>
+    <button type="button" class="tab-btn" data-tab="presentations">5. Presentations</button>
   </div>
 
   <!-- TAB 1: BIO & ABOUT -->
@@ -388,6 +389,46 @@
     <div id="projectList"></div>
   </section>
 
+  <!-- TAB 5: PRESENTATIONS -->
+  <section id="panel-presentations" class="panel card">
+    <h2>Presentations (One-Click PDF Upload)</h2>
+    <p class="sub">Upload a whole presentation in one click as a <code>.pdf</code> file into <code>Pictures/presentations/</code>, set a cover image, and manage decks shown in the Presentations tab and player.</p>
+
+    <form id="presForm">
+      <input type="hidden" id="presEditIndex" value="-1">
+
+      <label for="presTitle">Presentation Title</label>
+      <input type="text" id="presTitle" required placeholder="e.g. Brand Guidelines & Pitch Deck">
+
+      <label for="presCategory">Category / Deck Type</label>
+      <input type="text" id="presCategory" placeholder="e.g. Brand Deck, Pitch Deck, Case Study">
+
+      <label for="presCoverImage">Cover Image Path (9:16 Card Thumbnail)</label>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px;">
+        <input type="text" id="presCoverImage" placeholder="Pictures/GTS.png" style="flex:1 1 240px;">
+        <input type="file" id="presCoverFile" accept="image/*" style="max-width:220px;">
+      </div>
+      <p class="upload-note">Choosing an image queues it into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
+
+      <label for="presPdfUrl">Presentation PDF (One-Click Upload)</label>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px;">
+        <input type="text" id="presPdfUrl" placeholder="Pictures/presentations/my-deck.pdf" style="flex:1 1 240px;">
+        <input type="file" id="presPdfFile" accept="application/pdf,.pdf" style="max-width:220px;">
+      </div>
+      <p class="upload-note">Pick one <code>.pdf</code> file to queue it for upload into <code>Pictures/presentations/</code> when you click <strong>Save to GitHub</strong>.</p>
+
+      <label for="presDescription">Short Summary</label>
+      <textarea id="presDescription" placeholder="Brief description of this presentation"></textarea>
+
+      <div class="btn-row">
+        <button type="submit" id="presSubmitBtn" class="btn btn-dark">Add Presentation</button>
+        <button type="button" id="presCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div id="presList"></div>
+  </section>
+
   <section class="card">
     <h2>Live <code>site-data.json</code> Preview</h2>
     <p class="sub">Updates automatically as you edit any section above.</p>
@@ -413,7 +454,8 @@
     },
     experience: [],
     services: [],
-    projects: []
+    projects: [],
+    presentations: []
   };
 
   const pendingUploads = new Map();
@@ -444,11 +486,12 @@
     return btoa(bin);
   }
 
-  async function queueFileUpload(fileInput, targetInput) {
+  async function queueFileUpload(fileInput, targetInput, folder = 'Pictures') {
     const file = fileInput.files && fileInput.files[0];
     if (!file) return;
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const repoPath = `Pictures/${safeName}`;
+    const cleanFolder = String(folder || 'Pictures').replace(/^\/+|\/+$/g, '');
+    const repoPath = `${cleanFolder}/${safeName}`;
     const base64 = await fileToBase64(file);
     pendingUploads.set(repoPath, base64);
     const targetEl = typeof targetInput === 'string' ? document.getElementById(targetInput) : targetInput;
@@ -456,8 +499,10 @@
     showStatus(`Queued ${repoPath} for upload when you click Save to GitHub.`);
   }
 
-  document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage'));
-  document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage'));
+  document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage', 'Pictures'));
+  document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage', 'Pictures'));
+  document.getElementById('presCoverFile').addEventListener('change', (e) => queueFileUpload(e.target, 'presCoverImage', 'Pictures'));
+  document.getElementById('presPdfFile').addEventListener('change', (e) => queueFileUpload(e.target, 'presPdfUrl', 'Pictures/presentations'));
 
   const projCoverInput = document.getElementById('projCoverImage');
   const projCoverFile = document.getElementById('projCoverImageFile');
@@ -479,7 +524,7 @@
 
   projCoverInput.addEventListener('input', () => updateCoverPreview(projCoverInput.value));
   projCoverFile.addEventListener('change', async (e) => {
-    await queueFileUpload(e.target, projCoverInput);
+    await queueFileUpload(e.target, projCoverInput, 'Pictures');
     updateCoverPreview(projCoverInput.value);
   });
 
@@ -500,7 +545,7 @@
     fileInput.type = 'file';
     fileInput.className = 'proj-img-file';
     fileInput.accept = 'image/*';
-    fileInput.addEventListener('change', (e) => queueFileUpload(e.target, pathInput));
+    fileInput.addEventListener('change', (e) => queueFileUpload(e.target, pathInput, 'Pictures'));
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
@@ -832,10 +877,85 @@
     refreshAll();
   });
 
+  /* Presentations CRUD */
+  function renderPresentationsList() {
+    const el = document.getElementById('presList');
+    const items = siteData.presentations || [];
+    el.innerHTML = items.map((deck, idx) => `
+      <div class="list-item">
+        <div>
+          <strong>${deck.title || ''}</strong> (${deck.category || 'Presentation'})
+          <div class="list-item-meta">Cover: ${deck.coverImage || 'Pictures/GTS.png'}${deck.pdfUrl ? ` · PDF: ${deck.pdfUrl}` : ''}</div>
+          <div style="font-size:13px; margin-top:4px;">${deck.description || ''}</div>
+        </div>
+        <div class="list-item-actions">
+          <button type="button" class="btn btn-light" onclick="editPresentation(${idx})">Edit</button>
+          <button type="button" class="btn btn-danger" onclick="deletePresentation(${idx})">Delete</button>
+        </div>
+      </div>
+    `).join('') || '<p class="upload-note" style="margin-top:12px;">No presentations yet.</p>';
+  }
+
+  window.editPresentation = function(idx) {
+    const deck = siteData.presentations[idx];
+    if (!deck) return;
+    document.getElementById('presEditIndex').value = String(idx);
+    document.getElementById('presTitle').value = deck.title || '';
+    document.getElementById('presCategory').value = deck.category || '';
+    document.getElementById('presCoverImage').value = deck.coverImage || '';
+    document.getElementById('presCoverFile').value = '';
+    document.getElementById('presPdfUrl').value = deck.pdfUrl || '';
+    document.getElementById('presPdfFile').value = '';
+    document.getElementById('presDescription').value = deck.description || '';
+    document.getElementById('presSubmitBtn').textContent = 'Save Presentation Edit';
+    document.getElementById('presCancelBtn').style.display = 'inline-flex';
+  };
+
+  window.deletePresentation = function(idx) {
+    siteData.presentations.splice(idx, 1);
+    refreshAll();
+  };
+
+  document.getElementById('presCancelBtn').addEventListener('click', () => {
+    document.getElementById('presForm').reset();
+    document.getElementById('presEditIndex').value = '-1';
+    document.getElementById('presSubmitBtn').textContent = 'Add Presentation';
+    document.getElementById('presCancelBtn').style.display = 'none';
+  });
+
+  document.getElementById('presForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const editIdx = Number(document.getElementById('presEditIndex').value);
+    const title = document.getElementById('presTitle').value.trim();
+    const existing = (editIdx >= 0 && siteData.presentations[editIdx]) ? siteData.presentations[editIdx] : null;
+    const entry = {
+      id: existing && existing.id ? existing.id : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+      title,
+      category: document.getElementById('presCategory').value.trim() || 'Presentation',
+      coverImage: document.getElementById('presCoverImage').value.trim() || 'Pictures/GTS.png',
+      description: document.getElementById('presDescription').value.trim(),
+      pdfUrl: document.getElementById('presPdfUrl').value.trim(),
+      slides: existing && Array.isArray(existing.slides) ? existing.slides : []
+    };
+
+    if (existing) {
+      siteData.presentations[editIdx] = entry;
+    } else {
+      siteData.presentations.push(entry);
+    }
+
+    e.target.reset();
+    document.getElementById('presEditIndex').value = '-1';
+    document.getElementById('presSubmitBtn').textContent = 'Add Presentation';
+    document.getElementById('presCancelBtn').style.display = 'none';
+    refreshAll();
+  });
+
   function refreshAll() {
     renderExperienceList();
     renderServiceList();
     renderProjectList();
+    renderPresentationsList();
     document.getElementById('jsonPreview').textContent = JSON.stringify(siteData, null, 2);
   }
 
@@ -853,7 +973,8 @@
           bio: Object.assign({}, siteData.bio, loaded.bio || {}),
           experience: Array.isArray(loaded.experience) ? loaded.experience : [],
           services: Array.isArray(loaded.services) ? loaded.services : [],
-          projects: Array.isArray(loaded.projects) ? loaded.projects : []
+          projects: Array.isArray(loaded.projects) ? loaded.projects : [],
+          presentations: Array.isArray(loaded.presentations) ? loaded.presentations : []
         };
       }
     } catch (_) {}
