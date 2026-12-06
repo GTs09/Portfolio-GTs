@@ -126,22 +126,19 @@
   .services-cta { text-align: center; margin-top: 56px; }
   .services-cta p { color: var(--gray); margin-bottom: 16px; }
 
-  .contact-section { text-align: center; position: relative; overflow: hidden; padding: 100px 0; }
+  .contact-section { text-align: center; position: relative; overflow: hidden; padding: 100px 0; background: #161616; color: var(--white); }
+  .contact-section .footer-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0.28; pointer-events: none; z-index: 0; }
   .contact-section .container { position: relative; z-index: 2; }
   .contact-section h2 { font-size: 36px; margin-bottom: 16px; font-weight: 800; }
   .contact-details { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; font-size: 18px; }
-  .contact-details a:hover { color: var(--red); }
+  .contact-details a:hover { color: #ff8a93; }
 
-  footer { text-align: center; padding: 40px 0; font-size: 13px; color: var(--gray); border-top: 1px solid #eee; }
-
-  /* Behance Justified Row Gallery inside Modal */
-  .behance-row { display: flex; gap: 14px; align-items: stretch; width: 100%; }
-  .behance-row.single-full > * { flex: 1 1 100%; }
-  .behance-row img { display: block; border-radius: 6px; object-fit: cover; max-width: 100%; }
-  .behance-row.single-full img { width: 100%; height: auto; object-fit: contain; }
+  footer { text-align: center; padding: 40px 0; font-size: 13px; color: var(--gray); background: #111; border-top: 1px solid #222; }
 
   @media (max-width: 768px) {
     .hero, .about-section { flex-direction: column; text-align: center; min-height: auto; }
+    .hero-image { order: -1; }
+    .hero-text { order: 1; }
     section { padding: 60px 0; }
     .nav { flex-direction: column; gap: 14px; padding: 20px 24px; }
     .nav-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
@@ -149,8 +146,6 @@
     .experience-grid { grid-template-columns: 1fr; }
     .skills-flex { flex-direction: column; }
     .skills-content { max-width: 100%; }
-    .behance-row { flex-direction: column; }
-    .behance-row img { width: 100% !important; height: auto !important; }
   }
 </style>
 </head>
@@ -309,10 +304,11 @@
 </section>
 
 <section class="contact-section" id="contact">
+  <img src="Pictures/Statue%20color.png" alt="" class="footer-bg" loading="lazy">
   <div class="container">
     <span class="eyebrow">Contact</span>
     <h2>Let’s Build Something Clear &amp; Memorable</h2>
-    <p style="color: var(--gray); max-width: 520px; margin: 0 auto;">Available for branding, UI/UX design, motion &amp; video edits, and ongoing creative collaboration.</p>
+    <p style="color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto;">Available for branding, UI/UX design, motion &amp; video edits, and ongoing creative collaboration.</p>
     <div class="contact-details">
       <a href="mailto:gari.tsarielashvili@gmail.com">gari.tsarielashvili@gmail.com</a>
     </div>
@@ -325,17 +321,31 @@
   </div>
 </footer>
 
-<div id="projectModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:999; align-items:center; justify-content:center; padding:24px;">
+<div id="projectModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:999; align-items:center; justify-content:center; padding:24px;">
   <div style="background:#fff; color:#161616; max-width:980px; width:100%; border-radius:8px; padding:32px; position:relative; max-height:92vh; overflow-y:auto;">
     <button type="button" id="closeProjectModal" aria-label="Close modal" style="position:absolute; top:14px; right:18px; background:none; border:none; font-size:30px; line-height:1; cursor:pointer; color:#161616;">&times;</button>
     <p id="modalCategory" style="font-size:13px; color:#939393; margin-bottom:6px;"></p>
-    <h3 id="modalTitle" style="font-size:26px; margin-bottom:20px;"></h3>
-    <div id="modalBlocksWrap" style="display:flex; flex-direction:column; gap:18px; margin-bottom:22px;"></div>
+    <h3 id="modalTitle" style="font-size:26px; margin-bottom:18px;"></h3>
+    <div id="modalImagesWrap" style="display:none; flex-direction:column; gap:16px; margin-bottom:20px;"></div>
+    <div id="modalVideosWrap" style="display:none; flex-direction:column; gap:16px; margin-bottom:20px;"></div>
     <p id="modalDetails" style="font-size:15px; line-height:1.65;"></p>
   </div>
 </div>
 
 <script>
+  const DEFAULT_SERVICES = [
+    { icon: 'logo-design', title: 'Logo Design', bullets: ['Redesign & refinement', 'Design from scratch', 'Multiple concept directions'] },
+    { icon: 'logo-animation', title: 'Logo Animation', bullets: ['Basic, standard & advanced motion', 'Web, social & video formats', 'Logo + animation packages'] },
+    { icon: 'social-media', title: 'Social Media Design', bullets: ['Static post packages (3 / 6 / 9)', 'Consistent visual style', 'Platform-ready formats'] },
+    { icon: 'promo-video', title: 'Promo Video Editing', bullets: ['Reels & short-form video', 'Text overlays & motion effects', 'Branded, polished endings'] },
+    { icon: 'custom-font', title: 'Custom Font Design', bullets: ['From existing vector letters', 'Fully custom typeface', 'Unique brand identity element'] },
+    { icon: 'website-design', title: 'Website Design (Figma)', bullets: ['Starter, standard & advanced tiers', 'Desktop & mobile versions', 'Interactive prototypes'] },
+    { icon: 'figma-improvements', title: 'Existing Figma Improvements', bullets: ['Visual refinements', 'UX improvements', 'New sections or pages'] },
+    { icon: 'hourly-collaboration', title: 'Hourly Collaboration', bullets: ['Ongoing design support', 'Iterations & improvements', 'Flexible long-term work'] },
+    { icon: 'branding', title: 'Branding (Brand Book)', bullets: ['Full visual identity guidelines', 'Logo usage, color & typography rules', 'Consistent brand documentation'] },
+    { icon: 'ai-content', title: 'AI Content & Video', bullets: ['Custom AI characters & concepts', 'AI-assisted video & motion', 'Campaign visuals & variations'] }
+  ];
+
   const SERVICE_ICONS = {
     'logo-design': '<path d="M12 3l2.4 5.2L20 9l-4 3.9.9 5.6L12 15.8 7.1 18.5 8 12.9 4 9l5.6-.8L12 3z"/>',
     'logo-animation': '<polygon points="5 3 19 12 5 21 5 3"/>',
@@ -367,139 +377,62 @@
     const vimeo = clean.match(/(?:player\.)?vimeo\.com\/(?:video\/)?(\d+)/);
     if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
 
-    const wistiaMatch = clean.match(/(?:wistia\.com\/medias\/|fast\.wistia\.net\/embed\/iframe\/)([A-Za-z0-9_-]+)/);
-    if (wistiaMatch) return `https://fast.wistia.net/embed/iframe/${wistiaMatch[1]}`;
+    const wistia = clean.match(/(?:fast\.wistia\.net\/embed\/iframe\/|(?:home\.)?wistia\.com\/medias\/|[a-z0-9-]+\.wistia\.com\/medias\/)([A-Za-z0-9_-]+)/i);
+    if (wistia) return `https://fast.wistia.net/embed/iframe/${wistia[1]}`;
 
     return '';
-  }
-
-  function buildProjectBlocks(p) {
-    if (Array.isArray(p.media) && p.media.length) return p.media;
-    const blocks = [];
-    const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
-    imgs.forEach(src => blocks.push({ type: 'image', src, layout: 'auto' }));
-    const vids = Array.isArray(p.videoUrls) ? p.videoUrls : (p.youtubeUrl ? [p.youtubeUrl] : []);
-    vids.forEach(url => blocks.push({ type: 'video', url }));
-    return blocks;
-  }
-
-  function renderJustifiedRows(container, imageItems, titleText) {
-    const containerWidth = container.clientWidth || 900;
-    const targetHeight = 320;
-    const gap = 14;
-
-    const loaded = imageItems.map(item => ({
-      src: normalizeAssetUrl(item.src),
-      layout: item.layout === 'full' ? 'full' : 'auto',
-      ratio: 1.4
-    }));
-
-    function draw() {
-      container.innerHTML = '';
-      let autoBatch = [];
-
-      function flushAutoBatch() {
-        if (!autoBatch.length) return;
-        const rowEl = document.createElement('div');
-        rowEl.className = 'behance-row';
-        const availWidth = Math.max(260, containerWidth - gap * (autoBatch.length - 1));
-        const totalRatio = autoBatch.reduce((sum, img) => sum + img.ratio, 0);
-        const rowHeight = Math.min(targetHeight, Math.max(180, availWidth / totalRatio));
-
-        autoBatch.forEach((imgData, idx) => {
-          const el = document.createElement('img');
-          el.src = imgData.src;
-          el.alt = `${titleText} photo ${idx + 1}`;
-          el.style.height = `${Math.round(rowHeight)}px`;
-          el.style.width = `${Math.round(rowHeight * imgData.ratio)}px`;
-          el.style.flex = `${imgData.ratio} 1 0%`;
-          rowEl.appendChild(el);
-        });
-        container.appendChild(rowEl);
-        autoBatch = [];
-      }
-
-      loaded.forEach((item, idx) => {
-        if (item.layout === 'full') {
-          flushAutoBatch();
-          const fullRow = document.createElement('div');
-          fullRow.className = 'behance-row single-full';
-          const el = document.createElement('img');
-          el.src = item.src;
-          el.alt = `${titleText} photo ${idx + 1}`;
-          fullRow.appendChild(el);
-          container.appendChild(fullRow);
-        } else {
-          autoBatch.push(item);
-          const rowRatioSum = autoBatch.reduce((s, x) => s + x.ratio, 0);
-          if (rowRatioSum * targetHeight >= containerWidth * 0.92) {
-            flushAutoBatch();
-          }
-        }
-      });
-      flushAutoBatch();
-    }
-
-    draw();
-
-    loaded.forEach(imgData => {
-      const probe = new Image();
-      probe.onload = () => {
-        if (probe.naturalWidth && probe.naturalHeight) {
-          imgData.ratio = probe.naturalWidth / probe.naturalHeight;
-          draw();
-        }
-      };
-      probe.src = imgData.src;
-    });
-  }
-
-  function renderProjectModalContent(data) {
-    const wrap = document.getElementById('modalBlocksWrap');
-    wrap.innerHTML = '';
-    const blocks = buildProjectBlocks(data);
-    let imageBuffer = [];
-
-    function flushImages() {
-      if (!imageBuffer.length) return;
-      const box = document.createElement('div');
-      box.style.width = '100%';
-      wrap.appendChild(box);
-      renderJustifiedRows(box, imageBuffer, data.title || 'Project');
-      imageBuffer = [];
-    }
-
-    blocks.forEach((b, idx) => {
-      if (b.type === 'image' && b.src) {
-        imageBuffer.push({ src: b.src, layout: b.layout || 'auto' });
-      } else if (b.type === 'video' && b.url) {
-        flushImages();
-        const embed = toVideoEmbedUrl(b.url);
-        if (embed) {
-          const vBox = document.createElement('div');
-          vBox.style.cssText = 'aspect-ratio:16/9; width:100%;';
-          vBox.innerHTML = `<iframe src="${escapeAttr(embed)}" title="Project Video ${idx + 1}" style="width:100%; height:100%; border:0; border-radius:6px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          wrap.appendChild(vBox);
-        }
-      }
-    });
-    flushImages();
   }
 
   const projectModal = document.getElementById('projectModal');
   const closeProjectModal = document.getElementById('closeProjectModal');
 
-  function openProjectPopup(projectObj) {
-    document.getElementById('modalTitle').textContent = projectObj.title || '';
-    document.getElementById('modalCategory').textContent = projectObj.category || '';
-    document.getElementById('modalDetails').textContent = projectObj.details || '';
+  function openProjectPopupFromData(data) {
+    if (!projectModal || !data) return;
+    document.getElementById('modalTitle').textContent = data.title || '';
+    document.getElementById('modalCategory').textContent = data.category || '';
+    document.getElementById('modalDetails').textContent = data.details || '';
+
+    const imagesWrap = document.getElementById('modalImagesWrap');
+    const rawImages = Array.isArray(data.images) && data.images.length
+      ? data.images
+      : (data.image ? [data.image] : []);
+
+    if (rawImages.length) {
+      imagesWrap.innerHTML = rawImages.map((src, i) => `
+        <img src="${escapeAttr(normalizeAssetUrl(src))}" alt="${escapeAttr(data.title || 'Project')} image ${i + 1}" style="width:100%; height:auto; max-height:none; object-fit:contain; border-radius:6px; display:block;">
+      `).join('');
+      imagesWrap.style.display = 'flex';
+    } else {
+      imagesWrap.innerHTML = '';
+      imagesWrap.style.display = 'none';
+    }
+
+    const videosWrap = document.getElementById('modalVideosWrap');
+    const rawVideos = Array.isArray(data.videos) ? data.videos : [];
+    const embedUrls = rawVideos.map(toVideoEmbedUrl).filter(Boolean);
+
+    if (embedUrls.length) {
+      videosWrap.innerHTML = embedUrls.map((src, i) => `
+        <div style="aspect-ratio:16/9; width:100%;">
+          <iframe src="${escapeAttr(src)}" title="Project Video ${i + 1}" style="width:100%; height:100%; border:0; border-radius:6px;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `).join('');
+      videosWrap.style.display = 'flex';
+    } else {
+      videosWrap.innerHTML = '';
+      videosWrap.style.display = 'none';
+    }
+
     projectModal.style.display = 'flex';
-    renderProjectModalContent(projectObj);
   }
 
   function closeModal() {
     if (!projectModal) return;
-    document.getElementById('modalBlocksWrap').innerHTML = '';
+    const videosWrap = document.getElementById('modalVideosWrap');
+    if (videosWrap) {
+      videosWrap.innerHTML = '';
+      videosWrap.style.display = 'none';
+    }
     projectModal.style.display = 'none';
   }
 
@@ -509,16 +442,16 @@
 
   function renderServices(services) {
     const grid = document.getElementById('servicesGrid');
-    if (!grid || !Array.isArray(services)) return;
-    grid.innerHTML = services.map(s => {
-      const iconKey = s.icon || 'logo-design';
+    const list = (Array.isArray(services) && services.length) ? services : DEFAULT_SERVICES;
+    grid.innerHTML = list.map((s, idx) => {
+      const iconKey = s.icon || Object.keys(SERVICE_ICONS)[idx % Object.keys(SERVICE_ICONS).length];
       const svgPath = SERVICE_ICONS[iconKey] || SERVICE_ICONS['logo-design'];
-      const lis = (s.items || []).map(i => `<li>${i}</li>`).join('');
+      const points = Array.isArray(s.bullets) ? s.bullets : (Array.isArray(s.items) ? s.items : []);
       return `
         <div class="service-card">
           <div class="service-icon"><svg viewBox="0 0 24 24">${svgPath}</svg></div>
           <h3>${s.title || ''}</h3>
-          <ul>${lis}</ul>
+          <ul>${points.map(pt => `<li>${pt}</li>`).join('')}</ul>
         </div>
       `;
     }).join('');
@@ -538,14 +471,14 @@
 
   function renderSelectedWork(projects) {
     const grid = document.getElementById('selectedWorkGrid');
-    if (!grid || !Array.isArray(projects)) return;
+    if (!grid || !Array.isArray(projects) || !projects.length) return;
     const featured = projects.filter(p => p.featured);
     const list = featured.length ? featured : projects.slice(0, 3);
     grid.innerHTML = '';
     list.forEach(p => {
-      const blocks = buildProjectBlocks(p);
-      const firstImg = blocks.find(b => b.type === 'image' && b.src);
-      const coverSrc = normalizeAssetUrl(firstImg ? firstImg.src : (p.image || ''));
+      const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+      const vids = Array.isArray(p.videoUrls) ? p.videoUrls : (p.youtubeUrl ? [p.youtubeUrl] : []);
+      const coverSrc = normalizeAssetUrl(imgs[0] || p.image || '');
       const card = document.createElement('div');
       card.className = 'work-card';
       card.style.cursor = 'pointer';
@@ -556,7 +489,16 @@
         <p>${p.shortDescription || ''}</p>
         <button type="button" class="btn btn-outline" style="margin-top:16px; padding:10px 18px; align-self:flex-start;">View Project</button>
       `;
-      card.addEventListener('click', () => openProjectPopup(p));
+      card.addEventListener('click', () => {
+        openProjectPopupFromData({
+          title: p.title,
+          category: p.category,
+          details: p.details,
+          image: imgs[0] || p.image || '',
+          images: imgs,
+          videos: vids
+        });
+      });
       grid.appendChild(card);
     });
   }
@@ -564,24 +506,30 @@
   function applySiteData(data) {
     if (!data) return;
     if (data.bio) {
-      if (data.bio.name) document.getElementById('navLogo').textContent = data.bio.name;
-      if (data.bio.eyebrow) document.getElementById('heroEyebrow').textContent = data.bio.eyebrow;
+      const fullName = [data.bio.firstName, data.bio.lastName].filter(Boolean).join(' ') || data.bio.name;
+      if (fullName) document.getElementById('navLogo').textContent = fullName;
+      if (data.bio.subtitle || data.bio.eyebrow) document.getElementById('heroEyebrow').textContent = data.bio.subtitle || data.bio.eyebrow;
       if (data.bio.headline) document.getElementById('heroHeadline').textContent = data.bio.headline;
-      if (data.bio.subheadline) document.getElementById('heroSubheadline').textContent = data.bio.subheadline;
+      if (data.bio.heroDescription || data.bio.subheadline) document.getElementById('heroSubheadline').textContent = data.bio.heroDescription || data.bio.subheadline;
       if (data.bio.heroImage) document.getElementById('heroImage').src = normalizeAssetUrl(data.bio.heroImage);
       if (data.bio.aboutTitle) document.getElementById('aboutTitle').textContent = data.bio.aboutTitle;
       if (data.bio.aboutImage) document.getElementById('aboutImage').src = normalizeAssetUrl(data.bio.aboutImage);
-      if (Array.isArray(data.bio.aboutParagraphs) && data.bio.aboutParagraphs.length) {
-        document.getElementById('aboutParagraphs').innerHTML = data.bio.aboutParagraphs.map(txt => `<p>${txt}</p>`).join('');
+      const paras = Array.isArray(data.bio.aboutParagraphs)
+        ? data.bio.aboutParagraphs
+        : [data.bio.aboutParagraph1, data.bio.aboutParagraph2].filter(Boolean);
+      if (paras.length) {
+        document.getElementById('aboutParagraphs').innerHTML = paras.map(txt => `<p>${txt}</p>`).join('');
       }
     }
-    if (data.experience) renderExperience(data.experience);
-    if (data.services) renderServices(data.services);
-    if (data.projects) renderSelectedWork(data.projects);
+    if (Array.isArray(data.experience) && data.experience.length) renderExperience(data.experience);
+    renderServices(data.services);
+    if (Array.isArray(data.projects) && data.projects.length) renderSelectedWork(data.projects);
   }
 
+  renderServices(null);
+
   if (window.location.protocol !== 'file:') {
-    fetch('site-data.json')
+    fetch('site-data.json', { cache: 'no-store' })
       .then(r => r.ok ? r.json() : null)
       .then(data => { if (data) applySiteData(data); })
       .catch(() => {});
