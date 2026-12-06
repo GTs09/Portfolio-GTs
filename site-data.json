@@ -1,222 +1,98 @@
 {
   "bio": {
-    "statementPrefix": "I Turn Ideas Into",
-    "rotatingWords": [
-      "Brands",
-      "Identities",
-      "Experiences",
-      "Stories"
-    ],
-    "firstName": "Gari",
-    "lastName": "Tsarielashvili",
-    "subtitle": "Branding · Motion · Social · Web Design",
-    "heroDescription": "12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.",
+    "name": "Gari Tsarielashvili",
+    "eyebrow": "Visual & Product Designer",
+    "headline": "Design that speaks before a word is read.",
+    "subheadline": "12+ years in graphic design, 6 years in UI/UX. Crafting brand identities, motion, social campaigns, and digital experiences.",
     "heroImage": "Pictures/GTS.png",
-    "aboutEyebrow": "About Me",
-    "aboutTitle": "Design that tells a story",
-    "aboutImage": "Pictures/Statue%20color.png",
-    "aboutParagraph1": "With over 12 years of experience in graphic design and 6 years specializing in UI/UX, I have worked across diverse industries — e-commerce, crypto, real estate, startups, gaming, and casino gaming.",
-    "aboutParagraph2": "My focus is on creating clear, scalable, and visually strong solutions that enhance brand identity and improve user experience — combining strategic thinking, visual storytelling, and technical execution."
+    "aboutTitle": "About Me",
+    "aboutParagraphs": [
+      "I am a multidisciplinary designer with over 12 years of experience in graphic design and 6 years in UI/UX design.",
+      "From brand books and custom typography to motion graphics, promo edits, and Figma interfaces, I help brands stand out with clarity and consistency."
+    ],
+    "aboutImage": "Pictures/Statue%20color.png"
   },
   "experience": [
     {
-      "role": "Graphic & UI/UX Designer",
-      "company": "Alchemy",
-      "period": "2025–Present",
+      "role": "Senior Brand & UI/UX Designer",
+      "company": "Independent / Studio",
+      "period": "2020 — Present",
       "current": true,
-      "description": "Currently designing brand and digital experiences for a Switzerland-based marketing company, supporting international client campaigns."
+      "description": "Leading brand systems, web & mobile UI/UX in Figma, motion graphics, and campaign visuals."
     },
     {
-      "role": "Graphic & UI/UX Designer",
-      "company": "Nexa Labs",
-      "period": "2021–2025",
+      "role": "Graphic & Motion Designer",
+      "company": "Creative & Advertising Campaigns",
+      "period": "2014 — 2020",
       "current": false,
-      "description": "Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast & Furious 9 team), and LVL Jewelry's e-commerce UI/UX."
-    },
-    {
-      "role": "Graphic & UI/UX Designer",
-      "company": "Strivvy",
-      "period": "2024",
-      "current": false,
-      "description": "Designed branding, logo, and website for a C2C platform connecting gamers and mentors; led marketing that helped secure investment and global expansion."
-    },
-    {
-      "role": "Graphic & UI/UX Designer",
-      "company": "Urjewelry",
-      "period": "2021–2023",
-      "current": false,
-      "description": "Shaped UI/UX and brand visuals for an e-commerce jewelry platform, strengthening its digital presence."
-    },
-    {
-      "role": "Co-Founder / Designer",
-      "company": "Dorani",
-      "period": "2020–2021",
-      "current": false,
-      "description": "Worked with the executive team to define strategic vision and manage design operations from the ground up."
-    },
-    {
-      "role": "Co-Founder / Designer",
-      "company": "Standout",
-      "period": "2018–2020",
-      "current": false,
-      "description": "Built and scaled a digital marketing company delivering design and marketing solutions for clients."
-    },
-    {
-      "role": "Graphic Designer",
-      "company": "Tbilisi Central Hospital",
-      "period": "2019–2021",
-      "current": false,
-      "description": "Produced content for social media and internal communication, strengthening patient engagement."
-    },
-    {
-      "role": "Graphic Designer",
-      "company": "Mogo",
-      "period": "2018–2019",
-      "current": false,
-      "description": "Designed city-wide banners and TV visuals for a major car leasing company, increasing brand visibility."
-    },
-    {
-      "role": "Graphic Designer",
-      "company": "Julius Meinl",
-      "period": "2018",
-      "current": false,
-      "description": "Created promotional materials that boosted brand recognition for one of Georgia's largest coffee companies."
-    },
-    {
-      "role": "Graphic Designer",
-      "company": "Iota Group Design",
-      "period": "2015–2018",
-      "current": false,
-      "description": "Designed branding and marketing materials for a construction and interior design company."
-    },
-    {
-      "role": "Freelance Designer",
-      "company": "Greenline, GPI, Petcard & others",
-      "period": "2017–2020",
-      "current": false,
-      "description": "Delivered branding and marketing design across multiple startups and established companies in parallel."
+      "description": "Created identity packages, print/billboard campaigns, social media kits, and promo video edits."
     }
   ],
   "services": [
     {
+      "icon": "logo-design",
       "title": "Logo Design",
-      "bullets": [
-        "Redesign & refinement",
-        "Design from scratch",
-        "Multiple concept directions"
-      ]
+      "items": ["Redesign & refinement", "Design from scratch", "Multiple concept directions"]
     },
     {
+      "icon": "logo-animation",
       "title": "Logo Animation",
-      "bullets": [
-        "Basic, standard & advanced motion",
-        "Web, social & video formats",
-        "Logo + animation packages"
-      ]
+      "items": ["Basic, standard & advanced motion", "Web, social & video formats", "Logo + animation packages"]
     },
     {
+      "icon": "social-media",
       "title": "Social Media Design",
-      "bullets": [
-        "Static post packages (3 / 6 / 9)",
-        "Consistent visual style",
-        "Platform-ready formats"
-      ]
+      "items": ["Static post packages (3 / 6 / 9)", "Consistent visual style", "Platform-ready formats"]
     },
     {
+      "icon": "promo-video",
       "title": "Promo Video Editing",
-      "bullets": [
-        "Reels & short-form video",
-        "Text overlays & motion effects",
-        "Branded, polished endings"
-      ]
+      "items": ["Reels & short-form video", "Text overlays & motion effects", "Branded, polished endings"]
     },
     {
+      "icon": "custom-font",
       "title": "Custom Font Design",
-      "bullets": [
-        "From existing vector letters",
-        "Fully custom typeface",
-        "Unique brand identity element"
-      ]
+      "items": ["From existing vector letters", "Fully custom typeface", "Unique brand identity element"]
     },
     {
+      "icon": "website-design",
       "title": "Website Design (Figma)",
-      "bullets": [
-        "Starter, standard & advanced tiers",
-        "Desktop & mobile versions",
-        "Interactive prototypes"
-      ]
+      "items": ["Starter, standard & advanced tiers", "Desktop & mobile versions", "Interactive prototypes"]
     },
     {
+      "icon": "figma-improvements",
       "title": "Existing Figma Improvements",
-      "bullets": [
-        "Visual refinements",
-        "UX improvements",
-        "New sections or pages"
-      ]
+      "items": ["Visual refinements", "UX improvements", "New sections or pages"]
     },
     {
+      "icon": "hourly-collaboration",
       "title": "Hourly Collaboration",
-      "bullets": [
-        "Ongoing design support",
-        "Iterations & improvements",
-        "Flexible long-term work"
-      ]
+      "items": ["Ongoing design support", "Iterations & improvements", "Flexible long-term work"]
     },
     {
+      "icon": "branding",
       "title": "Branding (Brand Book)",
-      "bullets": [
-        "Full visual identity guidelines",
-        "Logo usage, color & typography rules",
-        "Consistent brand documentation"
-      ]
+      "items": ["Full visual identity guidelines", "Logo usage, color & typography rules", "Consistent brand documentation"]
     },
     {
+      "icon": "ai-content",
       "title": "AI Content & Video",
-      "bullets": [
-        "Custom AI characters & concepts",
-        "AI-assisted video & motion",
-        "Campaign visuals & variations"
-      ]
+      "items": ["Custom AI characters & concepts", "AI-assisted video & motion", "Campaign visuals & variations"]
     }
   ],
   "projects": [
     {
-      "id": "project-1",
-      "title": "Project Name 1",
-      "category": "Branding",
-      "shortDescription": "Short description of the project.",
-      "details": "Full project overview, deliverables, and results for Project Name 1.",
-      "image": "project1-placeholder.png",
-      "youtubeUrl": "",
-      "featured": true
-    },
-    {
-      "id": "1-1796303009298",
-      "title": "1",
-      "category": "2",
-      "image": "Pictures/34f1670174618b545cf2f76116e90591.jpg",
-      "youtubeUrl": "",
-      "shortDescription": "1",
-      "details": "3",
-      "featured": true
-    },
-    {
-      "id": "mogo-tv-commercial-city-billboard-campaign-1796318404653",
+      "id": "mogo-campaign",
       "title": "Mogo — TV Commercial & City Billboard Campaign",
       "category": "Motion & Print Advertising",
-      "image": "Pictures/______1-01.jpg",
-      "images": [
-        "Pictures/______1-01.jpg",
-        "Pictures/______1-02.jpg",
-        "Pictures/______1-03.jpg"
-      ],
-      "videoUrls": [
-        "https://garisuzuki.wistia.com/s/gdrrxmmlk54duhq",
-        "https://garisuzuki.wistia.com/s/o04gbc4kbems53l"
-      ],
-      "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
-      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
-      "featured": true
+      "shortDescription": "TV commercial, city billboards, and promotional banners for Mogo.",
+      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners.",
+      "featured": true,
+      "media": [
+        { "type": "image", "src": "Pictures/mogo-1.jpg", "layout": "full" },
+        { "type": "image", "src": "Pictures/mogo-2.jpg", "layout": "auto" },
+        { "type": "image", "src": "Pictures/mogo-3.jpg", "layout": "auto" }
+      ]
     }
   ]
 }
