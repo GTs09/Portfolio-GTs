@@ -816,16 +816,77 @@ if (rawImages.length) {
     `).join('');
   }
 
+const DEFAULT_SERVICES = [
+    {
+      title: 'Logo Design',
+      items: ['Redesign & refinement', 'Design from scratch', 'Multiple concept directions']
+    },
+    {
+      title: 'Logo Animation',
+      items: ['Basic, standard & advanced motion', 'Web, social & video formats', 'Logo + animation packages']
+    },
+    {
+      title: 'Social Media Design',
+      items: ['Static post packages (3 / 6 / 9)', 'Consistent visual style', 'Platform-ready formats']
+    },
+    {
+      title: 'Promo Video Editing',
+      items: ['Reels & short-form video', 'Text overlays & motion effects', 'Branded, polished endings']
+    },
+    {
+      title: 'Custom Font Design',
+      items: ['From existing vector letters', 'Fully custom typeface', 'Unique brand identity element']
+    },
+    {
+      title: 'Website Design (Figma)',
+      items: ['Starter, standard & advanced tiers', 'Desktop & mobile versions', 'Interactive prototypes']
+    },
+    {
+      title: 'Existing Figma Improvements',
+      items: ['Visual refinements', 'UX improvements', 'New sections or pages']
+    },
+    {
+      title: 'Hourly Collaboration',
+      items: ['Ongoing design support', 'Iterations & improvements', 'Flexible long-term work']
+    },
+    {
+      title: 'Branding (Brand Book)',
+      items: ['Full visual identity guidelines', 'Logo usage, color & typography rules', 'Consistent brand documentation']
+    },
+    {
+      title: 'AI Content & Video',
+      items: ['Custom AI characters & concepts', 'AI-assisted video & motion', 'Campaign visuals & variations']
+    }
+  ];
+
+  function getServiceBullets(svc) {
+    if (Array.isArray(svc.items) && svc.items.length) return svc.items;
+    if (Array.isArray(svc.bullets) && svc.bullets.length) return svc.bullets;
+    const fallback = DEFAULT_SERVICES.find(
+      d => d.title.toLowerCase() === String(svc.title || '').trim().toLowerCase()
+    );
+    return fallback ? fallback.items : [];
+  }
+
   function applyServicesData(serviceList) {
     const grid = document.getElementById('servicesGrid');
-    if (!grid || !Array.isArray(serviceList) || !serviceList.length) return;
-    grid.innerHTML = serviceList.map(svc => `
-      <div class="service-card">
-        <div class="service-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${getServiceIconPath(svc.title || '')}</svg></div>
-        <h3>${svc.title || ''}</h3>
-        <ul>${(Array.isArray(svc.bullets) ? svc.bullets : []).map(b => `<li>${b}</li>`).join('')}</ul>
-      </div>
-    `).join('');
+    if (!grid) return;
+    const list = (Array.isArray(serviceList) && serviceList.length) ? serviceList : DEFAULT_SERVICES;
+
+    grid.innerHTML = list.map(svc => {
+      const bullets = getServiceBullets(svc);
+      const iconMarkup = typeof getServiceIconPath === 'function'
+        ? `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${getServiceIconPath(svc.title || '')}</svg>`
+        : `<svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5L12 2z"/></svg>`;
+
+      return `
+        <div class="service-card">
+          <div class="service-icon">${iconMarkup}</div>
+          <h3>${svc.title || ''}</h3>
+          <ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        </div>
+      `;
+    }).join('');
   }
 
   bindProjectCardEvents();
