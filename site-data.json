@@ -340,9 +340,63 @@
       "id": "sample-presentation",
       "title": "AgroNote — AI-Powered Assistant for Personalized Crop Management",
       "category": "Product & UI/UX Presentation",
-      "coverImage": "Pictures/Agro.png",
+      "coverImage": "Pictures/agroPR.png",
       "description": "Presentation deck showcasing AgroNote, an AI-powered mobile companion for personalized crop management, farming schedules, and smart agricultural guidance.",
       "pdfUrl": "Pictures/presentations/AgroNote.pdf",
+      "slides": []
+    },
+    {
+      "id": "orbeti-multifunctional-eco-settlement-startup-hub-concept-1796642030295",
+      "title": "Orbeti — Multifunctional Eco-Settlement & Startup Hub Concept",
+      "category": "Urban Concept & Masterplan Presentation",
+      "coverImage": "Pictures/PRi.png",
+      "description": "Presentation deck for a multifunctional residential, business, and eco-coworking settlement near Village Orbeti (Tetritskaro Municipality, near Tbilisi), blending green-economy infrastructure, startup spaces, and recreational zones",
+      "pdfUrl": "Pictures/presentations/Orbeti.pdf",
+      "slides": []
+    },
+    {
+      "id": "iota-s-quarter-premium-residential-complex-presentation-1796642127184",
+      "title": "Iota's Quarter — Premium Residential Complex Presentation",
+      "category": "Real Estate & Residential Presentation",
+      "coverImage": "Pictures/IOTAPR.png",
+      "description": "Presentation deck for Iota's Quarter , a premium residential complex by Iota Group located 350m from Marshal Gelovani Avenue in Saburtalo, Tbilisi, emphasizing a calm, green, and healthy living environment away from city chaos.",
+      "pdfUrl": "Pictures/presentations/presentation_.pdf",
+      "slides": []
+    },
+    {
+      "id": "crypto-sharks-online-crypto-pitch-show-presentation-deck-1796642205603",
+      "title": "Crypto Sharks — Online Crypto Pitch Show Presentation Deck",
+      "category": "Pitch Deck & Web3 Presentation",
+      "coverImage": "Pictures/SHarkPR.png",
+      "description": "Pitch presentation deck for Crypto Sharks, an online crypto pitch show format where founders and crypto project owners worldwide present ideas and seek investment.",
+      "pdfUrl": "Pictures/presentations/PITCH_DECK_CS.pdf",
+      "slides": []
+    },
+    {
+      "id": "crypto-sharks-show-structure-format-presentation-1796642410251",
+      "title": "Crypto Sharks — Show Structure & Format Presentation",
+      "category": "Pitch Deck & Media Concept Presentation",
+      "coverImage": "Pictures/Shark.png",
+      "description": "Presentation deck outlining the format, episode flow, and structure of Crypto Sharks, an online crypto show where founders and crypto project owners worldwide pitch ideas for investment.",
+      "pdfUrl": "Pictures/presentations/Crypto_Shark_Pr.pdf",
+      "slides": []
+    },
+    {
+      "id": "lvl-modern-jewelry-lookbook-deck-1796642486534",
+      "title": "LVL — Modern Jewelry Lookbook Deck",
+      "category": "Lookbook & Brand Presentation",
+      "coverImage": "Pictures/LVL_pr.png",
+      "description": "Editorial lookbook presentation for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across clean visual spreads.",
+      "pdfUrl": "Pictures/presentations/LOOKBOOK.pdf",
+      "slides": []
+    },
+    {
+      "id": "stadium-finance-community-driven-defi-battle-ecosystem-1796642587700",
+      "title": "Stadium Finance — Community-Driven DeFi Battle Ecosystem",
+      "category": "white paper & Web3 Presentation",
+      "coverImage": "Pictures/Stadium_pr.png",
+      "description": "Presentation deck for Stadium Finance, an innovative Web3/DeFi project built around community battles between SAPE (Ape) and SPEP (Pepe) mascots—combining decentralized finance, community power, and token ecosystem growth.",
+      "pdfUrl": "Pictures/presentations/White_paper.pdf",
       "slides": []
     }
   ]
