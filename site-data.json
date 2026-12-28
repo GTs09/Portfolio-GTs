@@ -1,403 +1,444 @@
 {
-  "bio": {
-    "statementPrefix": "I Turn Ideas Into",
-    "rotatingWords": [
-      "Brands",
-      "Identities",
-      "Experiences",
-      "Stories"
-    ],
-    "firstName": "Gari",
-    "lastName": "Tsarielashvili",
-    "subtitle": "Branding · Motion · Social · Web Design",
-    "heroDescription": "12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.",
-    "heroImage": "Pictures/GTS.png",
-    "aboutEyebrow": "About Me",
-    "aboutTitle": "About Me",
-    "aboutImage": "Pictures/Statue%20color.png",
-    "aboutParagraph1": "",
-    "aboutParagraph2": ""
+ "bio": {
+  "headlineStart": "Classic eye.",
+  "headlineEnd": "New tools.",
+  "firstName": "Gari",
+  "lastName": "Tsarielashvili",
+  "heroDescription": "I’m Gari Tsarielashvili. I design websites, apps and AI visuals for brands.",
+  "aboutTitle": "12+ years in graphic design. 6 in UI/UX. Still curious.",
+  "aboutParagraph1": "I’ve worked with companies in e-commerce, crypto, real estate, gaming and AI, from new startups to established brands.",
+  "aboutParagraph2": "I like clear ideas, strong pictures and as little decoration as possible. You work directly with me from the first call to the final file."
+ },
+ "contact": {
+  "email": "tsarielashviligari@gmail.com",
+  "phone": "+995 574 707 607",
+  "whatsapp": true,
+  "telegram": true,
+  "viber": true,
+  "linkedin": "https://www.linkedin.com/in/gari-tsarielashvili-graphic-designer/"
+ },
+ "experience": [
+  {
+   "role": "Graphic & UI/UX Designer",
+   "company": "Alchemy",
+   "period": "2025–now",
+   "current": true,
+   "description": "Currently designing brand and digital experiences for a Switzerland-based marketing company, supporting international client campaigns."
   },
-  "experience": [
-    {
-      "role": "Senior Brand & UI/UX Designer",
-      "company": "Independent / Studio",
-      "period": "2020 — Present",
-      "current": true,
-      "description": "Leading brand systems, web & mobile UI/UX in Figma, motion graphics, and campaign visuals."
-    },
-    {
-      "role": "Graphic & Motion Designer",
-      "company": "Creative & Advertising Campaigns",
-      "period": "2014 — 2020",
-      "current": false,
-      "description": "Created identity packages, print/billboard campaigns, social media kits, and promo video edits."
-    }
-  ],
-  "services": [
-    {
-      "icon": "logo-design",
-      "title": "Logo Design",
-      "items": [
-        "Redesign & refinement",
-        "Design from scratch",
-        "Multiple concept directions"
-      ]
-    },
-    {
-      "icon": "logo-animation",
-      "title": "Logo Animation",
-      "items": [
-        "Basic, standard & advanced motion",
-        "Web, social & video formats",
-        "Logo + animation packages"
-      ]
-    },
-    {
-      "icon": "social-media",
-      "title": "Social Media Design",
-      "items": [
-        "Static post packages (3 / 6 / 9)",
-        "Consistent visual style",
-        "Platform-ready formats"
-      ]
-    },
-    {
-      "icon": "promo-video",
-      "title": "Promo Video Editing",
-      "items": [
-        "Reels & short-form video",
-        "Text overlays & motion effects",
-        "Branded, polished endings"
-      ]
-    },
-    {
-      "icon": "custom-font",
-      "title": "Custom Font Design",
-      "items": [
-        "From existing vector letters",
-        "Fully custom typeface",
-        "Unique brand identity element"
-      ]
-    },
-    {
-      "icon": "website-design",
-      "title": "Website Design (Figma)",
-      "items": [
-        "Starter, standard & advanced tiers",
-        "Desktop & mobile versions",
-        "Interactive prototypes"
-      ]
-    },
-    {
-      "icon": "figma-improvements",
-      "title": "Existing Figma Improvements",
-      "items": [
-        "Visual refinements",
-        "UX improvements",
-        "New sections or pages"
-      ]
-    },
-    {
-      "icon": "hourly-collaboration",
-      "title": "Hourly Collaboration",
-      "items": [
-        "Ongoing design support",
-        "Iterations & improvements",
-        "Flexible long-term work"
-      ]
-    },
-    {
-      "icon": "branding",
-      "title": "Branding (Brand Book)",
-      "items": [
-        "Full visual identity guidelines",
-        "Logo usage, color & typography rules",
-        "Consistent brand documentation"
-      ]
-    },
-    {
-      "icon": "ai-content",
-      "title": "AI Content & Video",
-      "items": [
-        "Custom AI characters & concepts",
-        "AI-assisted video & motion",
-        "Campaign visuals & variations"
-      ]
-    }
-  ],
-  "projects": [
-    {
-      "id": "mogo-1796552214586",
-      "title": "Mogo — TV Commercial & City Billboard Campaign",
-      "category": "Motion & Print Advertising",
-      "coverImage": "Pictures/Frame_1.png",
-      "image": "Pictures/Frame_1.png",
-      "images": [
-        "Pictures/Mogo1.jpg",
-        "Pictures/Mogo2.jpg",
-        "Pictures/Mogo3.jpg",
-        "Pictures/Mogo4.jpg"
-      ],
-      "videoUrls": [
-        "https://garisuzuki.wistia.com/medias/r2oj7ti6g6?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/luldpsgtkz?embedType=web_component&seo=false&videoWidth=960"
-      ],
-      "shortDescription": "Solo TV commercial and city-wide billboard/banner campaign for car leasing brand Mogo, highlighting daily GEL pricing, 100% financing, and no-income-verification offers.",
-      "details": "Created as a solo project for Mogo, combining a dynamic auto-leasing TV commercial focused on accessible daily pricing with bold illustrated city billboards and promotional banners. Designed to communicate key offers clearly at a glance—including auto leasing from 12 GEL per day, up to 100% financing, and loans without income verification—across both broadcast and high-visibility outdoor placements.",
-      "featured": false
-    },
-    {
-      "id": "iota-group-residential-complex-brochure-sales-magazine-1796558809785",
-      "title": "Iota Group — Residential Complex Brochure & Sales Magazine",
-      "category": "Editorial & Print Design",
-      "coverImage": "Pictures/667.jpg",
-      "image": "Pictures/667.jpg",
-      "images": [
-        "Pictures/111.jpg",
-        "Pictures/222.jpg",
-        "Pictures/333.jpg",
-        "Pictures/444.jpg",
-        "Pictures/555.jpg",
-        "Pictures/667.jpg",
-        "Pictures/777.jpg"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Print brochure and sales magazine designed for real estate developer Iota Group, presenting a new residential complex, its key amenities, architectural renders, and apartment floor plans.",
-      "details": "Designed a multi-page print brochure and sales presentation magazine for real estate developer Iota Group to showcase a new residential building development. Structured to guide prospective buyers smoothly through the complex's core offerings—combining exterior architectural visualizations, neighborhood and green-space highlights, key lifestyle amenities, and clear technical floor-plan layouts in a clean editorial grid.",
-      "featured": true
-    },
-    {
-      "id": "selected-logo-designs-brand-identity-marks-1796559629689",
-      "title": "Selected Logo Designs — Brand Identity & Marks",
-      "category": "Brand Identity & Logo Design",
-      "coverImage": "Pictures/Logo_cover.png",
-      "image": "Pictures/Logo_cover.png",
-      "images": [
-        "Pictures/270fc098027345.5ed2d486ba49b.png",
-        "Pictures/82983103_2980676712159355_7937075597090488320_n.jpg",
-        "Pictures/e3992198027345.5ed2d486bc07b.jpg",
-        "Pictures/logo-03.jpg",
-        "Pictures/Dorani.jpg",
-        "Pictures/4941912_copy.jpg",
-        "Pictures/logo-02.jpg",
-        "Pictures/Diamond_Heart_Box_Mockup_2_copy.jpg",
-        "Pictures/Round_Sign_Reflective_Mockup_copy.jpg",
-        "Pictures/O6AA9F1.jpg",
-        "Pictures/21022459.jpg",
-        "Pictures/2339823.jpg",
-        "Pictures/logo-01.jpg",
-        "Pictures/11761.jpg",
-        "Pictures/149.jpg"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Curated collection of custom logo marks and identity concepts across multiple industries",
-      "details": "A curated selection of logo designs created for diverse brands and initiatives—spanning clean geometric emblems, playful pet/lifestyle marks, Georgian typography, and tactile visual concepts. Each mark focuses on strong silhouette recognition, balanced proportions, and scalability across digital and print touchpoints.",
-      "featured": false
-    },
-    {
-      "id": "lvl-modern-jewelry-e-commerce-website-1796559878720",
-      "title": "LVL — Modern Jewelry E-Commerce Website",
-      "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/LVL1.jpg",
-      "image": "Pictures/LVL1.jpg",
-      "images": [
-        "Pictures/LVL2.jpg",
-        "Pictures/LVL3.jpg",
-        "Pictures/LVL4.jpg",
-        "Pictures/LVL5.jpg",
-        "Pictures/LVL6.png"
-      ],
-      "videoUrls": [
-        "https://garisuzuki.wistia.com/medias/crrow6fwqz?embedType=web_component&seo=false&videoWidth=720"
-      ],
-      "shortDescription": "esponsive website design for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across desktop and mobile experiences.",
-      "details": "Designed a responsive web experience for modern jewelry brand LVL, highlighting contemporary rings and statement pieces across desktop, laptop, and mobile screens. The layout pairs editorial product photography and collection highlights with structured browsing grids and clear navigation so shoppers can explore rings and jewelry offerings effortlessly across devices.",
-      "featured": false
-    },
-    {
-      "id": "strive-gamer-matchmaking-mentorship-platform-1796560310904",
-      "title": "Strive — Gamer Matchmaking & Mentorship Platform",
-      "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/3.png",
-      "image": "Pictures/3.png",
-      "images": [
-        "Pictures/2.png",
-        "Pictures/1.jpg",
-        "Pictures/4.png",
-        "Pictures/5.png",
-        "Pictures/6.png",
-        "Pictures/7.png",
-        "Pictures/8.png"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Web platform design for Strive, a space where gamers can find each other to team up, connect, and play together.",
-      "details": "Designed the website and user experience for Strive, a gaming platform built to help players find teammates, connect with other gamers, and discover mentors or community matches. Focused on intuitive discovery flows, clear player/community touchpoints, and a modern gaming-ready visual identity that supported product presentation and growth.",
-      "featured": true
-    },
-    {
-      "id": "vai-visualai-ai-image-generation-print-ordering-platform-1796560401671",
-      "title": "VAI (VisualAI) — AI Image Generation & Print Ordering Platform",
-      "category": "UI/UX & Web Design",
-      "coverImage": "Pictures/VAI_cover.jpg",
-      "image": "Pictures/VAI_cover.jpg",
-      "images": [
-        "Pictures/VAI1.jpg",
-        "Pictures/VAI2.jpg",
-        "Pictures/VAI3.jpg",
-        "Pictures/VAI4.png",
-        "Pictures/VAI5.png"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Responsive web platform design for VAI (VisualAI), allowing users to generate custom AI artwork and order their creations directly.",
-      "details": "Designed the end-to-end web and mobile interface for VAI (VisualAI), an AI-powered creative platform where users can generate custom images on demand, browse curated visual galleries, and seamlessly order prints or custom products from their generated artwork. Structured around an intuitive prompt-to-order flow with clean gallery browsing and responsive layouts across desktop and mobile devices.",
-      "featured": false
-    },
-    {
-      "id": "crypto-sharks-first-online-crypto-pitch-show-1796560642017",
-      "title": "Crypto Sharks — First Online Crypto Pitch Show",
-      "category": "UI/UX, Web & Media Platform",
-      "coverImage": "Pictures/cover.jpg",
-      "image": "Pictures/cover.jpg",
-      "images": [
-        "Pictures/CSH_1.jpg",
-        "Pictures/CSH2.jpg",
-        "Pictures/CSH3.jpg",
-        "Pictures/CSH4.jpg",
-        "Pictures/CSH5.jpg",
-        "Pictures/CSH6.jpg",
-        "Pictures/CSH7.jpg",
-        "Pictures/CSH8.jpg",
-        "Pictures/CSH9.jpg"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Platform and digital experience for Crypto Sharks, an online crypto show analog where founders and crypto project owners worldwide pitch for investment.",
-      "details": "Designed the digital experience and visual presentation for Crypto Sharks—an online pitch show format inspired by investor shows where crypto project owners and founders from around the world present ideas and seek investment. Built across dark red-and-black visual screens and responsive desktop/mobile views to showcase show episodes, pitches, and platform navigation clearly.",
-      "featured": true
-    },
-    {
-      "id": "warp-jump-decentralized-autonomous-organization-dao-web-platform-1796560942264",
-      "title": "Warp Jump — Decentralized Autonomous Organization (DAO) Web Platform",
-      "category": "Web3 & UI/UX Design",
-      "coverImage": "Pictures/WJ1.jpg",
-      "image": "Pictures/WJ1.jpg",
-      "images": [
-        "Pictures/WJ2.jpg",
-        "Pictures/WJ2.jpg",
-        "Pictures/WJ3.jpg",
-        "Pictures/WJ4.png",
-        "Pictures/WJ5.jpg"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Web platform design for Warp Jump, a Decentralized Autonomous Organization (DAO) empowering communities to govern and execute projects via blockchain technology.",
-      "details": "Designed the web platform and user experience for Warp Jump, a Decentralized Autonomous Organization (DAO) built to empower community-led governance and collaborative project execution on the blockchain. Structured to clearly communicate decentralized decision-making workflows, community participation, and ecosystem updates through a modern Web3 interface.",
-      "featured": false
-    },
-    {
-      "id": "sherry-georgian-whiskey-brand-identity-packaging-1796561040811",
-      "title": "Sherry — Georgian Whiskey Brand Identity & Packaging",
-      "category": "Branding & Packaging Design",
-      "coverImage": "Pictures/Sherry1.jpg",
-      "image": "Pictures/Sherry1.jpg",
-      "images": [
-        "Pictures/Sherry2.jpg",
-        "Pictures/Sherry3.jpg",
-        "Pictures/Sherry4.jpg",
-        "Pictures/Sherry5.jpg"
-      ],
-      "videoUrls": [],
-      "shortDescription": "Brand identity and packaging design for Sherry, a Georgian whiskey crafted from wheat spirit aged three years in oak barrels.",
-      "details": "Designed the brand identity, emblem, and bottle/packaging presentation for Sherry, a whiskey produced in Georgia made from wheat spirit aged for three years in oak barrels. The visual system blends a classic heritage character emblem and refined typography with foil-stamped dark packaging, textured label details, and moody bottle/glass mockups to give the spirit a distinct, premium shelf presence.",
-      "featured": false
-    },
-    {
-      "id": "motion-design-animation-promo-video-reel-1796576492384",
-      "title": "Motion Design — Animation & Promo Video Reel",
-      "category": "Motion Design & Video Editing",
-      "coverImage": "Pictures/video-editing-process-closeup-vie.jpg",
-      "image": "Pictures/video-editing-process-closeup-vie.jpg",
-      "images": [
-        "Pictures/video-editing-process-closeup-vie.jpg"
-      ],
-      "videoUrls": [
-        "https://garisuzuki.wistia.com/medias/ve7bfvjum0?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/5edkz7ulx1?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/cx20aeal8a?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/7gw9j25g8o?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/b8nrdc3axu?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/ju2wfs1nau?embedType=web_component&seo=false&videoWidth=720",
-        "https://garisuzuki.wistia.com/medias/23gm1zsg6c?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/9voj2xurrz?embedType=web_component&seo=false&videoWidth=960",
-        "https://garisuzuki.wistia.com/medias/fzkupdae5x?embedType=web_component&seo=false&videoWidth=960"
-      ],
-      "shortDescription": "Curated collection of motion design pieces, logo animations, and promotional video edits created across multiple brand and campaign projects.",
-      "details": "A curated selection of motion design and video editing work produced for various brands, startups, and campaigns. Combining logo animations, kinetic typography, promotional reels, and broadcast/social motion graphics built in After Effects and Premiere Pro to bring brand stories and product messages to life.",
-      "featured": true
-    }
-  ],
-  "presentations": [
-    {
-      "id": "sample-presentation",
-      "title": "AgroNote — AI-Powered Assistant for Personalized Crop Management",
-      "category": "Product & UI/UX Presentation",
-      "coverImage": "Pictures/agroPR.png",
-      "description": "Presentation deck showcasing AgroNote, an AI-powered mobile companion for personalized crop management, farming schedules, and smart agricultural guidance.",
-      "pdfUrl": "Pictures/presentations/AgroNote.pdf",
-      "slides": []
-    },
-    {
-      "id": "orbeti-multifunctional-eco-settlement-startup-hub-concept-1796642030295",
-      "title": "Orbeti — Multifunctional Eco-Settlement & Startup Hub Concept",
-      "category": "Urban Concept & Masterplan Presentation",
-      "coverImage": "Pictures/PRi.png",
-      "description": "Presentation deck for a multifunctional residential, business, and eco-coworking settlement near Village Orbeti (Tetritskaro Municipality, near Tbilisi), blending green-economy infrastructure, startup spaces, and recreational zones",
-      "pdfUrl": "Pictures/presentations/Orbeti.pdf",
-      "slides": []
-    },
-    {
-      "id": "iota-s-quarter-premium-residential-complex-presentation-1796642127184",
-      "title": "Iota's Quarter — Premium Residential Complex Presentation",
-      "category": "Real Estate & Residential Presentation",
-      "coverImage": "Pictures/IOTAPR.png",
-      "description": "Presentation deck for Iota's Quarter , a premium residential complex by Iota Group located 350m from Marshal Gelovani Avenue in Saburtalo, Tbilisi, emphasizing a calm, green, and healthy living environment away from city chaos.",
-      "pdfUrl": "Pictures/presentations/presentation_.pdf",
-      "slides": []
-    },
-    {
-      "id": "crypto-sharks-online-crypto-pitch-show-presentation-deck-1796642205603",
-      "title": "Crypto Sharks — Online Crypto Pitch Show Presentation Deck",
-      "category": "Pitch Deck & Web3 Presentation",
-      "coverImage": "Pictures/SHarkPR.png",
-      "description": "Pitch presentation deck for Crypto Sharks, an online crypto pitch show format where founders and crypto project owners worldwide present ideas and seek investment.",
-      "pdfUrl": "Pictures/presentations/PITCH_DECK_CS.pdf",
-      "slides": []
-    },
-    {
-      "id": "crypto-sharks-show-structure-format-presentation-1796642410251",
-      "title": "Crypto Sharks — Show Structure & Format Presentation",
-      "category": "Pitch Deck & Media Concept Presentation",
-      "coverImage": "Pictures/Shark.png",
-      "description": "Presentation deck outlining the format, episode flow, and structure of Crypto Sharks, an online crypto show where founders and crypto project owners worldwide pitch ideas for investment.",
-      "pdfUrl": "Pictures/presentations/Crypto_Shark_Pr.pdf",
-      "slides": []
-    },
-    {
-      "id": "lvl-modern-jewelry-lookbook-deck-1796642486534",
-      "title": "LVL — Modern Jewelry Lookbook Deck",
-      "category": "Lookbook & Brand Presentation",
-      "coverImage": "Pictures/LVL_pr.png",
-      "description": "Editorial lookbook presentation for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across clean visual spreads.",
-      "pdfUrl": "Pictures/presentations/LOOKBOOK.pdf",
-      "slides": []
-    },
-    {
-      "id": "stadium-finance-community-driven-defi-battle-ecosystem-1796642587700",
-      "title": "Stadium Finance — Community-Driven DeFi Battle Ecosystem",
-      "category": "white paper & Web3 Presentation",
-      "coverImage": "Pictures/Stadium_pr.png",
-      "description": "Presentation deck for Stadium Finance, an innovative Web3/DeFi project built around community battles between SAPE (Ape) and SPEP (Pepe) mascots—combining decentralized finance, community power, and token ecosystem growth.",
-      "pdfUrl": "Pictures/presentations/White_paper.pdf",
-      "slides": []
-    }
-  ]
+  {
+   "role": "Graphic & UI/UX Designer",
+   "company": "Nexa Labs",
+   "period": "2021–2025",
+   "current": false,
+   "description": "Led design across a cluster of ventures — AI products ChatFTW and VAI (10M+ users, 20+ countries), Crypto Sharks (Georgia's first live-stream crypto show, produced with the Fast & Furious 9 team), and LVL Jewelry's e-commerce UI/UX."
+  },
+  {
+   "role": "Graphic & UI/UX Designer",
+   "company": "Strivvy",
+   "period": "2024",
+   "current": false,
+   "description": "Designed branding, logo, and website for a C2C platform connecting gamers and mentors; led marketing that helped secure investment and global expansion."
+  },
+  {
+   "role": "Graphic & UI/UX Designer",
+   "company": "Urjewelry",
+   "period": "2021–2023",
+   "current": false,
+   "description": "Shaped UI/UX and brand visuals for an e-commerce jewelry platform, strengthening its digital presence."
+  },
+  {
+   "role": "Co-Founder / Designer",
+   "company": "Dorani",
+   "period": "2020–2021",
+   "current": false,
+   "description": "Worked with the executive team to define strategic vision and manage design operations from the ground up."
+  },
+  {
+   "role": "Co-Founder / Designer",
+   "company": "Standout",
+   "period": "2018–2020",
+   "current": false,
+   "description": "Built and scaled a digital marketing company delivering design and marketing solutions for clients."
+  },
+  {
+   "role": "Graphic Designer",
+   "company": "Tbilisi Central Hospital",
+   "period": "2019–2021",
+   "current": false,
+   "description": "Produced content for social media and internal communication, strengthening patient engagement."
+  },
+  {
+   "role": "Graphic Designer",
+   "company": "Mogo",
+   "period": "2018–2019",
+   "current": false,
+   "description": "Designed city-wide banners and TV visuals for a major car leasing company, increasing brand visibility."
+  },
+  {
+   "role": "Graphic Designer",
+   "company": "Julius Meinl",
+   "period": "2018",
+   "current": false,
+   "description": "Created promotional materials that boosted brand recognition for one of Georgia's largest coffee companies."
+  },
+  {
+   "role": "Graphic Designer",
+   "company": "Iota Group Design",
+   "period": "2015–2018",
+   "current": false,
+   "description": "Designed branding and marketing materials for a construction and interior design company."
+  },
+  {
+   "role": "Freelance Designer",
+   "company": "Greenline, GPI, Petcard & others",
+   "period": "2017–2020",
+   "current": false,
+   "description": "Delivered branding and marketing design across multiple startups and established companies in parallel."
+  }
+ ],
+ "services": [
+  {
+   "title": "Websites & UI/UX",
+   "description": "Sites and apps that are easy to use and clearly yours, from the first idea to a finished Figma file.",
+   "image": "images/service-web.webp",
+   "colorImage": "images/service-web-color.webp",
+   "items": [
+    "Website design",
+    "Mobile and web apps",
+    "Interactive prototypes",
+    "Improving an existing Figma design"
+   ]
+  },
+  {
+   "title": "AI content & video",
+   "description": "Characters, visuals and films made with AI, directed by a designer.",
+   "image": "images/service-ai.webp",
+   "colorImage": "images/service-ai-color.webp",
+   "items": [
+    "AI characters and concepts",
+    "AI video and motion",
+    "Promo videos and reels",
+    "Campaign and social visuals"
+   ]
+  },
+  {
+   "title": "Branding",
+   "description": "The logo, the letters and the rules that keep a brand looking like itself.",
+   "image": "images/service-brand.webp",
+   "colorImage": "images/service-brand-color.webp",
+   "items": [
+    "Logo design and animation",
+    "Brand books",
+    "Custom fonts",
+    "Print and packaging"
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "id": "wallypay",
+   "title": "WallyPay",
+   "category": "Websites & UI/UX",
+   "coverImage": "wallypay/wallypay-1.webp",
+   "image": "wallypay/wallypay-1.webp",
+   "images": [
+    "wallypay/wallypay-1.webp",
+    "wallypay/wallypay-2.webp",
+    "wallypay/wallypay-3.webp",
+    "wallypay/wallypay-4.webp",
+    "wallypay/wallypay-5.webp",
+    "wallypay/wallypay-6.webp",
+    "wallypay/wallypay-7.webp",
+    "wallypay/wallypay-8.webp",
+    "wallypay/wallypay-9.webp",
+    "wallypay/wallypay-10.webp",
+    "wallypay/wallypay-11.webp",
+    "wallypay/wallypay-12.webp",
+    "wallypay/wallypay-13.webp",
+    "wallypay/wallypay-14.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "One wallet app for people and business.",
+   "details": "WallyPay brings accounts, cards, transfers and payments into one app, with a separate mode for businesses that take QR payments. I designed the mobile app and its design system: sign-up and identity check, light and dark themes, English and Georgian, and a set of line illustrations that grew from the logo.",
+   "featured": true,
+   "coverFocus": "left",
+   "layout": "wide"
+  },
+  {
+   "id": "strive",
+   "title": "Strive",
+   "category": "Websites & UI/UX",
+   "coverImage": "images/strive-1.webp",
+   "image": "images/strive-1.webp",
+   "images": [
+    "images/strive-1.webp",
+    "images/strive-2.webp",
+    "images/strive-3.webp",
+    "images/strive-4.webp",
+    "images/strive-5.webp",
+    "images/strive-6.webp",
+    "images/strive-7.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "Where gamers find teammates, friends and mentors.",
+   "details": "Strive helps players find teammates, connect with other gamers, and discover mentors. I designed the website and the user experience, with simple ways to search and match and a dark visual identity made for gaming.",
+   "featured": true
+  },
+  {
+   "id": "iota-group",
+   "title": "Iota Group",
+   "category": "Branding & print",
+   "coverImage": "images/iota-1.webp",
+   "image": "images/iota-1.webp",
+   "images": [
+    "images/iota-1.webp",
+    "images/iota-2.webp",
+    "images/iota-3.webp",
+    "images/iota-4.webp",
+    "images/iota-5.webp",
+    "images/iota-6.webp",
+    "images/iota-7.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "A sales brochure for a new residential complex.",
+   "details": "A printed brochure and sales magazine for the developer Iota Group. It takes buyers from the architecture and the neighborhood to the amenities and the floor plans, on a clean editorial grid.",
+   "featured": true
+  },
+  {
+   "id": "crypto-sharks",
+   "title": "Crypto Sharks",
+   "category": "Websites & UI/UX",
+   "coverImage": "images/crypto-sharks-1.webp",
+   "image": "images/crypto-sharks-1.webp",
+   "images": [
+    "images/crypto-sharks-1.webp",
+    "images/crypto-sharks-2.webp",
+    "images/crypto-sharks-3.webp",
+    "images/crypto-sharks-4.webp",
+    "images/crypto-sharks-5.webp",
+    "images/crypto-sharks-6.webp",
+    "images/crypto-sharks-7.webp",
+    "images/crypto-sharks-8.webp",
+    "images/crypto-sharks-9.webp",
+    "images/crypto-sharks-10.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "The platform behind an online crypto pitch show.",
+   "details": "Crypto Sharks is an online show where founders from around the world pitch crypto projects for investment. I designed its platform in dark red and black, so viewers can follow episodes and founders can apply, on desktop and mobile.",
+   "featured": true
+  },
+  {
+   "id": "vai",
+   "title": "VAI",
+   "category": "Websites & UI/UX",
+   "coverImage": "images/vai-1.webp",
+   "image": "images/vai-1.webp",
+   "images": [
+    "images/vai-1.webp",
+    "images/vai-2.webp",
+    "images/vai-3.webp",
+    "images/vai-4.webp",
+    "images/vai-5.webp",
+    "images/vai-6.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "An AI art platform. Describe a picture, get it, order the print.",
+   "details": "VAI (VisualAI) lets people generate their own images with AI, browse galleries, and order prints or products of what they made. I designed the whole web and mobile interface, built around one clear path from prompt to order.",
+   "featured": false
+  },
+  {
+   "id": "lvl",
+   "title": "LVL",
+   "category": "Websites & UI/UX",
+   "coverImage": "images/lvl-1.webp",
+   "image": "images/lvl-1.webp",
+   "images": [
+    "images/lvl-1.webp",
+    "images/lvl-2.webp",
+    "images/lvl-3.webp",
+    "images/lvl-4.webp",
+    "images/lvl-5.webp",
+    "images/lvl-6.webp"
+   ],
+   "videoUrls": [
+    "https://garisuzuki.wistia.com/medias/crrow6fwqz"
+   ],
+   "shortDescription": "An online store for a modern jewelry brand.",
+   "details": "A responsive store for the jewelry brand LVL, designed for desktop, laptop and phone. Large editorial photography leads, and simple grids and navigation make the rings and collections easy to explore.",
+   "featured": false
+  },
+  {
+   "id": "warp-jump",
+   "title": "Warp Jump",
+   "category": "Websites & UI/UX",
+   "coverImage": "images/warp-jump-1.webp",
+   "image": "images/warp-jump-1.webp",
+   "images": [
+    "images/warp-jump-1.webp",
+    "images/warp-jump-2.webp",
+    "images/warp-jump-3.webp",
+    "images/warp-jump-4.webp",
+    "images/warp-jump-5.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "A web platform for a community-run organization.",
+   "details": "Warp Jump is a decentralized autonomous organization (DAO), where a community governs and runs projects on the blockchain. I designed the web platform to make its decisions, community and updates easy to understand.",
+   "featured": false
+  },
+  {
+   "id": "sherry",
+   "title": "Sherry",
+   "category": "Branding & print",
+   "coverImage": "images/sherry-1.webp",
+   "image": "images/sherry-1.webp",
+   "images": [
+    "images/sherry-1.webp",
+    "images/sherry-2.webp",
+    "images/sherry-3.webp",
+    "images/sherry-4.webp",
+    "images/sherry-5.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "Identity and packaging for a Georgian whiskey.",
+   "details": "Sherry is a Georgian whiskey made from wheat spirit and aged for three years in oak barrels. I designed the identity, the emblem, the label and the packaging, with foil details on dark materials.",
+   "featured": false
+  },
+  {
+   "id": "logos",
+   "title": "Logos",
+   "category": "Branding & print",
+   "coverImage": "images/logos-1.webp",
+   "image": "images/logos-1.webp",
+   "images": [
+    "images/logos-1.webp",
+    "images/logos-2.webp",
+    "images/logos-3.webp",
+    "images/logos-4.webp",
+    "images/logos-5.webp",
+    "images/logos-6.webp",
+    "images/logos-7.webp",
+    "images/logos-8.webp",
+    "images/logos-9.webp",
+    "images/logos-10.webp",
+    "images/logos-11.webp",
+    "images/logos-12.webp",
+    "images/logos-13.webp",
+    "images/logos-14.webp",
+    "images/logos-15.webp"
+   ],
+   "videoUrls": [],
+   "shortDescription": "Selected marks for brands in different industries.",
+   "details": "A selection of logos for different brands, from geometric emblems and a pet brand to Georgian lettering. Each one is made to be recognized quickly and to work at any size, on screen and in print.",
+   "featured": false
+  },
+  {
+   "id": "mogo",
+   "title": "Mogo",
+   "category": "Motion & video",
+   "coverImage": "images/mogo-1.webp",
+   "image": "images/mogo-1.webp",
+   "images": [
+    "images/mogo-1.webp",
+    "images/mogo-2.webp",
+    "images/mogo-3.webp",
+    "images/mogo-4.webp"
+   ],
+   "videoUrls": [
+    "https://garisuzuki.wistia.com/medias/r2oj7ti6g6",
+    "https://garisuzuki.wistia.com/medias/luldpsgtkz"
+   ],
+   "shortDescription": "A TV commercial and city billboards for car leasing.",
+   "details": "A solo project for the car leasing company Mogo: a TV commercial, illustrated city billboards and banners. Every piece makes the offer clear at a glance, such as leasing from 12 GEL per day.",
+   "featured": false
+  },
+  {
+   "id": "motion",
+   "title": "Motion reel",
+   "category": "Motion & video",
+   "coverImage": "images/motion-1.webp",
+   "image": "images/motion-1.webp",
+   "images": [
+    "images/motion-1.webp"
+   ],
+   "videoUrls": [
+    "https://garisuzuki.wistia.com/medias/ve7bfvjum0",
+    "https://garisuzuki.wistia.com/medias/5edkz7ulx1",
+    "https://garisuzuki.wistia.com/medias/cx20aeal8a",
+    "https://garisuzuki.wistia.com/medias/7gw9j25g8o",
+    "https://garisuzuki.wistia.com/medias/b8nrdc3axu",
+    "https://garisuzuki.wistia.com/medias/ju2wfs1nau",
+    "https://garisuzuki.wistia.com/medias/23gm1zsg6c",
+    "https://garisuzuki.wistia.com/medias/9voj2xurrz",
+    "https://garisuzuki.wistia.com/medias/fzkupdae5x"
+   ],
+   "shortDescription": "Logo animations, promo videos and motion graphics.",
+   "details": "A selection of motion design and video editing for brands, startups and campaigns: logo animations, moving typography, promo reels and social videos, made in After Effects and Premiere Pro.",
+   "featured": false
+  }
+ ],
+ "presentations": [
+  {
+   "id": "sample-presentation",
+   "title": "AgroNote",
+   "category": "AI crop management app",
+   "coverImage": "images/deck-1.webp",
+   "description": "Presentation deck showcasing AgroNote, an AI-powered mobile companion for personalized crop management, farming schedules, and smart agricultural guidance.",
+   "pdfUrl": "presentations/AgroNote.pdf",
+   "slides": []
+  },
+  {
+   "id": "orbeti-multifunctional-eco-settlement-startup-hub-concept-1796642030295",
+   "title": "Orbeti",
+   "category": "Eco-settlement and startup hub concept",
+   "coverImage": "images/deck-2.webp",
+   "description": "Presentation deck for a multifunctional residential, business, and eco-coworking settlement near Village Orbeti (Tetritskaro Municipality, near Tbilisi), blending green-economy infrastructure, startup spaces, and recreational zones",
+   "pdfUrl": "presentations/Orbeti.pdf",
+   "slides": []
+  },
+  {
+   "id": "iota-s-quarter-premium-residential-complex-presentation-1796642127184",
+   "title": "Iota's Quarter",
+   "category": "Residential complex, Tbilisi",
+   "coverImage": "images/deck-3.webp",
+   "description": "Presentation deck for Iota's Quarter, a premium residential complex by Iota Group located 350m from Marshal Gelovani Avenue in Saburtalo, Tbilisi, emphasizing a calm, green, and healthy living environment away from city chaos.",
+   "pdfUrl": "presentations/presentation_.pdf",
+   "slides": []
+  },
+  {
+   "id": "crypto-sharks-online-crypto-pitch-show-presentation-deck-1796642205603",
+   "title": "Crypto Sharks",
+   "category": "Pitch deck",
+   "coverImage": "images/deck-4.webp",
+   "description": "Pitch presentation deck for Crypto Sharks, an online crypto pitch show format where founders and crypto project owners worldwide present ideas and seek investment.",
+   "pdfUrl": "presentations/PITCH_DECK_CS.pdf",
+   "slides": []
+  },
+  {
+   "id": "crypto-sharks-show-structure-format-presentation-1796642410251",
+   "title": "Crypto Sharks: the show",
+   "category": "Structure and format",
+   "coverImage": "images/deck-5.webp",
+   "description": "Presentation deck outlining the format, episode flow, and structure of Crypto Sharks, an online crypto show where founders and crypto project owners worldwide pitch ideas for investment.",
+   "pdfUrl": "presentations/Crypto_Shark_Pr.pdf",
+   "slides": []
+  },
+  {
+   "id": "lvl-modern-jewelry-lookbook-deck-1796642486534",
+   "title": "LVL",
+   "category": "Jewelry lookbook",
+   "coverImage": "images/deck-6.webp",
+   "description": "Editorial lookbook presentation for modern jewelry brand LVL, showcasing contemporary rings and curated jewelry pieces across clean visual spreads.",
+   "pdfUrl": "presentations/LOOKBOOK.pdf",
+   "slides": []
+  },
+  {
+   "id": "stadium-finance-community-driven-defi-battle-ecosystem-1796642587700",
+   "title": "Stadium Finance",
+   "category": "White paper",
+   "coverImage": "images/deck-7.webp",
+   "description": "Presentation deck for Stadium Finance, an innovative Web3/DeFi project built around community battles between SAPE (Ape) and SPEP (Pepe) mascots—combining decentralized finance, community power, and token ecosystem growth.",
+   "pdfUrl": "presentations/White_paper.pdf",
+   "slides": []
+  }
+ ]
 }

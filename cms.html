@@ -2,1084 +2,423 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio CMS — Gari Tsarielashvili</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit my website</title>
 <style>
-  :root {
-    --red: #C1121F;
-    --red-dark: #9c0e19;
-    --white: #FFFFFF;
-    --bg: #f7f7f8;
-    --border: #e5e5e7;
-    --gray: #6e6e73;
-    --dark: #161616;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Rethink Sans', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--dark);
-    line-height: 1.5;
-  }
-  a { color: var(--red); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+@font-face{font-family:"Rethink Sans";src:url(fonts/rethink-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 800}
+:root{color-scheme:light;--ink:#1b1c20;--soft:#64666e;--line:#dcdde0;--stone:#f1f1f2;--red:#c1121f;--ok:#17693a}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:400 16px/1.5 "Rethink Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+h1{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.soft{color:var(--soft)}.small{font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;background:var(--stone);font-weight:600;font-size:15px;white-space:nowrap}
+.btn:hover{background:#e3e4e6}.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:#98101a}.btn:disabled{opacity:.45;cursor:default}
+.btn.warn{color:#98101a}
 
-  .topbar {
-    background: var(--white);
-    border-bottom: 1px solid var(--border);
-    padding: 18px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .topbar-title { font-size: 18px; font-weight: 800; }
-  .topbar-title span { color: var(--red); }
-  .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+header b{font-weight:600;font-size:18px}
+#state{margin-right:auto;padding-left:14px}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1320px;margin:auto}
+nav{position:sticky;top:68px;align-self:start;padding:28px 12px;display:grid;gap:2px}
+nav button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;text-align:left;font-weight:500}
+nav button:hover{background:var(--stone)}nav button[aria-current]{background:var(--ink);color:#fff}
+nav span{opacity:.6;font-size:14px}
+main{padding:36px 32px 120px;max-width:920px;outline:0}
+.title{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.title div{flex:1 1 300px}.title p{margin-top:8px;color:var(--soft);max-width:36em}
 
-  .wrap { max-width: 1120px; margin: 28px auto 80px; padding: 0 24px; }
+.rows{display:grid;gap:8px;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:16px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.row.over{border-color:var(--red)}.row.drag,.shot.drag{opacity:.4}
+.row .open{flex:1;display:flex;align-items:center;gap:16px;text-align:left;min-height:56px}
+.row .open:hover strong{text-decoration:underline;text-underline-offset:3px}
+.row img,.row .none{width:84px;height:56px;object-fit:cover;border-radius:8px;background:var(--stone);flex:none}
+.row strong{font-weight:600;display:block}.row .t{overflow:hidden}.row .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:14px}
+.tag{flex:none;padding:4px 12px;border-radius:99px;background:var(--stone);font-size:13.5px;font-weight:500}
+.tag.on{background:#dff3e6;color:var(--ok)}.tag.hid{background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}.tag.full{background:#fdf0d2;color:#6d4a00}
+.arrows{display:flex;flex:none}.arrows button{width:38px;height:44px;border-radius:10px;font-size:18px}.arrows button:hover{background:var(--stone)}.arrows button:disabled{opacity:.2}
 
-  .card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px;
-    margin-bottom: 22px;
-  }
-  .card h2 { font-size: 20px; margin-bottom: 6px; }
-  .card p.sub { font-size: 14px; color: var(--gray); margin-bottom: 18px; }
+.box{padding:24px;border:1px solid var(--line);border-radius:20px;margin-bottom:16px}
+.box>h2{margin-bottom:4px}.box>h2+p{color:var(--soft);font-size:15px;margin-bottom:6px}
+label.f{display:block;margin-top:18px;font-weight:600;font-size:15px}
+label.f small,.hint{display:block;font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=email],input[type=url],input[type=password],textarea,select{width:100%;min-height:48px;margin-top:6px;padding:11px 14px;border:1px solid #c6c8ce;border-radius:12px;background:#fff}
+textarea{min-height:104px;resize:vertical;field-sizing:content}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pick label{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-weight:600}
+.pick label small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.pick label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.pick input,.check input{accent-color:var(--red);width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+.check{display:flex;align-items:center;min-height:44px;font-weight:500}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.shot.over{border-color:var(--red)}
+.shot img{display:block;width:100%;height:116px;object-fit:cover;background:var(--stone);cursor:grab}
+.shot div{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px}
+.shot button{min-height:38px;padding:0 9px;border-radius:9px;font-size:14px;font-weight:500}.shot button:hover{background:var(--stone)}
+.shot .is{font-size:14px;font-weight:600;color:var(--ok);padding:0 9px}
+.drop{display:grid;place-items:center;align-content:center;text-align:center;gap:2px;min-height:158px;padding:14px;border:2px dashed #c6c8ce;border-radius:14px;cursor:pointer;font-weight:600;font-size:15px}
+.drop:hover,.drop.over{border-color:var(--red)}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.one{display:flex;gap:18px;align-items:center;margin-top:10px;flex-wrap:wrap}.one img{width:190px;height:140px;object-fit:contain;background:var(--stone);border-radius:14px}
+.one .drop{min-height:52px;padding:8px 18px;border-radius:99px}
+.miss{margin:0 0 16px;padding:14px 18px;border-radius:14px;background:#fdf0d2;color:#5b3e00}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px}
 
-  .gh-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-  .tab-btn {
-    padding: 10px 18px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--white);
-    color: var(--dark);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .tab-btn.active {
-    background: var(--red);
-    color: var(--white);
-    border-color: var(--red);
-  }
-
-  .panel { display: none; }
-  .panel.active { display: block; }
-
-  label { display: block; font-size: 13px; font-weight: 700; margin-top: 14px; margin-bottom: 5px; }
-  input[type="text"],
-  input[type="password"],
-  input[type="url"],
-  textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d4d4d8;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    background: var(--white);
-    color: var(--dark);
-  }
-  textarea { min-height: 84px; resize: vertical; }
-  .check-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-  .check-row input { width: auto; }
-
-  .btn {
-    padding: 10px 18px;
-    border-radius: 6px;
-    border: none;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: 0.2s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn-red { background: var(--red); color: var(--white); }
-  .btn-red:hover { background: var(--red-dark); }
-  .btn-dark { background: var(--dark); color: var(--white); }
-  .btn-dark:hover { opacity: 0.88; }
-  .btn-light { background: #efefef; color: var(--dark); }
-  .btn-light:hover { background: #e2e2e2; }
-  .btn-danger { background: #fee2e2; color: #991b1b; }
-  .btn-danger:hover { background: #fecaca; }
-
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-
-  .list-item {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 16px;
-    margin-top: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    background: #fafafa;
-  }
-  .list-item-meta { font-size: 12px; color: var(--gray); margin-top: 3px; }
-  .list-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-  .status-box {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-    display: none;
-  }
-  .status-box.show { display: block; }
-  .status-box.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-  .status-box.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-  pre {
-    background: #141416;
-    color: #f4f4f5;
-    padding: 16px;
-    border-radius: 8px;
-    overflow: auto;
-    font-size: 12px;
-    max-height: 320px;
-  }
-
-  .upload-note { font-size: 12px; color: var(--gray); margin-top: 5px; }
-
-  .proj-img-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-  .proj-img-row .proj-img-path { flex: 1 1 260px; }
-  .proj-img-row .proj-img-file { max-width: 220px; }
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:18px;background:var(--ink);color:#fff}
+#toast button{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;border-radius:24px;padding:30px;width:min(500px,calc(100vw - 32px));margin:auto;color:inherit}
+dialog::backdrop{background:rgb(27 28 32/.5)}
+dialog h2{font-size:26px;letter-spacing:-.03em;margin-bottom:8px}dialog .foot{justify-content:flex-end}
+dialog ul{padding-left:20px;margin:12px 0}dialog details{margin-top:16px}summary{cursor:pointer;font-weight:500;min-height:32px}dialog ol{padding-left:20px;margin-top:6px}
+.err{margin-top:14px;color:#98101a;font-weight:500}
+#preview{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:var(--stone)}
+#preview[open]{display:flex;flex-direction:column}
+#preview .bar{display:flex;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}#preview .bar b{margin-right:auto}
+#preview iframe{flex:1;width:100%;border:0;background:#fff;margin:auto}#preview.phone iframe{width:390px;max-width:100%;max-height:844px;margin:20px auto;border-radius:28px;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:820px){
+  header{padding:8px 12px;flex-wrap:wrap}#state{order:9;flex-basis:100%;padding:0}header b{margin-right:auto}
+  .app{grid-template-columns:minmax(0,1fr)}nav{position:static;display:flex;overflow-x:auto;padding:10px 12px}nav button{flex:none;gap:8px}
+  main{padding:20px 16px 110px}.two,.pick{grid-template-columns:1fr}.box{padding:18px}
+  .row{flex-wrap:wrap;gap:6px}.row .open{flex-basis:100%}.arrows{margin-left:auto}
+}
 </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="topbar-title">GTs <span>Portfolio CMS</span></div>
-  <div class="topbar-actions">
-    <a href="index.html" target="_blank" class="btn btn-light">View Live Site</a>
-    <a href="projects.html" target="_blank" class="btn btn-light">View All Projects</a>
-    <button type="button" id="saveGithubBtn" class="btn btn-red">Save to GitHub</button>
-    <button type="button" id="downloadJsonBtn" class="btn btn-dark">Download JSON</button>
-  </div>
+<header>
+  <b>Edit my website</b>
+  <span id="state" class="soft small" role="status">Loading…</span>
+  <button class="btn" id="discard" hidden>Discard changes</button>
+  <button class="btn" id="look">Preview</button>
+  <button class="btn main" id="publish" disabled>Publish</button>
 </header>
-
-<main class="wrap">
-  <section class="card">
-    <h2>GitHub Direct Save Connection</h2>
-    <p class="sub">Enter your repository info and a GitHub Personal Access Token (with Contents read/write permission on <code>Portfolio-GTs</code>) to publish changes directly to GitHub. Your token stays in memory only and is not saved in your site code.</p>
-    <div class="gh-grid">
-      <div>
-        <label for="ghOwner">GitHub Username / Owner</label>
-        <input type="text" id="ghOwner" value="GTs09">
-      </div>
-      <div>
-        <label for="ghRepo">Repository Name</label>
-        <input type="text" id="ghRepo" value="Portfolio-GTs">
-      </div>
-      <div>
-        <label for="ghBranch">Branch</label>
-        <input type="text" id="ghBranch" value="main">
-      </div>
-      <div>
-        <label for="ghToken">GitHub Personal Access Token</label>
-        <input type="password" id="ghToken" placeholder="ghp_... or github_pat_...">
-      </div>
-    </div>
-    <div class="btn-row">
-      <button type="button" id="reloadDataBtn" class="btn btn-light">Reload from site-data.json</button>
-      <button type="button" id="copyJsonBtn" class="btn btn-light">Copy JSON</button>
-    </div>
-    <div id="statusBox" class="status-box"></div>
-  </section>
-
-  <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="bio">1. Bio &amp; About</button>
-    <button type="button" class="tab-btn" data-tab="experience">2. Experience</button>
-    <button type="button" class="tab-btn" data-tab="services">3. Services</button>
-    <button type="button" class="tab-btn" data-tab="projects">4. Projects &amp; Media</button>
-    <button type="button" class="tab-btn" data-tab="presentations">5. Presentations</button>
-  </div>
-
-  <!-- TAB 1: BIO & ABOUT -->
-  <section id="panel-bio" class="panel active card">
-    <h2>Bio, Statement &amp; About Section</h2>
-    <p class="sub">Edit your big rotating headline, hero introduction, about story, and section images.</p>
-
-    <label for="bioStatementPrefix">Headline Prefix</label>
-    <input type="text" id="bioStatementPrefix">
-
-    <label for="bioRotatingWords">Rotating Words (comma-separated, up to 4)</label>
-    <input type="text" id="bioRotatingWords" placeholder="Brands, Identities, Experiences, Stories">
-
-    <label for="bioFirstName">First Name</label>
-    <input type="text" id="bioFirstName">
-
-    <label for="bioLastName">Last Name (shown in red accent)</label>
-    <input type="text" id="bioLastName">
-
-    <label for="bioSubtitle">Subtitle</label>
-    <input type="text" id="bioSubtitle">
-
-    <label for="bioHeroDesc">Hero Description</label>
-    <textarea id="bioHeroDesc"></textarea>
-
-    <label for="bioHeroImage">Hero Image Path</label>
-    <input type="text" id="bioHeroImage">
-    <input type="file" id="bioHeroFile" accept="image/*" style="margin-top:8px;">
-    <p class="upload-note">Choosing a file queues it to upload into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
-
-    <label for="bioAboutEyebrow">About Eyebrow</label>
-    <input type="text" id="bioAboutEyebrow">
-
-    <label for="bioAboutTitle">About Heading</label>
-    <input type="text" id="bioAboutTitle">
-
-    <label for="bioAboutImage">About Image Path</label>
-    <input type="text" id="bioAboutImage">
-    <input type="file" id="bioAboutFile" accept="image/*" style="margin-top:8px;">
-
-    <label for="bioAboutP1">About Paragraph 1</label>
-    <textarea id="bioAboutP1"></textarea>
-
-    <label for="bioAboutP2">About Paragraph 2</label>
-    <textarea id="bioAboutP2"></textarea>
-
-    <div class="btn-row">
-      <button type="button" id="applyBioBtn" class="btn btn-dark">Apply Bio Changes to Data</button>
-    </div>
-  </section>
-
-  <!-- TAB 2: EXPERIENCE -->
-  <section id="panel-experience" class="panel card">
-    <h2>Experience</h2>
-    <p class="sub">Add, edit, or remove roles in your Where I've Worked section.</p>
-
-    <form id="expForm">
-      <input type="hidden" id="expEditIndex" value="-1">
-
-      <label for="expRole">Role Title</label>
-      <input type="text" id="expRole" required placeholder="e.g. Graphic & UI/UX Designer">
-
-      <label for="expCompany">Company Name</label>
-      <input type="text" id="expCompany" required placeholder="e.g. Alchemy">
-
-      <label for="expPeriod">Period / Years</label>
-      <input type="text" id="expPeriod" placeholder="e.g. 2025–Present">
-
-      <label for="expDesc">Description</label>
-      <textarea id="expDesc" required placeholder="What did you work on?"></textarea>
-
-      <div class="check-row">
-        <input type="checkbox" id="expCurrent">
-        <label for="expCurrent" style="margin:0;">Show "Current" badge</label>
-      </div>
-
-      <div class="btn-row">
-        <button type="submit" id="expSubmitBtn" class="btn btn-dark">Add Experience</button>
-        <button type="button" id="expCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
-      </div>
-    </form>
-
-    <div id="expList"></div>
-  </section>
-
-  <!-- TAB 3: SERVICES -->
-  <section id="panel-services" class="panel card">
-    <h2>Services</h2>
-    <p class="sub">Add, edit, or remove service cards and their bullet points.</p>
-
-    <form id="serviceForm">
-      <input type="hidden" id="serviceEditIndex" value="-1">
-
-      <label for="serviceTitle">Service Title</label>
-      <input type="text" id="serviceTitle" required placeholder="e.g. AI Content & Video">
-
-      <label for="serviceBullets">Bullet Points (one per line)</label>
-      <textarea id="serviceBullets" required placeholder="Custom AI characters & concepts&#10;AI-assisted video & motion&#10;Campaign visuals & variations"></textarea>
-
-      <div class="btn-row">
-        <button type="submit" id="serviceSubmitBtn" class="btn btn-dark">Add Service</button>
-        <button type="button" id="serviceCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
-      </div>
-    </form>
-
-    <div id="serviceList"></div>
-  </section>
-
-  <!-- TAB 4: PROJECTS & MEDIA -->
-  <section id="panel-projects" class="panel card">
-    <h2>Projects, Cover Image, Photos &amp; Videos</h2>
-    <p class="sub">Set a dedicated 9:16 cover image for the card thumbnail, add one or more gallery photos for the modal, and paste video links (YouTube, Vimeo, or Wistia <code>/medias/...</code> or <code>/embed/iframe/...</code> — one per line).</p>
-
-    <form id="projectForm">
-      <input type="hidden" id="projectEditIndex" value="-1">
-
-      <label for="projTitle">Project Title</label>
-      <input type="text" id="projTitle" required placeholder="e.g. Brand Identity & Motion Reel">
-
-      <label for="projCategory">Category</label>
-      <input type="text" id="projCategory" required placeholder="e.g. Branding, UI/UX, AI & Motion">
-
-      <div id="coverImageSection" style="background:#fafafa; border:1px solid var(--border); border-radius:8px; padding:14px; margin-top:14px;">
-        <label for="projCoverImage" style="margin-top:0;">Cover Image (9:16 Vertical)</label>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px;">
-          <input type="text" id="projCoverImage" placeholder="Pictures/project-cover-9x16.png" style="flex:1 1 240px;">
-          <input type="file" id="projCoverImageFile" accept="image/*" style="max-width:220px;">
-        </div>
-        <div style="margin-top:12px; width:108px; aspect-ratio:9 / 16; border:1px dashed var(--border); border-radius:6px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
-          <img id="projCoverPreview" src="" alt="9:16 Cover Preview" style="display:none; width:100%; height:100%; object-fit:cover;">
-          <span id="projCoverPlaceholder" style="font-size:11px; color:var(--gray); text-align:center; padding:6px;">9:16 Cover</span>
-        </div>
-        <p class="upload-note">Separate cover image used for the project card thumbnail (queued to <code>Pictures/</code> on Save to GitHub).</p>
-      </div>
-
-      <label>Project Gallery Images (shown inside the pop-up modal)</label>
-      <div id="projImagesContainer" style="display:flex; flex-direction:column; gap:10px; margin-top:6px;"></div>
-      <div class="btn-row" style="margin-top:10px;">
-        <button type="button" id="addProjImageRowBtn" class="btn btn-light">+ Add Another Photo</button>
-      </div>
-      <p class="upload-note">Choosing a file in any row queues it for upload into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
-
-      <label for="projVideos">Video Links (optional — one URL per line: YouTube, Vimeo, or Wistia)</label>
-      <textarea id="projVideos" placeholder="https://www.youtube.com/watch?v=...&#10;https://vimeo.com/123456789&#10;https://fast.wistia.net/embed/iframe/..."></textarea>
-
-      <label for="projShort">Short Card Description</label>
-      <textarea id="projShort" required placeholder="Short summary displayed on the portfolio card"></textarea>
-
-      <label for="projDetails">Full Pop-up Details</label>
-      <textarea id="projDetails" required placeholder="Full case study details shown inside the pop-up modal"></textarea>
-
-      <div class="check-row">
-        <input type="checkbox" id="projFeatured" checked>
-        <label for="projFeatured" style="margin:0;">Feature in Selected Work on main page (up to 4 shown)</label>
-      </div>
-
-      <div class="btn-row">
-        <button type="submit" id="projectSubmitBtn" class="btn btn-dark">Add Project</button>
-        <button type="button" id="projectCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
-      </div>
-    </form>
-
-    <div id="projectList"></div>
-  </section>
-
-  <!-- TAB 5: PRESENTATIONS -->
-  <section id="panel-presentations" class="panel card">
-    <h2>Presentations (One-Click PDF Upload)</h2>
-    <p class="sub">Upload a whole presentation in one click as a <code>.pdf</code> file into <code>Pictures/presentations/</code>, set a cover image, and manage decks shown in the Presentations tab and player.</p>
-
-    <form id="presForm">
-      <input type="hidden" id="presEditIndex" value="-1">
-
-      <label for="presTitle">Presentation Title</label>
-      <input type="text" id="presTitle" required placeholder="e.g. Brand Guidelines & Pitch Deck">
-
-      <label for="presCategory">Category / Deck Type</label>
-      <input type="text" id="presCategory" placeholder="e.g. Brand Deck, Pitch Deck, Case Study">
-
-      <label for="presCoverImage">Cover Image Path (9:16 Card Thumbnail)</label>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px;">
-        <input type="text" id="presCoverImage" placeholder="Pictures/GTS.png" style="flex:1 1 240px;">
-        <input type="file" id="presCoverFile" accept="image/*" style="max-width:220px;">
-      </div>
-      <p class="upload-note">Choosing an image queues it into <code>Pictures/</code> when you click <strong>Save to GitHub</strong>.</p>
-
-      <label for="presPdfUrl">Presentation PDF (One-Click Upload)</label>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:4px;">
-        <input type="text" id="presPdfUrl" placeholder="Pictures/presentations/my-deck.pdf" style="flex:1 1 240px;">
-        <input type="file" id="presPdfFile" accept="application/pdf,.pdf" style="max-width:220px;">
-      </div>
-      <p class="upload-note">Pick one <code>.pdf</code> file to queue it for upload into <code>Pictures/presentations/</code> when you click <strong>Save to GitHub</strong>.</p>
-
-      <label for="presDescription">Short Summary</label>
-      <textarea id="presDescription" placeholder="Brief description of this presentation"></textarea>
-
-      <div class="btn-row">
-        <button type="submit" id="presSubmitBtn" class="btn btn-dark">Add Presentation</button>
-        <button type="button" id="presCancelBtn" class="btn btn-light" style="display:none;">Cancel Edit</button>
-      </div>
-    </form>
-
-    <div id="presList"></div>
-  </section>
-
-  <section class="card">
-    <h2>Live <code>site-data.json</code> Preview</h2>
-    <p class="sub">Updates automatically as you edit any section above.</p>
-    <pre id="jsonPreview"></pre>
-  </section>
-</main>
+<div class="app"><nav id="nav" aria-label="Sections"></nav><main id="main" tabindex="-1"></main></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="ask"></dialog>
+<dialog id="preview"><div class="bar"><b>Preview</b><button class="btn" id="wide">Computer</button><button class="btn" id="phone">Phone</button><button class="btn main" id="shut">Close</button></div><iframe title="Preview of the website"></iframe></dialog>
 
 <script>
-  let siteData = {
-    bio: {
-      statementPrefix: 'I Turn Ideas Into',
-      rotatingWords: ['Brands', 'Identities', 'Experiences', 'Stories'],
-      firstName: 'Gari',
-      lastName: 'Tsarielashvili',
-      subtitle: 'Branding · Motion · Social · Web Design',
-      heroDescription: '12+ years in graphic design, 6 years specializing in UI/UX — creating clear, scalable, and visually strong solutions.',
-      heroImage: 'Pictures/GTS.png',
-      aboutEyebrow: 'About Me',
-      aboutTitle: 'Design that tells a story',
-      aboutImage: 'Pictures/Statue%20color.png',
-      aboutParagraph1: '',
-      aboutParagraph2: ''
-    },
-    experience: [],
-    services: [],
-    projects: [],
-    presentations: []
-  };
+{
+const REPO = { owner: 'GTs09', name: 'Portfolio-GTs', branch: 'main' };
+const HOME_MAX = 4;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const copy = v => JSON.parse(JSON.stringify(v));
 
-  const pendingUploads = new Map();
+let data = null, online = '', sha = '', token = '';
+let where = { sec: 'projects', i: -1 };
+const files = new Map();            // new files, waiting to be published: path -> Blob
+const urls = new Map();             // their temporary addresses
+const src = p => {
+  if (!files.has(p)) return p;
+  if (!urls.has(p)) urls.set(p, URL.createObjectURL(files.get(p)));
+  return urls.get(p);
+};
 
-  function showStatus(msg, isError = false) {
-    const box = document.getElementById('statusBox');
-    box.textContent = msg;
-    box.className = `status-box show ${isError ? 'err' : 'ok'}`;
-  }
+const SECTIONS = {
+  projects: ['Projects', () => data.projects.length], home: ['Headline & About'], services: ['Services', () => data.services.length],
+  experience: ['Experience', () => data.experience.length], presentations: ['Presentations', () => data.presentations.length], contact: ['Contact']
+};
 
-  function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = String(reader.result || '');
-        const commaIndex = result.indexOf(',');
-        resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
+/* ---------- drafts: kept in this browser until published ---------- */
+const db = new Promise((ok, no) => { const r = indexedDB.open('gts-cms', 1); r.onupgradeneeded = () => r.result.createObjectStore('draft'); r.onsuccess = () => ok(r.result); r.onerror = no; });
+const store = async (mode, fn) => { const s = (await db).transaction('draft', mode).objectStore('draft'), r = fn(s); return new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = no; }); };
+let timer;
+const dirty = () => JSON.stringify(data) !== online;
+function changed() {
+  showState();
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (dirty()) store('readwrite', s => s.put({ data, sha, online, files: [...files] }, 'now')).catch(() => {});
+    else store('readwrite', s => s.delete('now')).catch(() => {});
+  }, 300);
+}
+function showState(text) {
+  const d = dirty();
+  $('state').textContent = text || (d ? 'Unpublished changes, saved in this browser' : 'Everything is published');
+  $('publish').disabled = !d; $('discard').hidden = !d;
+}
+
+/* ---------- small helpers ---------- */
+let toastTimer;
+function toast(text, undo) {
+  $('toast').innerHTML = `<span>${esc(text)}</span>${undo ? '<button>Undo</button>' : ''}`; $('toast').hidden = false;
+  if (undo) $('toast').querySelector('button').onclick = () => { undo(); $('toast').hidden = true; };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, undo ? 9000 : 4500);
+}
+function dialog(html) { const d = $('ask'); d.innerHTML = html; if (!d.open) d.showModal(); d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close()); return d; }
+const move = (arr, a, b) => { if (b < 0 || b >= arr.length || a === b) return; arr.splice(b, 0, arr.splice(a, 1)[0]); };
+function sortable(box, sel, done) {
+  let from = -1; const all = () => [...box.querySelectorAll(sel)];
+  all().forEach((el, i) => {
+    el.draggable = true;
+    el.ondragstart = e => { from = i; el.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); };
+    el.ondragend = () => all().forEach(x => x.classList.remove('drag', 'over'));
+    el.ondragover = e => { if (from >= 0) { e.preventDefault(); el.classList.add('over'); } };
+    el.ondragleave = () => el.classList.remove('over');
+    el.ondrop = e => { if (from >= 0) { e.preventDefault(); e.stopPropagation(); done(from, i); } };
+  });
+}
+
+/* ---------- files ---------- */
+async function shrink(file) {
+  if (!/^image\/(png|jpeg|webp|avif)$/.test(file.type)) return null;
+  const bmp = await createImageBitmap(file), k = Math.min(1, 2000 / bmp.width, 8000 / bmp.height), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, 'image/webp', .84));
+}
+async function addFile(file, kind) {
+  const pdf = kind === 'pdf';
+  if (pdf ? file.type !== 'application/pdf' : !/^image\//.test(file.type)) throw Error(`“${file.name}” is not ${pdf ? 'a PDF' : 'a picture'}.`);
+  let blob = file;
+  if (!pdf && !/svg|gif/.test(file.type)) { try { blob = await shrink(file); } catch (_) { blob = null; } if (!blob) throw Error(`“${file.name}” can't be read. Save it as JPG or PNG and try again.`); }
+  if (blob.size > 40e6) throw Error(`“${file.name}” is too big. Keep files under 40 MB.`);
+  const ext = pdf ? 'pdf' : blob.type === 'image/webp' ? 'webp' : blob.type === 'image/png' ? 'png' : file.name.split('.').pop().toLowerCase();
+  const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'file';
+  const path = `${pdf ? 'presentations' : 'images'}/${base}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.${ext}`;
+  files.set(path, blob); return path;
+}
+async function take(list, kind, each) {
+  const all = [...list]; if (!all.length) return;
+  toast(all.length > 1 ? `Preparing ${all.length} files…` : 'Preparing the file…');
+  const bad = [];
+  for (const f of all) try { each(await addFile(f, kind)); } catch (e) { bad.push(e.message); }
+  toast(bad.length ? bad.join(' ') : 'Added.'); changed(); draw(true);
+}
+const dropHtml = (id, text, kind, many) => `<label class="drop" id="${id}"><input type="file" accept="${kind === 'pdf' ? 'application/pdf' : 'image/*'}"${many ? ' multiple' : ''}>${text}</label>`;
+function dropOn(id, kind, each) {
+  const z = $(id); z.querySelector('input').onchange = e => take(e.target.files, kind, each);
+  z.ondragover = e => { e.preventDefault(); z.classList.add('over'); }; z.ondragleave = () => z.classList.remove('over');
+  z.ondrop = e => { e.preventDefault(); z.classList.remove('over'); take(e.dataTransfer.files, kind, each); };
+}
+
+/* ---------- fields: every change is kept at once, there is no save button ---------- */
+let fid = 0, binds = [];
+function field(o, key, label, { hint = '', area = false, type = 'text', list = false, holder = '' } = {}) {
+  const id = 'f' + ++fid, v = list ? (o[key] || []).join('\n') : o[key] || '';
+  binds.push(() => { $(id).oninput = e => { o[key] = list ? e.target.value.split('\n').map(x => x.trim()).filter(Boolean) : e.target.value; changed(); }; });
+  return `<label class="f" for="${id}">${label}${hint ? `<small>${hint}</small>` : ''}</label>` + (area || list ? `<textarea id="${id}" placeholder="${esc(holder)}">${esc(v)}</textarea>` : `<input type="${type}" id="${id}" value="${esc(v)}" placeholder="${esc(holder)}">`);
+}
+function check(o, key, label, dflt = false) {
+  const id = 'f' + ++fid; binds.push(() => { $(id).onchange = e => { o[key] = e.target.checked; changed(); }; });
+  return `<label class="check"><input type="checkbox" id="${id}"${(o[key] ?? dflt) ? ' checked' : ''}>${label}</label>`;
+}
+function picture(o, key, label, hint, optional) {
+  const id = 'p' + ++fid;
+  binds.push(() => { dropOn(id, 'image', p => { o[key] = p; }); const r = $(id + 'x'); if (r) r.onclick = () => { const was = o[key]; o[key] = ''; changed(); draw(true); toast('Picture removed.', () => { o[key] = was; changed(); draw(true); }); }; });
+  return `<label class="f">${label}<small>${hint}</small></label><div class="one">${o[key] ? `<img src="${esc(src(o[key]))}" alt="">` : ''}${dropHtml(id, o[key] ? 'Replace picture' : 'Choose picture', 'image')}${o[key] && optional ? `<button class="btn" id="${id}x">Remove</button>` : ''}</div>`;
+}
+
+/* ---------- lists ---------- */
+const BLANK = {
+  projects: () => ({ id: '', title: '', category: data.projects[0]?.category || '', coverImage: '', image: '', images: [], videoUrls: [], shortDescription: '', details: '', featured: false, hidden: true }),
+  services: () => ({ title: '', description: '', image: '', colorImage: '', items: [] }),
+  experience: () => ({ role: '', company: '', period: '', current: false, description: '' }),
+  presentations: () => ({ id: '', title: '', category: '', coverImage: '', description: '', pdfUrl: '', slides: [] })
+};
+const NAMES = { projects: 'project', services: 'service', experience: 'job', presentations: 'presentation' };
+const INTRO = {
+  projects: `The homepage shows the first ${HOME_MAX} projects marked “Homepage”, in this order. Drag to change the order.`,
+  services: 'The homepage shows three services side by side, so three works best.',
+  experience: 'Newest first. The homepage shows the first 4, the rest opens with “Show full experience”.',
+  presentations: 'These PDFs are on the All work page, under Presentations.'
+};
+const nameOf = (s, x) => (s === 'experience' ? x.company : x.title) || `Untitled ${NAMES[s]}`;
+function placeTag(p) {
+  if (p.hidden) return '<span class="tag hid">Hidden</span>';
+  if (!p.featured) return '<span class="tag">All work</span>';
+  return data.projects.filter(x => x.featured && !x.hidden).indexOf(p) < HOME_MAX ? '<span class="tag on">Homepage</span>' : '<span class="tag full">Homepage is full</span>';
+}
+function missing(s, x) {
+  const m = [];
+  if (s === 'experience') { if (!x.company) m.push('company'); if (!x.role) m.push('role'); return m; }
+  if (!String(x.title || '').trim()) m.push('title');
+  if (s === 'projects') { if (!x.coverImage) m.push('main picture'); if (!x.shortDescription) m.push('short description'); }
+  if (s === 'presentations') { if (!x.coverImage) m.push('cover picture'); if (!x.pdfUrl) m.push('PDF'); }
+  return m;
+}
+function drawList(s) {
+  const arr = data[s], pics = s !== 'experience';
+  $('main').innerHTML = `<div class="title"><div><h1>${SECTIONS[s][0]}</h1><p>${INTRO[s]}</p></div><button class="btn main" id="add">Add ${NAMES[s]}</button></div>
+    <ul class="rows">${arr.map((x, i) => { const m = missing(s, x), pic = x.coverImage || x.image; return `<li class="row">
+      <button class="open" data-i="${i}">${pics ? (pic ? `<img src="${esc(src(pic))}" alt="" loading="lazy">` : '<span class="none"></span>') : ''}<span class="t"><strong>${esc(nameOf(s, x))}</strong><span>${m.length ? 'Missing: ' + m.join(', ') : esc(s === 'experience' ? `${x.role}, ${x.period}` : s === 'services' ? x.description : x.category)}</span></span></button>
+      ${s === 'projects' ? placeTag(x) : ''}
+      <span class="arrows"><button data-up="${i}" aria-label="Move ${esc(nameOf(s, x))} up"${i ? '' : ' disabled'}>↑</button><button data-down="${i}" aria-label="Move ${esc(nameOf(s, x))} down"${i < arr.length - 1 ? '' : ' disabled'}>↓</button></span></li>`; }).join('')}</ul>
+    ${arr.length ? '' : `<p class="soft">Nothing here yet. Press “Add ${NAMES[s]}” to start.</p>`}`;
+  $('add').onclick = () => { arr.unshift(BLANK[s]()); if (s === 'projects') toast('New projects start hidden. Choose where to show it when it’s ready.'); changed(); go(s, 0); };
+  $('main').querySelectorAll('.open').forEach(b => b.onclick = () => go(s, +b.dataset.i));
+  const shift = (a, b) => { move(arr, a, b); changed(); draw(true); };
+  $('main').querySelectorAll('[data-up]').forEach(b => b.onclick = () => shift(+b.dataset.up, b.dataset.up - 1));
+  $('main').querySelectorAll('[data-down]').forEach(b => b.onclick = () => shift(+b.dataset.down, +b.dataset.down + 1));
+  sortable($('main'), '.row', shift);
+}
+
+/* ---------- editors ---------- */
+const videoOk = u => /youtube\.com\/(watch\?v=|embed\/|shorts\/)|youtu\.be\/|vimeo\.com\/(video\/)?\d|wistia\.com\/medias\/|wistia\.net\/embed\/iframe\//.test(u);
+const EDIT = {
+  projects(p) {
+    p.images = p.images || []; p.videoUrls = p.videoUrls || (p.youtubeUrl ? [p.youtubeUrl] : []);
+    if (p.coverImage && !p.images.includes(p.coverImage)) p.images.unshift(p.coverImage);
+    const kinds = [...new Set(data.projects.map(x => x.category).filter(Boolean).concat('AI content'))], at = p.hidden ? 'hidden' : p.featured ? 'home' : 'all';
+    binds.push(() => {
+      $('focus').onchange = e => { p.coverFocus = e.target.value; changed(); }; $('wideshots').onchange = e => { p.layout = e.target.checked ? 'wide' : ''; changed(); };
+      document.querySelectorAll('[name=place]').forEach(r => r.onchange = () => { p.hidden = r.value === 'hidden'; p.featured = r.value === 'home'; changed(); warn(); });
+      const warn = () => { $('full').hidden = !(p.featured && !p.hidden && data.projects.filter(x => x.featured && !x.hidden).indexOf(p) >= HOME_MAX); }; warn();
+      $('kind').onchange = e => { if (e.target.value === '+') { $('newkind').hidden = false; $('newkind').focus(); } else { $('newkind').hidden = true; p.category = e.target.value; changed(); } };
+      $('newkind').oninput = e => { p.category = e.target.value.trim(); changed(); };
+      dropOn('shotsAdd', 'image', path => { p.images.push(path); if (!p.coverImage) p.coverImage = p.image = path; });
+      const box = $('shots');
+      box.querySelectorAll('[data-cover]').forEach(b => b.onclick = () => { p.coverImage = p.image = p.images[b.dataset.cover]; changed(); draw(true); });
+      box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const was = copy(p), i = +b.dataset.del, [x] = p.images.splice(i, 1); if (p.coverImage === x) p.coverImage = p.image = p.images[0] || ''; changed(); draw(true); toast('Picture removed.', () => { p.images = was.images; p.coverImage = p.image = was.coverImage; changed(); draw(true); }); });
+      sortable(box, '.shot', (a, b) => { move(p.images, a, b); changed(); draw(true); });
+      const v = $('videos'), tell = () => { const bad = p.videoUrls.filter(u => !videoOk(u)); $('vnote').textContent = bad.length ? `This link won't work: ${bad[0]}. Use YouTube, Vimeo or Wistia.` : p.videoUrls.length ? `${p.videoUrls.length} video${p.videoUrls.length > 1 ? 's' : ''} found.` : ''; };
+      v.oninput = () => { p.videoUrls = v.value.split('\n').map(x => x.trim()).filter(Boolean); delete p.youtubeUrl; changed(); tell(); }; tell();
     });
+    return `<section class="box"><h2>Where to show it</h2><div class="pick">${[['home', 'Homepage', 'And on All work'], ['all', 'All work only', 'Not on the homepage'], ['hidden', 'Hidden', 'Not on the website']].map(([v, a, b]) => `<label><input type="radio" name="place" value="${v}"${v === at ? ' checked' : ''}>${a}<small>${b}</small></label>`).join('')}</div>
+        <p class="hint" id="full" hidden style="margin-top:12px">The homepage already shows ${HOME_MAX} projects. Move this one higher in the list, or take another one off the homepage.</p></section>
+      <section class="box"><h2>Text</h2>${field(p, 'title', 'Title', { holder: 'Client or project name' })}
+        <label class="f" for="kind">Type<small>Visitors use it to filter All work.</small></label><select id="kind">${kinds.map(k => `<option${k === p.category ? ' selected' : ''}>${esc(k)}</option>`).join('')}<option value="+">Add a new type…</option></select><input type="text" id="newkind" placeholder="Name of the new type" aria-label="Name of the new type" hidden>
+        ${field(p, 'shortDescription', 'Short description', { hint: 'One sentence under the title.' })}${field(p, 'details', 'Full story', { hint: 'What the client needed, what you did, and the result.', area: true })}</section>
+      <section class="box"><h2>Pictures</h2><p>Add several at once. Big photos are made smaller for you. Drag to change the order.</p>
+        <div class="shots" id="shots">${p.images.map((x, i) => `<div class="shot"><img src="${esc(src(x))}" alt="Picture ${i + 1}" loading="lazy"><div>${x === p.coverImage ? '<span class="is">Main picture</span>' : `<button data-cover="${i}">Make main</button>`}<button data-del="${i}" aria-label="Remove picture ${i + 1}">Remove</button></div></div>`).join('')}${dropHtml('shotsAdd', 'Add pictures<small class="soft">Click or drop files here</small>', 'image', true)}</div>
+        <label class="f" for="focus">When the main picture is cropped, keep<small>Phones and small cards cut off the sides.</small></label><select id="focus">${[['', 'The middle'], ['left', 'The left side'], ['right', 'The right side']].map(([v, t]) => `<option value="${v}"${v === (p.coverFocus || '') ? ' selected' : ''}>${t}</option>`).join('')}</select>
+        <label class="check" style="margin-top:10px"><input type="checkbox" id="wideshots"${p.layout === 'wide' ? ' checked' : ''}>Show the pictures large, one per row</label></section>
+      <section class="box"><h2>Videos</h2><label class="f" for="videos">Links<small>One per line, from YouTube, Vimeo or Wistia. You can leave this empty.</small></label><textarea id="videos">${esc(p.videoUrls.join('\n'))}</textarea><p class="hint" id="vnote" role="status"></p></section>`;
+  },
+  services: s => { if (!s.items) { s.items = s.bullets || []; delete s.bullets; } return `<section class="box"><h2>Text</h2>${field(s, 'title', 'Title')}${field(s, 'description', 'Short description', { area: true })}${field(s, 'items', 'What’s included', { hint: 'One per line. Four looks best.', list: true })}</section>
+    <section class="box"><h2>Pictures</h2>${picture(s, 'image', 'Picture', 'Square, with a transparent or white background.')}${picture(s, 'colorImage', 'Color version', 'Optional. Appears when visitors paint over the picture. It must be the same size and shape.', true)}</section>`; },
+  experience: j => `<section class="box"><div class="two"><div>${field(j, 'company', 'Company')}</div><div>${field(j, 'role', 'Your role')}</div></div>${field(j, 'period', 'Years', { holder: '2025–now' })}${field(j, 'description', 'What you did', { area: true })}</section>`,
+  presentations(d) {
+    binds.push(() => dropOn('pdf', 'pdf', p => { d.pdfUrl = p; }));
+    return `<section class="box"><h2>Text</h2>${field(d, 'title', 'Title')}${field(d, 'category', 'What it is', { holder: 'Pitch deck, lookbook, white paper' })}</section><section class="box"><h2>Files</h2>
+      <label class="f">PDF<small>${d.pdfUrl ? `Now: <a href="${esc(src(d.pdfUrl))}" target="_blank">${esc(d.pdfUrl.split('/').pop())}</a>` : 'No PDF yet.'}</small></label><div class="one">${dropHtml('pdf', d.pdfUrl ? 'Replace PDF' : 'Choose PDF', 'pdf')}</div>${picture(d, 'coverImage', 'Cover picture', 'Square looks best.')}</section>`;
   }
+};
+function drawEdit(s, i) {
+  const x = data[s][i], html = EDIT[s](x), m = missing(s, x);
+  $('main').innerHTML = `<p style="margin-bottom:18px"><button class="btn" id="back">← All ${SECTIONS[s][0].toLowerCase()}</button></p><div class="title"><div><h1 id="name">${esc(nameOf(s, x))}</h1></div></div>
+    ${m.length ? `<p class="miss">Still missing: ${m.join(', ')}.</p>` : ''}${html}
+    <div class="foot"><button class="btn warn" id="del">Delete ${NAMES[s]}</button><button class="btn" id="done">Done</button></div>`;
+  $('back').onclick = $('done').onclick = () => go(s, -1);
+  $('del').onclick = () => { data[s].splice(i, 1); changed(); go(s, -1); toast(`“${nameOf(s, x)}” deleted.`, () => { data[s].splice(i, 0, x); changed(); draw(true); }); };
+  $('main').addEventListener('input', () => { const n = $('name'); if (n) n.textContent = nameOf(s, x); });
+}
+const PAGES = {
+  home: () => `<div class="title"><div><h1>Headline & About</h1><p>The first words visitors read, and your introduction.</p></div></div>
+    <section class="box"><h2>Around the statue</h2><p>Use two short words each. The first word goes left of the head, the second goes right.</p><div class="two"><div>${field(data.bio, 'headlineStart', 'Before scrolling')}</div><div>${field(data.bio, 'headlineEnd', 'After scrolling')}</div></div>${field(data.bio, 'heroDescription', 'Introduction', { hint: 'One or two short sentences.', area: true })}</section>
+    <section class="box"><h2>About</h2>${field(data.bio, 'aboutTitle', 'Heading')}${field(data.bio, 'aboutParagraph1', 'Left text', { area: true })}${field(data.bio, 'aboutParagraph2', 'Right text', { area: true })}</section>`,
+  contact: () => `<div class="title"><div><h1>Contact</h1><p>How clients reach you. An empty field disappears from the website.</p></div></div>
+    <section class="box">${field(data.contact, 'email', 'Email', { type: 'email' })}${field(data.contact, 'phone', 'Phone', { hint: 'With country code, like +995 574 707 607. The chat buttons use the same number.' })}${check(data.contact, 'whatsapp', 'Show WhatsApp', true)}${check(data.contact, 'telegram', 'Show Telegram', true)}${check(data.contact, 'viber', 'Show Viber', true)}${field(data.contact, 'linkedin', 'LinkedIn', { type: 'url', hint: 'The full link, starting with https://' })}</section>`
+};
 
-  function utf8ToBase64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = '';
-    bytes.forEach(b => { bin += String.fromCharCode(b); });
-    return btoa(bin);
+function draw(stay) {
+  const y = scrollY; binds = []; fid = 0;
+  $('nav').innerHTML = Object.entries(SECTIONS).map(([k, [n, c]]) => `<button data-s="${k}"${k === where.sec ? ' aria-current="page"' : ''}>${n}${c ? `<span>${c()}</span>` : ''}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.s, -1));
+  const fresh = $('main').cloneNode(false); $('main').replaceWith(fresh);      // drops old listeners
+  if (PAGES[where.sec]) $('main').innerHTML = PAGES[where.sec]();
+  else if (where.i >= 0 && data[where.sec][where.i]) drawEdit(where.sec, where.i);
+  else drawList(where.sec);
+  binds.forEach(f => f());
+  scrollTo(0, stay ? y : 0);
+}
+function go(sec, i) { where = { sec, i }; draw(); $('main').focus({ preventScroll: true }); }
+
+/* ---------- preview ---------- */
+function ready() {                                       // the data as the website should get it
+  const d = copy(data), used = new Set();
+  for (const s of ['projects', 'presentations']) for (const x of d[s]) {
+    if (!x.id) x.id = (String(x.title || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled');
+    let id = x.id, n = 2; if (s === 'projects') { while (used.has(id)) id = `${x.id}-${n++}`; used.add(id); x.id = id; x.image = x.coverImage; }
   }
+  return d;
+}
+window.cmsPreview = () => JSON.parse(JSON.stringify(ready()), (k, v) => typeof v === 'string' && files.has(v) ? src(v) : v);
+$('look').onclick = () => { $('preview').showModal(); $('preview').querySelector('iframe').src = ['presentations'].includes(where.sec) ? 'projects.html?tab=presentations' : 'index.html'; };
+$('wide').onclick = () => $('preview').classList.remove('phone'); $('phone').onclick = () => $('preview').classList.add('phone');
+$('shut').onclick = () => $('preview').close(); $('preview').addEventListener('close', () => { $('preview').querySelector('iframe').src = 'about:blank'; });
 
-  async function queueFileUpload(fileInput, targetInput, folder = 'Pictures') {
-    const file = fileInput.files && fileInput.files[0];
-    if (!file) return;
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const cleanFolder = String(folder || 'Pictures').replace(/^\/+|\/+$/g, '');
-    const repoPath = `${cleanFolder}/${safeName}`;
-    const base64 = await fileToBase64(file);
-    pendingUploads.set(repoPath, base64);
-    const targetEl = typeof targetInput === 'string' ? document.getElementById(targetInput) : targetInput;
-    if (targetEl) targetEl.value = repoPath;
-    showStatus(`Queued ${repoPath} for upload when you click Save to GitHub.`);
+/* ---------- GitHub ---------- */
+async function api(path, method = 'GET', body) {
+  const r = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.name}/${path}`, { method, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }), ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
+  if (r.ok) return r.json();
+  const e = Error(r.status === 401 ? 'GitHub doesn’t accept this token. It may be mistyped or expired.' : r.status === 403 || r.status === 404 ? `This token can't change ${REPO.name}. It needs “Contents: Read and write” for that repository.` : `GitHub answered with an error (${r.status}). Try again in a minute.`); e.status = r.status; throw e;
+}
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1] || ''); r.onerror = no; r.readAsDataURL(blob); });
+async function readOnline() {
+  try {
+    const f = await api(`contents/site-data.json?ref=${REPO.branch}`), d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, '')), c => c.charCodeAt(0))));
+    if (d.bio?.headlineStart !== undefined) return [d, f.sha];
+  } catch (_) {}
+  const r = await fetch('site-data.json', { cache: 'no-store' }); if (!r.ok) throw Error(); return [await r.json(), ''];
+}
+function fill(d) { for (const k of ['projects', 'services', 'experience', 'presentations']) if (!Array.isArray(d[k])) d[k] = []; d.bio = d.bio || {}; d.contact = d.contact || {}; return d; }
+
+async function send(force) {
+  const say = t => showState(t);
+  say('Publishing…'); $('publish').disabled = true;
+  const out = ready(), text = JSON.stringify(out, null, 1), news = [...files].filter(([p]) => text.includes(JSON.stringify(p)));
+  const head = (await api(`git/ref/heads/${REPO.branch}`)).object.sha, base = (await api(`git/commits/${head}`)).tree.sha;
+  const now = (await api(`contents/site-data.json?ref=${head}`)).sha;
+  if (!force && sha && now !== sha) { const e = Error('conflict'); e.conflict = true; throw e; }
+  const tree = []; let n = 0;
+  for (const [path, blob] of news) { say(`Uploading file ${++n} of ${news.length}…`); tree.push({ path, mode: '100644', type: 'blob', sha: (await api('git/blobs', 'POST', { content: await b64(blob), encoding: 'base64' })).sha }); }
+  say('Finishing…');
+  const main = (await api('git/blobs', 'POST', { content: text, encoding: 'utf-8' })).sha; tree.push({ path: 'site-data.json', mode: '100644', type: 'blob', sha: main });
+  const t = await api('git/trees', 'POST', { base_tree: base, tree }), c = await api('git/commits', 'POST', { message: 'Update website content', tree: t.sha, parents: [head] });
+  await api(`git/refs/heads/${REPO.branch}`, 'PATCH', { sha: c.sha });
+  data = out; online = JSON.stringify(data); sha = main;  // new files stay in memory: the website needs a few minutes to serve them
+  await store('readwrite', s => s.delete('now')).catch(() => {});
+  draw(true); showState(); dialog(`<h2>Published</h2><p>Your changes will be on the website in a few minutes. If you still see the old version, refresh the page.</p><div class="foot"><a class="btn" style="display:grid;place-items:center;color:inherit;text-decoration:none" href="index.html" target="_blank">Open website</a><button class="btn main" data-x>OK</button></div>`);
+}
+async function publish(force) {
+  try { await send(force); }
+  catch (e) {
+    showState();
+    if (e.conflict) {
+      dialog(`<h2>The website changed somewhere else</h2><p>Someone published a newer version, maybe you on another computer. Publishing now replaces those changes with yours.</p><div class="foot"><button class="btn" data-x>Cancel</button><button class="btn main" id="mine">Publish mine</button></div>`);
+      $('mine').onclick = () => { $('ask').close(); publish(true); };
+    } else if ([401, 403, 404].includes(e.status)) { token = ''; connect(e.message); }
+    else dialog(`<h2>Not published</h2><p>${esc(e.status ? e.message : 'There is no connection to GitHub. Check your internet and try again.')} Your changes are still saved in this browser.</p><div class="foot"><button class="btn main" data-x>OK</button></div>`);
   }
-
-  document.getElementById('bioHeroFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioHeroImage', 'Pictures'));
-  document.getElementById('bioAboutFile').addEventListener('change', (e) => queueFileUpload(e.target, 'bioAboutImage', 'Pictures'));
-  document.getElementById('presCoverFile').addEventListener('change', (e) => queueFileUpload(e.target, 'presCoverImage', 'Pictures'));
-  document.getElementById('presPdfFile').addEventListener('change', (e) => queueFileUpload(e.target, 'presPdfUrl', 'Pictures/presentations'));
-
-  const projCoverInput = document.getElementById('projCoverImage');
-  const projCoverFile = document.getElementById('projCoverImageFile');
-  const projCoverPreview = document.getElementById('projCoverPreview');
-  const projCoverPlaceholder = document.getElementById('projCoverPlaceholder');
-
-  function updateCoverPreview(src) {
-    const clean = (src || '').trim();
-    if (clean) {
-      projCoverPreview.src = clean;
-      projCoverPreview.style.display = 'block';
-      projCoverPlaceholder.style.display = 'none';
-    } else {
-      projCoverPreview.src = '';
-      projCoverPreview.style.display = 'none';
-      projCoverPlaceholder.style.display = 'block';
-    }
+}
+function connect(error) {
+  dialog(`<form id="login"><h2>Connect to GitHub</h2><p class="soft">Paste your token to publish. Your browser may offer to remember it. This page doesn't keep it.</p>
+    <input type="text" name="username" autocomplete="username" value="${REPO.owner}" hidden><label class="f" for="tok">GitHub token</label><input type="password" id="tok" autocomplete="current-password" required placeholder="github_pat_…">
+    ${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}
+    <details><summary>How do I get a token?</summary><ol class="small"><li>On GitHub, open Settings, then Developer settings, then Fine-grained tokens.</li><li>Press Generate new token and choose only the ${REPO.name} repository.</li><li>Under Permissions, set Contents to Read and write.</li><li>Create it, copy it and paste it here.</li></ol></details>
+    <div class="foot"><button type="button" class="btn" data-x>Cancel</button><button class="btn main">Connect and publish</button></div></form>`);
+  $('tok').focus(); $('login').onsubmit = e => { e.preventDefault(); token = $('tok').value.trim(); $('ask').close(); publish(); };
+}
+$('publish').onclick = () => {
+  const stop = [];
+  for (const s of Object.keys(NAMES)) data[s].forEach((x, i) => { const m = missing(s, x); if (m.length && !x.hidden) stop.push([s, i, `${nameOf(s, x)}: ${m.join(', ')}`]); });
+  if (stop.length) {
+    dialog(`<h2>Almost ready</h2><p>Add what's missing, or hide or delete the item:</p><ul>${stop.map(x => `<li>${esc(x[2])}</li>`).join('')}</ul><div class="foot"><button class="btn" data-x>Close</button><button class="btn main" id="fix">Fix the first one</button></div>`);
+    $('fix').onclick = () => { $('ask').close(); go(stop[0][0], stop[0][1]); }; return;
   }
+  token ? publish() : connect();
+};
+$('discard').onclick = () => {
+  dialog('<h2>Discard all changes?</h2><p>Everything you changed since the last publish will be removed. You can’t undo this.</p><div class="foot"><button class="btn" data-x>Keep editing</button><button class="btn main" id="yes">Discard changes</button></div>');
+  $('yes').onclick = async () => { $('ask').close(); clearTimeout(timer); await store('readwrite', s => s.delete('now')).catch(() => {}); location.reload(); };
+};
 
-  projCoverInput.addEventListener('input', () => updateCoverPreview(projCoverInput.value));
-  projCoverFile.addEventListener('change', async (e) => {
-    await queueFileUpload(e.target, projCoverInput, 'Pictures');
-    updateCoverPreview(projCoverInput.value);
-  });
-
-  const projImagesContainer = document.getElementById('projImagesContainer');
-  const addProjImageRowBtn = document.getElementById('addProjImageRowBtn');
-
-  function createProjectImageRow(initialValue = '') {
-    const row = document.createElement('div');
-    row.className = 'proj-img-row';
-
-    const pathInput = document.createElement('input');
-    pathInput.type = 'text';
-    pathInput.className = 'proj-img-path';
-    pathInput.placeholder = 'Pictures/project-photo.png';
-    pathInput.value = initialValue;
-
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.className = 'proj-img-file';
-    fileInput.accept = 'image/*';
-    fileInput.addEventListener('change', (e) => queueFileUpload(e.target, pathInput, 'Pictures'));
-
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.className = 'btn btn-danger';
-    removeBtn.textContent = 'Remove';
-    removeBtn.addEventListener('click', () => {
-      if (projImagesContainer.children.length > 1) {
-        row.remove();
-      } else {
-        pathInput.value = '';
-        fileInput.value = '';
-      }
-    });
-
-    row.appendChild(pathInput);
-    row.appendChild(fileInput);
-    row.appendChild(removeBtn);
-    projImagesContainer.appendChild(row);
-  }
-
-  function resetProjectImageRows(values = []) {
-    projImagesContainer.innerHTML = '';
-    const list = Array.isArray(values) && values.length ? values : ['', '', ''];
-    list.forEach(val => createProjectImageRow(val));
-  }
-
-  function getProjectImages() {
-    return Array.from(projImagesContainer.querySelectorAll('.proj-img-path'))
-      .map(input => input.value.trim())
-      .filter(Boolean);
-  }
-
-  addProjImageRowBtn.addEventListener('click', () => createProjectImageRow(''));
-
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-    });
-  });
-
-  function populateBioForm() {
-    const b = siteData.bio || {};
-    document.getElementById('bioStatementPrefix').value = b.statementPrefix || '';
-    document.getElementById('bioRotatingWords').value = Array.isArray(b.rotatingWords) ? b.rotatingWords.join(', ') : '';
-    document.getElementById('bioFirstName').value = b.firstName || '';
-    document.getElementById('bioLastName').value = b.lastName || '';
-    document.getElementById('bioSubtitle').value = b.subtitle || '';
-    document.getElementById('bioHeroDesc').value = b.heroDescription || '';
-    document.getElementById('bioHeroImage').value = b.heroImage || '';
-    document.getElementById('bioAboutEyebrow').value = b.aboutEyebrow || '';
-    document.getElementById('bioAboutTitle').value = b.aboutTitle || '';
-    document.getElementById('bioAboutImage').value = b.aboutImage || '';
-    document.getElementById('bioAboutP1').value = b.aboutParagraph1 || '';
-    document.getElementById('bioAboutP2').value = b.aboutParagraph2 || '';
-  }
-
-  function collectBioFromForm() {
-    const words = document.getElementById('bioRotatingWords').value
-      .split(',')
-      .map(w => w.trim())
-      .filter(Boolean)
-      .slice(0, 4);
-
-    siteData.bio = {
-      statementPrefix: document.getElementById('bioStatementPrefix').value.trim(),
-      rotatingWords: words.length ? words : ['Brands', 'Identities', 'Experiences', 'Stories'],
-      firstName: document.getElementById('bioFirstName').value.trim(),
-      lastName: document.getElementById('bioLastName').value.trim(),
-      subtitle: document.getElementById('bioSubtitle').value.trim(),
-      heroDescription: document.getElementById('bioHeroDesc').value.trim(),
-      heroImage: document.getElementById('bioHeroImage').value.trim(),
-      aboutEyebrow: document.getElementById('bioAboutEyebrow').value.trim(),
-      aboutTitle: document.getElementById('bioAboutTitle').value.trim(),
-      aboutImage: document.getElementById('bioAboutImage').value.trim(),
-      aboutParagraph1: document.getElementById('bioAboutP1').value.trim(),
-      aboutParagraph2: document.getElementById('bioAboutP2').value.trim()
-    };
-  }
-
-  document.getElementById('applyBioBtn').addEventListener('click', () => {
-    collectBioFromForm();
-    refreshAll();
-    showStatus('Bio & About updated in current editor data.');
-  });
-
-  function renderExperienceList() {
-    const el = document.getElementById('expList');
-    const items = siteData.experience || [];
-    el.innerHTML = items.map((item, idx) => `
-      <div class="list-item">
-        <div>
-          <strong>${item.role || ''}</strong> — ${item.company || ''} ${item.current ? '<em>(Current)</em>' : ''}
-          <div class="list-item-meta">${item.period || ''}</div>
-          <div style="font-size:13px; margin-top:4px;">${item.description || ''}</div>
-        </div>
-        <div class="list-item-actions">
-          <button type="button" class="btn btn-light" onclick="editExp(${idx})">Edit</button>
-          <button type="button" class="btn btn-danger" onclick="deleteExp(${idx})">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<p class="upload-note" style="margin-top:12px;">No experience items yet.</p>';
-  }
-
-  window.editExp = function(idx) {
-    const item = siteData.experience[idx];
-    if (!item) return;
-    document.getElementById('expEditIndex').value = String(idx);
-    document.getElementById('expRole').value = item.role || '';
-    document.getElementById('expCompany').value = item.company || '';
-    document.getElementById('expPeriod').value = item.period || '';
-    document.getElementById('expDesc').value = item.description || '';
-    document.getElementById('expCurrent').checked = Boolean(item.current);
-    document.getElementById('expSubmitBtn').textContent = 'Save Experience Edit';
-    document.getElementById('expCancelBtn').style.display = 'inline-flex';
-  };
-
-  window.deleteExp = function(idx) {
-    siteData.experience.splice(idx, 1);
-    refreshAll();
-  };
-
-  document.getElementById('expCancelBtn').addEventListener('click', () => {
-    document.getElementById('expForm').reset();
-    document.getElementById('expEditIndex').value = '-1';
-    document.getElementById('expSubmitBtn').textContent = 'Add Experience';
-    document.getElementById('expCancelBtn').style.display = 'none';
-  });
-
-  document.getElementById('expForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const editIdx = Number(document.getElementById('expEditIndex').value);
-    const entry = {
-      role: document.getElementById('expRole').value.trim(),
-      company: document.getElementById('expCompany').value.trim(),
-      period: document.getElementById('expPeriod').value.trim(),
-      description: document.getElementById('expDesc').value.trim(),
-      current: document.getElementById('expCurrent').checked
-    };
-    if (editIdx >= 0 && siteData.experience[editIdx]) {
-      siteData.experience[editIdx] = entry;
-    } else {
-      siteData.experience.push(entry);
-    }
-    e.target.reset();
-    document.getElementById('expEditIndex').value = '-1';
-    document.getElementById('expSubmitBtn').textContent = 'Add Experience';
-    document.getElementById('expCancelBtn').style.display = 'none';
-    refreshAll();
-  });
-
-  function renderServiceList() {
-    const el = document.getElementById('serviceList');
-    const items = siteData.services || [];
-    el.innerHTML = items.map((svc, idx) => `
-      <div class="list-item">
-        <div>
-          <strong>${svc.title || ''}</strong>
-          <div class="list-item-meta">${(svc.bullets || []).join(' · ')}</div>
-        </div>
-        <div class="list-item-actions">
-          <button type="button" class="btn btn-light" onclick="editService(${idx})">Edit</button>
-          <button type="button" class="btn btn-danger" onclick="deleteService(${idx})">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<p class="upload-note" style="margin-top:12px;">No services yet.</p>';
-  }
-
-  window.editService = function(idx) {
-    const svc = siteData.services[idx];
-    if (!svc) return;
-    document.getElementById('serviceEditIndex').value = String(idx);
-    document.getElementById('serviceTitle').value = svc.title || '';
-    document.getElementById('serviceBullets').value = (svc.bullets || []).join('\n');
-    document.getElementById('serviceSubmitBtn').textContent = 'Save Service Edit';
-    document.getElementById('serviceCancelBtn').style.display = 'inline-flex';
-  };
-
-  window.deleteService = function(idx) {
-    siteData.services.splice(idx, 1);
-    refreshAll();
-  };
-
-  document.getElementById('serviceCancelBtn').addEventListener('click', () => {
-    document.getElementById('serviceForm').reset();
-    document.getElementById('serviceEditIndex').value = '-1';
-    document.getElementById('serviceSubmitBtn').textContent = 'Add Service';
-    document.getElementById('serviceCancelBtn').style.display = 'none';
-  });
-
-  document.getElementById('serviceForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const editIdx = Number(document.getElementById('serviceEditIndex').value);
-    const bullets = document.getElementById('serviceBullets').value
-      .split('\n')
-      .map(line => line.trim())
-      .filter(Boolean);
-    const entry = {
-      title: document.getElementById('serviceTitle').value.trim(),
-      bullets
-    };
-    if (editIdx >= 0 && siteData.services[editIdx]) {
-      siteData.services[editIdx] = entry;
-    } else {
-      siteData.services.push(entry);
-    }
-    e.target.reset();
-    document.getElementById('serviceEditIndex').value = '-1';
-    document.getElementById('serviceSubmitBtn').textContent = 'Add Service';
-    document.getElementById('serviceCancelBtn').style.display = 'none';
-    refreshAll();
-  });
-
-  function getProjectVideos(p) {
-    if (Array.isArray(p.videoUrls) && p.videoUrls.length) return p.videoUrls;
-    return p.youtubeUrl ? [p.youtubeUrl] : [];
-  }
-
-  function getProjectGalleryImages(p) {
-    if (Array.isArray(p.images) && p.images.length) return p.images;
-    return p.image ? [p.image] : [];
-  }
-
-  function renderProjectList() {
-    const el = document.getElementById('projectList');
-    const items = siteData.projects || [];
-    el.innerHTML = items.map((p, idx) => {
-      const imgs = getProjectGalleryImages(p);
-      const vids = getProjectVideos(p);
-      const cover = p.coverImage || p.image || imgs[0] || 'none';
-      return `
-      <div class="list-item">
-        <div>
-          <strong>${p.title || ''}</strong> (${p.category || ''}) ${p.featured ? '· <em>Featured</em>' : ''}
-          <div class="list-item-meta">9:16 Cover: ${cover} · Gallery Photos: ${imgs.length}${vids.length ? ` · Videos: ${vids.length}` : ''}</div>
-          <div style="font-size:13px; margin-top:4px;">${p.shortDescription || ''}</div>
-        </div>
-        <div class="list-item-actions">
-          <button type="button" class="btn btn-light" onclick="editProject(${idx})">Edit</button>
-          <button type="button" class="btn btn-danger" onclick="deleteProject(${idx})">Delete</button>
-        </div>
-      </div>
-    `;
-    }).join('') || '<p class="upload-note" style="margin-top:12px;">No projects yet.</p>';
-  }
-
-  window.editProject = function(idx) {
-    const p = siteData.projects[idx];
-    if (!p) return;
-    document.getElementById('projectEditIndex').value = String(idx);
-    document.getElementById('projTitle').value = p.title || '';
-    document.getElementById('projCategory').value = p.category || '';
-    const coverVal = p.coverImage || p.image || '';
-    projCoverInput.value = coverVal;
-    projCoverFile.value = '';
-    updateCoverPreview(coverVal);
-    resetProjectImageRows(getProjectGalleryImages(p));
-    document.getElementById('projVideos').value = getProjectVideos(p).join('\n');
-    document.getElementById('projShort').value = p.shortDescription || '';
-    document.getElementById('projDetails').value = p.details || '';
-    document.getElementById('projFeatured').checked = Boolean(p.featured);
-    document.getElementById('projectSubmitBtn').textContent = 'Save Project Edit';
-    document.getElementById('projectCancelBtn').style.display = 'inline-flex';
-  };
-
-  window.deleteProject = function(idx) {
-    siteData.projects.splice(idx, 1);
-    refreshAll();
-  };
-
-  document.getElementById('projectCancelBtn').addEventListener('click', () => {
-    document.getElementById('projectForm').reset();
-    document.getElementById('projectEditIndex').value = '-1';
-    projCoverInput.value = '';
-    projCoverFile.value = '';
-    updateCoverPreview('');
-    resetProjectImageRows([]);
-    document.getElementById('projFeatured').checked = true;
-    document.getElementById('projectSubmitBtn').textContent = 'Add Project';
-    document.getElementById('projectCancelBtn').style.display = 'none';
-  });
-
-  document.getElementById('projectForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const editIdx = Number(document.getElementById('projectEditIndex').value);
-    const title = document.getElementById('projTitle').value.trim();
-    const existingId = (editIdx >= 0 && siteData.projects[editIdx] && siteData.projects[editIdx].id)
-      ? siteData.projects[editIdx].id
-      : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
-
-    const coverImage = projCoverInput.value.trim();
-    const images = getProjectImages();
-    const primaryImage = coverImage || images[0] || '';
-    const videoUrls = document.getElementById('projVideos').value
-      .split('\n')
-      .map(line => line.trim())
-      .filter(Boolean);
-
-    const entry = {
-      id: existingId,
-      title,
-      category: document.getElementById('projCategory').value.trim(),
-      coverImage,
-      image: primaryImage,
-      images,
-      videoUrls,
-      shortDescription: document.getElementById('projShort').value.trim(),
-      details: document.getElementById('projDetails').value.trim(),
-      featured: document.getElementById('projFeatured').checked
-    };
-
-    if (editIdx >= 0 && siteData.projects[editIdx]) {
-      siteData.projects[editIdx] = entry;
-    } else {
-      siteData.projects.push(entry);
-    }
-
-    e.target.reset();
-    document.getElementById('projectEditIndex').value = '-1';
-    projCoverInput.value = '';
-    projCoverFile.value = '';
-    updateCoverPreview('');
-    resetProjectImageRows([]);
-    document.getElementById('projFeatured').checked = true;
-    document.getElementById('projectSubmitBtn').textContent = 'Add Project';
-    document.getElementById('projectCancelBtn').style.display = 'none';
-    refreshAll();
-  });
-
-  /* Presentations CRUD */
-  function renderPresentationsList() {
-    const el = document.getElementById('presList');
-    const items = siteData.presentations || [];
-    el.innerHTML = items.map((deck, idx) => `
-      <div class="list-item">
-        <div>
-          <strong>${deck.title || ''}</strong> (${deck.category || 'Presentation'})
-          <div class="list-item-meta">Cover: ${deck.coverImage || 'Pictures/GTS.png'}${deck.pdfUrl ? ` · PDF: ${deck.pdfUrl}` : ''}</div>
-          <div style="font-size:13px; margin-top:4px;">${deck.description || ''}</div>
-        </div>
-        <div class="list-item-actions">
-          <button type="button" class="btn btn-light" onclick="editPresentation(${idx})">Edit</button>
-          <button type="button" class="btn btn-danger" onclick="deletePresentation(${idx})">Delete</button>
-        </div>
-      </div>
-    `).join('') || '<p class="upload-note" style="margin-top:12px;">No presentations yet.</p>';
-  }
-
-  window.editPresentation = function(idx) {
-    const deck = siteData.presentations[idx];
-    if (!deck) return;
-    document.getElementById('presEditIndex').value = String(idx);
-    document.getElementById('presTitle').value = deck.title || '';
-    document.getElementById('presCategory').value = deck.category || '';
-    document.getElementById('presCoverImage').value = deck.coverImage || '';
-    document.getElementById('presCoverFile').value = '';
-    document.getElementById('presPdfUrl').value = deck.pdfUrl || '';
-    document.getElementById('presPdfFile').value = '';
-    document.getElementById('presDescription').value = deck.description || '';
-    document.getElementById('presSubmitBtn').textContent = 'Save Presentation Edit';
-    document.getElementById('presCancelBtn').style.display = 'inline-flex';
-  };
-
-  window.deletePresentation = function(idx) {
-    siteData.presentations.splice(idx, 1);
-    refreshAll();
-  };
-
-  document.getElementById('presCancelBtn').addEventListener('click', () => {
-    document.getElementById('presForm').reset();
-    document.getElementById('presEditIndex').value = '-1';
-    document.getElementById('presSubmitBtn').textContent = 'Add Presentation';
-    document.getElementById('presCancelBtn').style.display = 'none';
-  });
-
-  document.getElementById('presForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const editIdx = Number(document.getElementById('presEditIndex').value);
-    const title = document.getElementById('presTitle').value.trim();
-    const existing = (editIdx >= 0 && siteData.presentations[editIdx]) ? siteData.presentations[editIdx] : null;
-    const entry = {
-      id: existing && existing.id ? existing.id : `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
-      title,
-      category: document.getElementById('presCategory').value.trim() || 'Presentation',
-      coverImage: document.getElementById('presCoverImage').value.trim() || 'Pictures/GTS.png',
-      description: document.getElementById('presDescription').value.trim(),
-      pdfUrl: document.getElementById('presPdfUrl').value.trim(),
-      slides: existing && Array.isArray(existing.slides) ? existing.slides : []
-    };
-
-    if (existing) {
-      siteData.presentations[editIdx] = entry;
-    } else {
-      siteData.presentations.push(entry);
-    }
-
-    e.target.reset();
-    document.getElementById('presEditIndex').value = '-1';
-    document.getElementById('presSubmitBtn').textContent = 'Add Presentation';
-    document.getElementById('presCancelBtn').style.display = 'none';
-    refreshAll();
-  });
-
-  function refreshAll() {
-    renderExperienceList();
-    renderServiceList();
-    renderProjectList();
-    renderPresentationsList();
-    document.getElementById('jsonPreview').textContent = JSON.stringify(siteData, null, 2);
-  }
-
-  async function loadSiteData() {
-    if (window.location.protocol === 'file:') {
-      populateBioForm();
-      refreshAll();
-      return;
-    }
-    try {
-      const res = await fetch('site-data.json', { cache: 'no-store' });
-      if (res.ok) {
-        const loaded = await res.json();
-        siteData = {
-          bio: Object.assign({}, siteData.bio, loaded.bio || {}),
-          experience: Array.isArray(loaded.experience) ? loaded.experience : [],
-          services: Array.isArray(loaded.services) ? loaded.services : [],
-          projects: Array.isArray(loaded.projects) ? loaded.projects : [],
-          presentations: Array.isArray(loaded.presentations) ? loaded.presentations : []
-        };
-      }
-    } catch (_) {}
-    populateBioForm();
-    refreshAll();
-  }
-
-  document.getElementById('reloadDataBtn').addEventListener('click', loadSiteData);
-
-  document.getElementById('downloadJsonBtn').addEventListener('click', () => {
-    collectBioFromForm();
-    refreshAll();
-    const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'site-data.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById('copyJsonBtn').addEventListener('click', async () => {
-    collectBioFromForm();
-    refreshAll();
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(siteData, null, 2));
-      showStatus('Copied site-data.json to clipboard.');
-    } catch (_) {
-      showStatus('Could not copy automatically; copy from the preview box below.', true);
-    }
-  });
-
-  async function upsertGithubFile(owner, repo, branch, token, path, base64Content, message) {
-    const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
-    const headers = {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    };
-
-    let sha;
-    const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-    }
-
-    const body = {
-      message,
-      content: base64Content,
-      branch
-    };
-    if (sha) body.sha = sha;
-
-    const putRes = await fetch(apiBase, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify(body)
-    });
-
-    if (!putRes.ok) {
-      const errData = await putRes.json().catch(() => ({}));
-      throw new Error(errData.message || `Failed to save ${path} (HTTP ${putRes.status})`);
-    }
-  }
-
-  document.getElementById('saveGithubBtn').addEventListener('click', async () => {
-    const owner = document.getElementById('ghOwner').value.trim();
-    const repo = document.getElementById('ghRepo').value.trim();
-    const branch = document.getElementById('ghBranch').value.trim() || 'main';
-    const token = document.getElementById('ghToken').value.trim();
-
-    if (!owner || !repo || !token) {
-      showStatus('Please enter GitHub Username, Repository Name, and Personal Access Token first.', true);
-      return;
-    }
-
-    collectBioFromForm();
-    refreshAll();
-
-    const saveBtn = document.getElementById('saveGithubBtn');
-    saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving...';
-
-    try {
-      for (const [filePath, base64] of pendingUploads.entries()) {
-        await upsertGithubFile(owner, repo, branch, token, filePath, base64, `Upload ${filePath} via CMS`);
-      }
-      pendingUploads.clear();
-
-      const jsonBase64 = utf8ToBase64(JSON.stringify(siteData, null, 2));
-      await upsertGithubFile(owner, repo, branch, token, 'site-data.json', jsonBase64, 'Update site-data.json via CMS');
-
-      showStatus('Saved to GitHub! GitHub Pages will update your live site in ~1 minute.');
-    } catch (err) {
-      showStatus(err.message || 'Error saving to GitHub.', true);
-    } finally {
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'Save to GitHub';
-    }
-  });
-
-  resetProjectImageRows([]);
-  loadSiteData();
+/* ---------- start ---------- */
+(async () => {
+  let d = null;
+  try { [d, sha] = await readOnline(); } catch (_) {}
+  if (!d) { $('state').textContent = ''; $('look').disabled = true; $('main').innerHTML = '<h1>Open this page from your website</h1><p style="margin-top:12px">The content could not be loaded. Go to gtsdesign.cc/cms.html instead of opening the file on your computer, and check your internet.</p>'; return; }
+  data = fill(d); online = JSON.stringify(data);
+  const old = await store('readonly', s => s.get('now')).catch(() => null);
+  if (old?.data) { data = fill(old.data); for (const [p, b] of old.files || []) files.set(p, b); if (old.sha) sha = old.sha; toast('Welcome back. Your unpublished changes are still here.'); }
+  draw(); showState();
+})();
+}
 </script>
-
 </body>
 </html>
